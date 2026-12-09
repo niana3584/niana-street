@@ -42,7 +42,7 @@ body{display:flex;justify-content:center;align-items:center;padding:18px}button{
 #app[data-stage="result"] .fortune-paper .paper-face{transform:perspective(700px) rotateX(-19deg) translateY(-14px)}
 @media(max-width:375px){.fortune-paper{left:calc(50% - 71px)}}
 @media(prefers-reduced-motion:reduce){.slip-strip,.slip-rack.chosen .slip-strip.picked{animation:none!important;translate:0 0!important}.fortune-paper .paper-face{transform:none!important}}
-</style></head><body><div id="device"><div id="app" data-stage="ask">
+</style><link rel="stylesheet" href="portfolio.css"></head><body class="prototype"><div id="device"><div id="app" data-stage="ask">
 <header class="topbar"><span class="logo"><b>零刻</b><em>LINK COFFEE</em></span><button class="quiet" id="skip" type="button" aria-label="跳过开场互动">跳过 <span aria-hidden="true">↗</span></button></header>
 <section class="scene active" id="scene-ask" aria-label="选择今天想要的感觉"><div class="hero"><div class="eyebrow">LINK / LITTLE RITUAL · 001</div><h1>今天想喝<br><span>什么感觉？</span></h1><p>抽一支风味签，让小猫替你找一杯。</p></div>
 <div class="world"><div class="cat-dialog" id="dialog" aria-live="polite">想好了吗？我来帮你挑。</div><button class="cat-target" id="catTouch" type="button" aria-label="轻触猫咪，摇签随机推荐"><img src="assets/cat-2053ab63a9.webp" alt="零刻品牌猫咪" draggable="false"></button>

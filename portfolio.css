@@ -1,0 +1,22 @@
+/* Shared portfolio surfaces. Product prototypes keep their own palettes. */
+:root{--portfolio-bg:#f6f4ee;--portfolio-paper:#fcfbf7;--portfolio-ink:#403d36;--portfolio-heading:#292722;--portfolio-muted:#68645b;--portfolio-line:#d9d5ca;--portfolio-focus:#904d37}
+body.portfolio{background:var(--portfolio-bg);color:var(--portfolio-ink)}
+.portfolio h1,.portfolio h2,.portfolio h3{color:var(--portfolio-heading)}
+.portfolio.evening{--portfolio-focus:#ffdcad}
+.portfolio.evening h1,.portfolio.evening h2,.portfolio.evening h3{color:inherit}
+.portfolio:not(.evening)>header,.portfolio:not(.evening)>footer{border-color:var(--portfolio-line)}
+.portfolio :is(a,button,input,select,textarea,[tabindex]):focus-visible,.prototype :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--portfolio-focus);outline-offset:4px}
+.portfolio :is(header,footer,.case-nav) a{display:inline-flex;align-items:center;min-height:44px}
+.portfolio :is(header,footer,.case-nav) a:hover{text-decoration:underline;text-underline-offset:5px}
+.portfolio :is(header,footer,.case-nav) a:active{opacity:.7}
+.portfolio .case-nav{display:flex;align-items:center;gap:clamp(12px,3vw,28px)}
+.portfolio .site-signature{font:italic bold 29px/1.2 Georgia,serif;color:var(--portfolio-heading);text-decoration:none}
+.portfolio.case-page{font:16px/1.65 system-ui,sans-serif}
+.portfolio.case-page>header{gap:16px;padding:12px 0;min-height:70px}
+.portfolio.case-page>header>span{display:none}
+.portfolio.case-page>footer{gap:16px;flex-wrap:wrap}
+.portfolio .case-return{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;font-size:14px;color:var(--portfolio-muted)}
+.portfolio .sheet-pane{background:var(--portfolio-bg)}
+.portfolio .sheet-back{border:0;border-bottom:1px solid var(--portfolio-line);color:var(--portfolio-ink);font:14px/1.4 system-ui;min-height:44px;cursor:pointer}
+@media(max-width:650px){.portfolio.case-page>header{gap:12px}.portfolio .site-signature{font-size:26px}.portfolio .case-nav{gap:16px;font-size:14px}.portfolio.case-page>footer{padding:16px 0}.portfolio .case-return{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.portfolio{scroll-behavior:auto}.portfolio *{scroll-behavior:auto!important}}
