@@ -191,7 +191,7 @@ footer [data-go]:focus-visible{outline-offset:-3px}
 .fortune-slip .fortune-copy{display:block;font:13px/1.4 Georgia,"Songti SC",serif}
 .counter .fortune-slip button{position:static;width:100%;min-height:44px;margin:5px 0 0;padding:5px 0;border-top:1px dashed #c7ad91;text-decoration:none}
 .fortune-slip strong,.fortune-slip small{display:block}.fortune-slip strong{font-size:15px}.fortune-slip small{color:#8b463c;font-size:12px}
-html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.rear){background:var(--front);background:color-mix(in srgb,var(--front) 50%,#283647)}body.evening .side{background:var(--side);background:color-mix(in srgb,var(--side) 37%,#253345)}body.evening .roof{background:var(--top);background:color-mix(in srgb,var(--top) 54%,#37485a)}#resetView{color:#5e584d}body.evening #resetView{color:#d4dce0}@media(max-width:650px){footer nav{gap:6px}footer [data-go]{gap:6px;padding:5px 4px}footer [data-go] img{width:34%;height:36px}}.noscript-banner{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;padding:24px;text-align:center;background:#f6f4ee;color:#443b33;font:16px/1.6 system-ui,sans-serif}</style><body><noscript><div class="noscript-banner"><h2>Niana · 街角交互作品集</h2><p>当前预览环境禁用了脚本，请将此 HTML 文件下载到本地后，使用 Chrome、Edge 或 Safari 浏览器打开体验完整 3D 交互。</p></div></noscript><header><b>Niana<span>.</span></b><nav class="header-links"><button id="timeOfDay" aria-pressed="false">入夜看看</button><a href="journal-edition.html">作品目录</a></nav></header><main id="viewport"><div class="heading"><p id="sceneType">交互设计作品集</p><h1 id="sceneTitle">街角作品集</h1></div><div class="anchor"><div id="lens"><div id="world"></div></div></div></main>
+html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.rear){background:var(--front);background:color-mix(in srgb,var(--front) 50%,#283647)}body.evening .side{background:var(--side);background:color-mix(in srgb,var(--side) 37%,#253345)}body.evening .roof{background:var(--top);background:color-mix(in srgb,var(--top) 54%,#37485a)}#resetView{color:#5e584d}body.evening #resetView{color:#d4dce0}@media(max-width:650px){footer nav{gap:6px}footer [data-go]{gap:6px;padding:5px 4px}footer [data-go] img{width:34%;height:36px}}.noscript-banner{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;padding:24px;text-align:center;background:#f6f4ee;color:#443b33;font:16px/1.6 system-ui,sans-serif}</style><link rel="stylesheet" href="portfolio.css"><body class="portfolio"><noscript><div class="noscript-banner"><h2>Niana · 街角交互作品集</h2><p>当前预览环境禁用了脚本，请将此 HTML 文件下载到本地后，使用 Chrome、Edge 或 Safari 浏览器打开体验完整 3D 交互。</p></div></noscript><header><b>Niana<span>.</span></b><nav class="header-links"><button id="timeOfDay" aria-pressed="false">入夜看看</button><a href="journal-edition.html">作品目录</a></nav></header><main id="viewport"><div class="heading"><p id="sceneType">交互设计作品集</p><h1 id="sceneTitle">街角作品集</h1></div><div class="anchor"><div id="lens"><div id="world"></div></div></div></main>
 <section id="panel" hidden aria-live="polite"><button id="back">返回街区</button><h2 id="pname"></h2><p id="note"></p><button id="action"></button><a id="caseLink">阅读项目</a></section><footer><span>拖动环绕 · 双指或滚轮缩放</span><button id="resetView">复位视角</button><nav aria-label="街区地点"><button data-go="0"><img alt="" src="assets/street-b9dd4083cd.webp"><span>咖啡店<small>口味探索</small></span></button><button data-go="1"><img alt="" src="assets/street-58b80cc357.webp"><span>电影院<small>观影决策</small></span></button><button data-go="2"><img alt="" src="assets/street-a14fded06c.webp"><span>住宅<small>智能家居</small></span></button></nav></footer><script>window.covers=Array.from(document.querySelectorAll('footer [data-go] img'),function(im){return im.src;});const docs=window.docs={'film-case.html':1,'living-case.html':1,'coffee-case.html':1,'link-coffee.html':1,'journal-edition.html':1};
 let frames=[];
 let _fallbackState={};
@@ -224,19 +224,34 @@ function returnToStreet(){
 }
 function buildSheet(target){
  const u=new URL(target,'https://offline.local/'),name=u.pathname.split('/').pop();
- const pane=document.createElement('section');pane.style.cssText='position:fixed;inset:0;z-index:1000;background:white';
- const back=document.createElement('button');back.textContent=frames.length?'返回上一页':'返回街区';back.style.cssText='width:100%;height:44px;background:#f6f4ee;text-align:left;padding-left:18px';back.onclick=closeSheet;
+ const pane=document.createElement('section');pane.className='sheet-pane';pane.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--portfolio-bg)';
+ const back=document.createElement('button');back.className='sheet-back';back.textContent=frames.length?'返回上一页':'返回街区';back.style.cssText='width:100%;height:44px;background:#f6f4ee;text-align:left;padding-left:18px';back.onclick=closeSheet;
  const frame=document.createElement('iframe');frame.style.cssText='border:0;width:100%;height:calc(100% - 44px)';frame.title='作品详情';pane.append(back,frame);document.body.append(pane);
  frame.src=name+u.search+u.hash;
  frame.onload=()=>{let doc=frame.contentDocument;if(!doc)return;
-  doc.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const dest=a.getAttribute('href');if(dest.startsWith('#'))return;e.preventDefault();if(/^journal-edition\.html/.test(dest)&&frames.length>1){closeSheet();return}if(/^(niana-street|selected-designs|journal-edition)\.html/.test(dest)){returnToStreet();return}openSheet(dest)},true);
+  doc.addEventListener('click',e=>{
+   const a=e.target.closest('a[href]');
+   if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.hasAttribute('download')||a.target==='_blank')return;
+   const href=a.getAttribute('href');if(!href||href.startsWith('#'))return;
+   const dest=new URL(href,frame.src);if(dest.origin!==location.origin)return;
+   const name=dest.pathname.split('/').pop();
+   if(name==='index.html') {e.preventDefault();returnToStreet();return}
+   if(name==='journal-edition.html'){
+    e.preventDefault();
+    const previous=sheetTargets().slice(-2,-1)[0];
+    if(previous&&new URL(previous,location.href).pathname.endsWith('/journal-edition.html'))closeSheet();
+    else openSheet(dest.href);
+    return;
+   }
+   if(docs[name]){e.preventDefault();openSheet(dest.href)}
+  },true);
   doc.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeSheet()}},true);
  };
  return pane;
 }
 function openSheet(target){
  const name=new URL(target,'https://offline.local/').pathname.split('/').pop();
- if(name==='niana-street.html'){returnToStreet();return}
+ if(name==='index.html'){returnToStreet();return}
  if(!docs[name])return;
  const stack=sheetTargets();
  if(stack[stack.length-1]===target)return;
