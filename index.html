@@ -1,0 +1,928 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Niana · 街角作品集</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#443b33;font:16px/1.45 system-ui,sans-serif}button,a{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{text-underline-offset:5px}button:focus-visible,a:focus-visible{outline:2px solid #904d37;outline-offset:3px}header,footer{position:fixed;z-index:5;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between}header{top:0;height:70px;border-bottom:1px solid #d5d0c6}header b{font:italic bold 35px Georgia}header b span,.heading h1 span{color:#a74734}header a,footer{font-size:14px}footer{bottom:0;min-height:68px;border-top:1px solid #d5d0c6}footer button,#back{min-height:44px}footer button[aria-current=true]{text-decoration:underline;text-underline-offset:6px}.heading{position:absolute;left:5%;top:4%;pointer-events:none;transition:opacity .35s}.heading h1{margin:0;font:500 clamp(33px,5vw,76px)/1.2 Georgia,serif;letter-spacing:-.06em}.heading p{margin:5px 0;color:#6b6a5f}#viewport{position:absolute;inset:70px 0 68px;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 65%,#e6e2d6,transparent 65%);cursor:grab}body.drag #viewport{cursor:grabbing}.anchor{position:absolute;left:50%;top:61%;perspective:2000px}#lens,#world,.building,.model-elevation{position:absolute;transform-style:preserve-3d}#lens,#world{transition:transform .9s cubic-bezier(.2,.7,.22,1)}.drag #world,.drag #lens{transition:none}.building{width:0;height:0;--w:250px;--d:140px}.face,.side,.roof,.rear{position:absolute;border:1px solid #6c5e4824;backface-visibility:hidden}.face{width:var(--w);height:var(--h);bottom:0;left:calc(var(--w)/-2);transform:translateZ(70px);background:var(--front);padding:0;cursor:pointer}.face>*{display:none}.side{width:var(--d);height:var(--h);bottom:0;left:-70px;transform:translateX(125px) rotateY(90deg);background:var(--side)}.side.left{transform:translateX(-125px) rotateY(-90deg)}.roof{width:250px;height:140px;left:-125px;top:-70px;transform:translateY(calc(-1*var(--h))) rotateX(90deg);background:var(--top)}.rear{width:250px;height:var(--h);left:-125px;bottom:0;transform:rotateY(180deg) translateZ(70px);background:var(--front);text-align:left;align-content:start;padding:20px;font:600 13px Georgia;color:#6e6657}.side,.roof{cursor:pointer}.face:hover{outline:2px solid #956a4c66;outline-offset:1px}.closeview .heading{opacity:0}#panel{position:fixed;bottom:80px;left:5%;z-index:4;padding:12px 20px 18px;border:1px solid #d4d0c4;background:#fffdf8f2;box-shadow:0 6px 24px #48513a12}#panel h2{font-size:23px;margin:0}#panel p{margin:7px 0 10px}#action{padding:8px 14px;border:1px solid #b8b0a1;border-radius:22px}#caseLink{margin-left:15px}#back{padding:0;font-size:14px;color:#686253}.at-cafe #panel,.at-film #panel{background:none;box-shadow:none;border:0;padding:0}.at-cafe #panel :is(h2,p,#action,#caseLink),.at-film #panel :is(h2,p,#action,#caseLink){display:none}.at-cafe #back,.at-film #back{padding:0 15px;border:1px solid #d4cbbb;border-radius:22px;background:#fffdf8}
+/* Each assembly retains its depth through nested transforms. */
+.model-block{position:absolute;left:0;top:0;transform-style:preserve-3d;pointer-events:none}.model-block>i{position:absolute;display:block;background:var(--material);backface-visibility:hidden;font-style:normal}.model-block>.plane-left,.model-block>.plane-rear{filter:brightness(.80)}.model-block>.plane-right,.model-block>.plane-base{filter:brightness(.90)}.model-block>.plane-top{filter:brightness(1.08)}.foundation{--material:#b6a990}.foundation>.plane-front,.foundation>.plane-rear,.foundation>.plane-left,.foundation>.plane-right{background:repeating-linear-gradient(#c4b79f 0 7px,#b6a990 7px 8px)}.asphalt{--material:#9b9e91}.sidewalk,.far-curb{--material:#dbd4c1}.sidewalk>.plane-top,.far-curb>.plane-top{background-color:#dbd4c1;background-image:linear-gradient(90deg,#b4ac9780 1px,transparent 1px),linear-gradient(#b4ac9780 1px,transparent 1px);background-size:64px 42px}.curbstone{--material:#c4baa3}.curbstone>.plane-front{background:repeating-linear-gradient(90deg,#c9c0ac 0 63px,#b3aa95 63px 64px)}.road-paint{--material:#ece9da}.cream-trim,.window-sill{--material:#dbc9a5}.window-frame{--material:#c8b18b}.window-glass{--material:linear-gradient(105deg,#647067,#8e9380 48%,#53605a 50%,#747f6e)}.coffee-interior{--material:linear-gradient(110deg,#5b4c3a,#8e7250)}.timber{--material:#ad875d}.ceramic{--material:#f0dfba}.awning{--material:repeating-linear-gradient(90deg,#af6150 0 18px,#eedfc6 18px 36px)}.counter-sill{--material:#96704d}.cladding{--material:repeating-linear-gradient(90deg,#aa6c52 0 16px,#995d46 16px 17px)}.cream-sign{--material:#e9d9b8}.cream-sign>.plane-front,.cinema-sign>.plane-front,.cat-face>.plane-front{display:flex;align-items:center;justify-content:center;font:600 17px/1 Georgia;letter-spacing:.1em;color:#624635}.cat-face{--material:#f0dfba}.cat-face>.plane-front{font-size:9px;letter-spacing:0}.fortune-sticks{--material:#aa654c}.terminal-case{--material:#494b45}.menu-screen{background:#f9f8f0 url(assets/street-1400285310.webp) center/contain no-repeat!important}.marquee{--material:#ddc99d}.marquee>.plane-front{background:radial-gradient(circle,#fff4c6 1.5px,transparent 2px) 1px 8px/14px 7px repeat-x,#c8b791}.cinema-cap{--material:#919a80}.cinema-sign{--material:#9ca98f}.cinema-sign>.plane-front{font-size:26px;color:#ece3ca;letter-spacing:.13em}.cinema-doors{--material:linear-gradient(90deg,#45544c 0 48%,#c5b890 48% 52%,#45544c 52%)}.poster{--material:linear-gradient(155deg,#c58c69,#7b5345 49%,#c4a37b 50%,#b7926b)}.step{--material:#d5c6a5}.terrace{--material:#cbbb9d}.railing{--material:#625e50}.planter{--material:#d5c8ab}.soil{--material:#776a51}.foliage{--material:#7c8b60}.back-door{--material:#807c6a}.living-glass{--material:#606e61}.living.lit .living-glass{--material:linear-gradient(100deg,#a49a70,#d1b977)}.sofa{--material:#a49a7f}.lamp{--material:#c1ae7e}.living.lit .lamp{--material:#f4d695}.living .cream-sign>.plane-front{font-size:14px}
+/* Controls occupy the physical counter and booth at every camera distance. */
+.counter{position:absolute;left:0;top:0;transform-style:preserve-3d;pointer-events:none}.counter button{position:absolute;backface-visibility:hidden}.terminal{left:44px;top:-81px;width:30px;height:38px;transform:translateZ(93px);background:transparent;border:0}.fortune{position:absolute;left:-68px;top:-72px;transform:translateZ(98px);transform-style:preserve-3d}.jar{width:30px;height:29px;background:none}.terminal:after,.jar small{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff9ec;color:#62462f;padding:2px 5px;border-radius:3px;font:10px/1.45 system-ui}.terminal:after{content:'点单'}.at-cafe .counter{pointer-events:auto}.at-cafe .face,.at-film .face{pointer-events:none}body:not(.at-cafe) .counter{visibility:hidden}.box-office{position:absolute;left:-105px;bottom:25px;width:143px;height:70px;transform:translateZ(96px);transform-style:preserve-3d;backface-visibility:hidden}body:not(.at-film) .box-office{visibility:hidden}.box-office .stub,.box-office #ticket-routes{position:absolute;inset:0;margin:0;backface-visibility:hidden;transition:transform .48s cubic-bezier(.2,.68,.25,1);border-radius:3px;background:#f6e6c4;box-shadow:1px 3px 6px #39261544;border-block:2px solid #ab7852;color:#523f2c}.stub{transform:rotateY(0deg);display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px}.stub span{border-right:1px dashed #a59171;padding-right:7px}.stub b{font-size:12px}.box-office #ticket-routes{display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;justify-items:center;padding:3px;transform:rotateY(180deg)}#ticket-routes strong{font-size:12px;grid-column:1/-1}#ticket-routes a{display:inline-flex;align-items:center;min-height:28px;padding:0 3px;font-size:14px}.refold{grid-column:1/-1;font-size:11px;text-decoration:underline}.box-office.turned .stub{transform:rotateY(-180deg)}.box-office.turned #ticket-routes{transform:rotateY(0deg)}.coffee-portal{width:min(440px,100vw);height:min(850px,94dvh);max-width:100vw;max-height:100dvh;padding:0;border:1px solid #9e8870;border-radius:12px;background:#faf7f1;color:#50382b;box-shadow:0 20px 80px #352a2350}.coffee-portal[open]{display:flex;flex-direction:column}.coffee-portal::backdrop{background:#34291f55}.coffee-portal nav{display:flex;align-items:center;justify-content:space-between;padding:3px 16px;font-size:14px}.coffee-portal button{min-height:44px}.coffee-portal iframe{width:100%;flex:1;min-height:0;border:0}
+@media(max-width:600px){.heading{top:6%}.anchor{top:56%}footer{flex-wrap:wrap;justify-content:center;gap:0 12px}footer span{font-size:12px}#panel{left:4%;right:4%;bottom:76px}.closeview .anchor{top:46%}.at-cafe .anchor,.at-film .anchor{top:50%}.coffee-portal{width:100%;height:100dvh;margin:0;border:0;border-radius:0}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+.building-shadow{position:absolute;width:320px;height:240px;left:-160px;top:-120px;background:radial-gradient(ellipse,#51493738 15%,transparent 70%);transform:translateY(-.5px) rotateX(90deg);pointer-events:none}
+
+.back-sign{--material:transparent}.back-sign>.plane-front{display:flex;align-items:center;justify-content:center;color:#5d594c;font:600 12px Georgia;letter-spacing:.06em}
+#resetView{color:#787266;font-size:13px;padding:0 10px}
+/* Light falls onto the same model parts in both overview and close-up. */
+.header-links{display:flex;align-items:center;gap:24px}.header-links button{min-height:44px;padding:0;font-size:14px;text-decoration:underline;text-underline-offset:5px;color:#766751}
+#viewport{transition:background-color .7s;background-color:#f6f4ee}
+.face,.side,.rear{background-image:repeating-linear-gradient(0deg,#ffffff06 0 3px,#655d4905 3px 4px)}
+.window-glass>.plane-front{box-shadow:inset 0 3px 9px #26362c40}
+.cream-sign>.plane-front,.cinema-sign>.plane-front{box-shadow:inset 0 2px 3px #493f2f16}
+.model-elevation .window-sill>.plane-base{box-shadow:0 5px 8px #392e2225}
+body.evening #viewport{background-color:#d9dfdf;background-image:radial-gradient(ellipse at 45% 60%,#e9dfcd,transparent 65%)}
+body.evening .window-glass{--material:linear-gradient(105deg,#555f5c,#778478 50%,#4a5955)}
+body.evening .coffee-interior{--material:linear-gradient(110deg,#725432,#b58b4f)}
+body.evening .cream-sign>.plane-front{color:#795333}
+body.evening .coffee-interior>.plane-front{box-shadow:inset 0 0 20px #edc47a50}
+.cat-model,.window-leaf{position:absolute;left:0;top:0;transform-style:preserve-3d;pointer-events:none}
+.cat-model{transform-origin:-53px -54px 86px}.cat-model.shaking{animation:cat-shake .6s ease-in-out}
+@keyframes cat-shake{0%,100%{transform:rotateZ(0)}20%,60%{transform:rotateZ(-7deg)}40%,80%{transform:rotateZ(7deg)}}
+.fortune-slip{position:absolute;left:-98px;top:-123px;width:94px;padding:7px 6px;background:#fff4d9;border-top:2px solid #a15f47;color:#64432e;box-shadow:2px 4px 5px #45352325;transform:translateZ(118px);backface-visibility:hidden;pointer-events:auto;animation:slip-rise .4s ease-out}
+.fortune-slip[hidden]{display:none}.fortune-copy{font:10px/1.4 system-ui;display:block;text-align:center}
+.fortune-slip button{position:static;display:block;font:10px/1.4 system-ui;margin:5px auto 0;padding:3px 4px;text-decoration:underline;text-underline-offset:3px}
+@keyframes slip-rise{from{opacity:0;transform:translate3d(0,20px,118px) rotateX(-35deg)}to{opacity:1;transform:translateZ(118px)}}
+.cinema-switch{position:absolute;left:-109px;top:-214px;width:218px;height:38px;transform:translateZ(80px);backface-visibility:hidden}
+.cinema-switch span,.window-handle span{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff9ec;padding:2px 5px;border-radius:3px;font:10px/1.4 system-ui;color:#62462f}
+body:not(.at-film) .cinema-switch,body:not(.at-living) .window-handle{visibility:hidden}
+.marquee-on .marquee>.plane-front{background:radial-gradient(circle,#fff6c8 2px,#f2c56b90 3px,transparent 5px) 1px 5px/14px 11px repeat-x,#c4a56d;box-shadow:0 3px 9px #e5b55755}
+.marquee-on .cinema-sign>.plane-front{color:#fff3ce;text-shadow:0 0 5px #ffd88c,0 0 11px #d9a04c}
+.window-leaf{transition:transform .65s cubic-bezier(.2,.7,.25,1)}
+.leaf-left{transform:translate3d(-103px,0,78px) rotateY(0)}.leaf-right{transform:translate3d(103px,0,78px) rotateY(0)}
+.ventilating .leaf-left{transform:translate3d(-103px,0,78px) rotateY(-62deg)}.ventilating .leaf-right{transform:translate3d(103px,0,78px) rotateY(62deg)}
+.living .living-glass,.living.lit .living-glass{--material:#59685d}
+.living-glass>.plane-front:after{content:'';position:absolute;inset:0;background:#f3cb7c;opacity:calc(var(--room-light,0)*.7);transition:opacity .25s}
+.living .lamp{--material:#a69d80}.living.lit .lamp{--material:#f6d98c}.living.lit .lamp>.plane-front{box-shadow:0 0 15px #f7d28370}
+.window-handle{position:absolute;left:-7px;top:-47px;width:20px;height:27px;transform:translateZ(92px);backface-visibility:hidden}
+.room-controls{display:none;margin-top:14px;gap:7px}.at-living .room-controls{display:grid}.room-controls label{display:flex;justify-content:space-between;font-size:14px}.room-controls input{width:100%;min-height:24px;accent-color:#8c6943}.room-controls>span{font-size:13px;color:#746e61}
+@media(max-width:600px){.header-links{gap:16px}.room-controls{margin-top:8px}.at-living #panel{max-width:260px;padding:10px 16px}.at-living #panel h2{font-size:20px}.at-living #panel p{font-size:14px}.at-living #panel a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.cat-model.shaking,.fortune-slip{animation:none}.window-leaf,#viewport,.living-glass>.plane-front:after{transition:none}}
+.window-leaf .window-glass{--material:#73847726}.window-leaf .window-glass>.plane-front{box-shadow:inset 0 2px 4px #283c2420}
+
+/* Project subjects sit directly beneath their street destinations. */
+footer [data-go]{display:inline-grid;gap:2px;align-content:center;text-align:center;line-height:1.2}
+footer [data-go] small{font:12px/1.35 system-ui;color:#635f55}
+footer [data-go][aria-current=true]{text-decoration:none;border-bottom:2px solid currentColor}
+.at-cafe #panel,.at-film #panel{display:flex;align-items:center;gap:12px;width:max-content;max-width:92%;padding:2px 12px;background:#fffdf8f5;border:1px solid #d4cbbb;border-radius:6px}
+.at-cafe #panel #back,.at-film #panel #back{border:0;border-radius:0;background:none;padding:0 9px 0 0;border-right:1px solid #ddd5c6}
+.at-cafe #panel #action,.at-film #panel #action,.at-cafe #panel #caseLink,.at-film #panel #caseLink{display:inline-flex;align-items:center;min-height:44px;padding:0;margin:0;border:0;background:none;font:500 14px system-ui;color:#443e33}
+#panel #caseLink{text-underline-offset:4px}
+@media(max-width:600px){footer{padding-bottom:env(safe-area-inset-bottom)}footer nav{display:flex;align-items:center;justify-content:center}footer button{padding-inline:8px}.closeview #panel{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+.project-print{position:fixed;z-index:3;top:88px;right:5%;width:clamp(125px,13vw,190px);padding:7px 7px 0;background:#fffdf8;color:#433a32;border:1px solid #d5cec1;box-shadow:1px 3px 9px #392e2214;transform:rotate(2deg);transition:transform .22s}
+.project-print[hidden]{display:none}
+.project-print img{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;background:#efece6}
+.project-print span{display:block;text-align:left;padding:6px 3px;font:500 14px/1.4 system-ui}
+.project-print:hover,.project-print:focus-visible{transform:rotate(0)}
+@media(max-width:650px){.project-print{width:106px;top:78px;padding:4px 4px 0}.project-print span{font-size:12px;padding:3px 2px}}
+@media(max-height:520px){.project-print{width:95px;top:75px;right:3%}}
+@media(prefers-reduced-motion:reduce){.project-print{transition:none;transform:none}}
+
+/* Light lives on the individual surfaces to preserve 3-D intersections. */
+.street-iron{--material:#59605b}.lantern-pane{--material:#e0dbc8}
+.pavement-light{position:absolute;left:-81px;top:-51px;width:162px;height:102px;pointer-events:none;background:radial-gradient(ellipse,#ffd48c90,transparent 70%);opacity:0;transition:opacity .5s}
+body{transition:background-color .45s,color .35s}
+body.evening{background:#18242e;color:#ece8dd}
+body.evening header,body.evening footer{border-color:#55616a}
+body.evening header b span,body.evening .heading h1 span{color:#f2ae77}
+body.evening #viewport{background:#202f3c radial-gradient(ellipse at 52% 70%,#47545a 0%,#2c3c47 48%,#182631 94%)}
+body.evening .heading p,body.evening footer [data-go] small{color:#c2ccd0}
+body.evening #panel,body.evening .coffee-portal{color:#443b33}
+body.evening :is(.face,.rear){background:color-mix(in srgb,var(--front) 50%,#283647)}
+body.evening .side{background:color-mix(in srgb,var(--side) 37%,#253345)}
+body.evening .roof{background:color-mix(in srgb,var(--top) 54%,#37485a)}
+body.evening .model-block>i{filter:brightness(.65) saturate(.75)}
+body.evening .model-block>:is(.plane-left,.plane-rear){filter:brightness(.48) saturate(.65)}
+body.evening .asphalt{--material:#525d66}
+body.evening :is(.sidewalk,.far-curb)>.plane-top{background-color:#859197}
+body.evening .pavement-light{opacity:1}
+body.evening .lantern-pane>i{background:#ffdc9d;filter:none;box-shadow:0 0 13px #ffcd8466}
+body.evening .cafe .coffee-interior>.plane-front{background:linear-gradient(115deg,#9a6138,#f7ce89 58%,#b57a47);filter:none;box-shadow:0 0 14px #efa85355,inset 0 5px 14px #74462255}
+body.evening .cafe .cream-sign>.plane-front{background:#edd7a9;color:#5d3926;filter:none}
+body.evening .marquee-on :is(.cinema-sign,.marquee)>.plane-front,body.evening .living.lit :is(.lamp,.living-glass)>.plane-front,body.evening .menu-screen{filter:none}
+body.evening .living>.window-glass>.plane-front{background:linear-gradient(100deg,#a58053,#ddc698 48%,#78878a 49%,#89979a);filter:none}
+body.evening .building-shadow{background:radial-gradient(ellipse,#0f192680,transparent 70%)}
+@media(prefers-reduced-motion:reduce){body,.pavement-light{transition:none}}
+body.evening .header-links button{color:#ffdcad}body.evening :is(button,a):focus-visible{outline:3px double #e6a467}
+
+@media(max-width:650px) and (orientation:portrait){
+ body:not(.closeview) .anchor{top:56%}
+ footer{padding-block:4px max(4px,env(safe-area-inset-bottom));row-gap:0}
+ footer>span{width:100%;text-align:center}
+ footer nav{width:100%;justify-content:space-between}
+ footer [data-go]{min-width:58px}
+}
+
+.room-toggle,.window-toggle{display:none}
+@media(max-width:650px){
+ .at-living #panel{display:grid;grid-template-columns:repeat(4,auto);align-items:center;gap:0 8px;right:auto;max-width:92%;padding:2px 10px;border-radius:6px}
+ .at-living #panel :is(h2,#note){display:none}
+ .at-living #panel :is(#action,#back,#caseLink,.room-toggle){display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0 2px;min-height:44px;border:0;font:500 14px system-ui;white-space:nowrap}
+ .at-living .room-toggle{grid-column:3;grid-row:1}
+ .at-living #caseLink{grid-column:4;grid-row:1}
+ .at-living .room-toggle::after{content:'+';margin-left:3px}
+ .at-living .room-toggle[aria-expanded=true]::after{content:'−'}
+ .at-living .room-controls{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center;margin:0;padding:8px 0 0;border-top:1px solid #ddd6c8;gap:0 10px}
+ .at-living .room-toggle[aria-expanded=false]+.room-controls{display:none}
+ .at-living .room-controls label,.at-living .room-controls input{grid-column:1/-1}
+ .at-living .room-controls input{min-height:40px}
+ .at-living .window-toggle{display:block;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+}
+
+/* The project strip and the building share the same reading order. */
+body{--strip:116px;--line:#c7c5b9;--accent:#974d3b;--wash:#e8e5da}
+body.evening{--line:#5c676c;--accent:#f0c394;--wash:#344551}
+.heading{z-index:1;top:5%}
+.heading h1{font:600 clamp(32px,3.7vw,60px)/1.12 Georgia,"Songti SC","STSong",serif;letter-spacing:-.055em}
+.heading p{margin:0 0 8px;font-size:14px;letter-spacing:.08em}
+.closeview .heading{opacity:1}
+#viewport{bottom:var(--strip)}
+footer{height:var(--strip);display:grid;grid-template-columns:1fr auto;grid-template-rows:32px 1fr;align-items:center;gap:0;border-top:1px solid var(--line);padding:0 0 8px}
+footer>span{font-size:13px;letter-spacing:.015em}
+footer #resetView{min-height:30px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+footer nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-self:stretch;gap:12px}
+footer [data-go]{position:relative;display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:6px 10px;border:0;border-top:1px solid var(--line);transition:background .2s}
+footer [data-go] img{display:block;width:clamp(64px,7vw,100px);height:52px;object-fit:contain;background:#eceae4}
+footer [data-go]>span{width:auto;font-size:17px;font-weight:600}
+footer [data-go] small{display:block;font-weight:400;margin-top:3px}
+footer [data-go][aria-current=true]{background:var(--wash);border-bottom:0;box-shadow:inset 0 2px var(--accent)}
+footer [data-go]:focus-visible{outline-offset:-3px}
+@media(hover:hover){footer [data-go]:hover{background:var(--wash)}}
+#panel,.closeview #panel{bottom:calc(var(--strip) + 10px)}
+@media(max-width:650px){
+ body{--strip:calc(94px + env(safe-area-inset-bottom))}
+ footer{grid-template-rows:28px 1fr;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ footer>span{text-align:left;font-size:11px}
+ footer nav{gap:4px}
+ footer [data-go]{gap:5px;padding:4px 2px;min-width:0}
+ footer [data-go] img{width:30%;height:38px}
+ footer [data-go]>span{font-size:14px}
+ footer [data-go] small{font-size:11px}
+ .heading{max-width:calc(90% - 110px)}
+ .heading h1{font-size:clamp(25px,7.2vw,39px)}
+ .heading p{font-size:13px;margin-bottom:5px}
+}
+@media(max-height:550px){body{--strip:70px}footer{grid-template-rows:22px 1fr;padding:0}footer [data-go] img{height:28px}footer [data-go]{padding-block:1px}.heading h1{font-size:24px}}
+
+.box-office .stub{touch-action:none;border-bottom:4px solid #955543;background:linear-gradient(155deg,#ddc19a,#f7e8cc 55%)}
+.box-office #ticket-routes{inset:0 auto auto 0;width:176px;padding:5px 7px;justify-items:stretch;text-align:center;transform-origin:center top;background:linear-gradient(#f7e9d1,#eddbb8);transform:rotateX(-95deg);visibility:hidden}
+.box-office.turned #ticket-routes{transform:rotateX(0);visibility:visible}
+#ticket-routes a{display:grid;align-content:center;justify-items:center;min-height:36px;color:#713d31;text-decoration:none}
+#ticket-routes a+a{border-left:1px dashed #ac9273}
+#ticket-routes small{font:10px/1.3 system-ui}
+#ticket-routes .refold{grid-column:1/-1}
+@media(max-width:650px){.box-office #ticket-routes{width:145px;grid-template-columns:1fr;top:-22px}#ticket-routes a{grid-template-columns:1fr 1fr;align-items:center;min-height:44px}#ticket-routes a+a{border-left:0;border-top:1px dashed #ac9273}#ticket-routes .refold{min-height:32px}}
+
+/* A warm pool of light sits on the pavement, in the same coordinate system as the window. */
+.threshold-light{position:absolute;left:-108px;top:-49px;width:216px;height:98px;transform:translate3d(0,-2px,120px) rotateX(90deg);background:radial-gradient(ellipse at 50% 5%,#ffe09c 0%,#ffd480ad 35%,transparent 72%);opacity:var(--room-light,0);pointer-events:none}
+.living .window-leaf .window-glass>.plane-front{background:linear-gradient(120deg,#e1f4ec24,transparent 55%),var(--lit-pane,#3b4b4c);opacity:.52}
+.living .living-glass>.plane-front{background:radial-gradient(ellipse at 48% 45%,#fff3bd2e,transparent 64%),var(--lit-pane,#3b4b4c)}
+.living .living-glass>.plane-front:after{background:radial-gradient(at 48% 46%,#fff9d3,transparent 66%);opacity:var(--room-light,0)}
+.living .lamp>.plane-front{background:var(--lit-pane,#3b4b4c)}
+.room-blinds{position:absolute;left:-100px;top:-65px;transform:translateZ(74px);transform-style:preserve-3d;pointer-events:none}
+.room-blinds i{position:absolute;left:0;width:200px;height:7px;background:linear-gradient(#a69e8a,#77796e);border-bottom:1px solid #5b625a;transform:rotateX(var(--slat-angle,76deg));transition:transform .52s ease}
+.lighting-scenes{grid-column:1/-1;display:flex;gap:6px}
+.lighting-scenes button{padding:0 12px;min-height:44px;font-size:14px;border-bottom:2px solid transparent;color:#504d43}
+.lighting-scenes [aria-pressed=true]{border-color:#956747;color:#663e29;font-weight:650}
+.room-controls output{font-variant-numeric:tabular-nums}
+.room-controls input{touch-action:pan-y;min-height:44px}
+@media(prefers-reduced-motion:reduce){.room-blinds i{transition:none}}
+
+/* The hit target stays still while the perforated part moves under the finger. */
+.box-office .stub{display:block;padding:0;background:none;border:0;box-shadow:none;cursor:grab;transform:none;transition:none}
+.box-office.turned .stub{transform:none;pointer-events:none}
+.stub .ticket-head,.stub .ticket-paper{position:absolute;left:0;width:100%;border:0;padding:0;text-align:center;color:#543d30}
+.stub .ticket-head{top:0;height:24px;background:#dfc8a6;border-top:3px solid #864b36;font:600 13px/21px Georgia,serif;letter-spacing:.12em}
+.stub .ticket-paper{inset:24px 0 0;display:grid;place-content:center;gap:3px;background:linear-gradient(155deg,#f9edd9,#e5cba3);border-top:1px dashed #a78060;box-shadow:0 3px 4px #37271733;transform-origin:15% 0;transform:translate3d(0,calc(var(--pull,0)*18px),0) rotateZ(calc(var(--pull,0)*7deg)) rotateX(calc(var(--pull,0)*-33deg));transition:transform .24s ease-out,opacity .18s}
+.ticket-paper b{font:600 15px/1.2 system-ui}.ticket-paper i{justify-self:center;width:33px;height:4px;background:repeating-linear-gradient(90deg,#806349 0 1px,transparent 1px 3px)}
+.pulling .ticket-paper{transition:none}.pulling .stub{cursor:grabbing}
+.turned .ticket-paper{transform:translate3d(3px,36px,9px) rotateZ(10deg) rotateX(-47deg);opacity:0}
+.turned .ticket-head{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.stub .ticket-paper,.box-office #ticket-routes{transition:none}.pulling .ticket-paper{transform:none;opacity:calc(1 - var(--pull,0)*.45)}}
+
+.counter .fortune-slip{width:128px;padding:9px 8px 2px;text-align:center;border-top:3px solid #a8483d;background:#fff8e8;color:#563a30}
+.fortune-slip .fortune-copy{display:block;font:13px/1.4 Georgia,"Songti SC",serif}
+.counter .fortune-slip button{position:static;width:100%;min-height:44px;margin:5px 0 0;padding:5px 0;border-top:1px dashed #c7ad91;text-decoration:none}
+.fortune-slip strong,.fortune-slip small{display:block}.fortune-slip strong{font-size:15px}.fortune-slip small{color:#8b463c;font-size:12px}
+html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.rear){background:var(--front);background:color-mix(in srgb,var(--front) 50%,#283647)}body.evening .side{background:var(--side);background:color-mix(in srgb,var(--side) 37%,#253345)}body.evening .roof{background:var(--top);background:color-mix(in srgb,var(--top) 54%,#37485a)}#resetView{color:#5e584d}body.evening #resetView{color:#d4dce0}@media(max-width:650px){footer nav{gap:6px}footer [data-go]{gap:6px;padding:5px 4px}footer [data-go] img{width:34%;height:36px}}.noscript-banner{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;padding:24px;text-align:center;background:#f6f4ee;color:#443b33;font:16px/1.6 system-ui,sans-serif}</style><body><noscript><div class="noscript-banner"><h2>Niana · 街角交互作品集</h2><p>当前预览环境禁用了脚本，请将此 HTML 文件下载到本地后，使用 Chrome、Edge 或 Safari 浏览器打开体验完整 3D 交互。</p></div></noscript><header><b>Niana<span>.</span></b><nav class="header-links"><button id="timeOfDay" aria-pressed="false">入夜看看</button><a href="journal-edition.html">作品目录</a></nav></header><main id="viewport"><div class="heading"><p id="sceneType">交互设计作品集</p><h1 id="sceneTitle">街角作品集</h1></div><div class="anchor"><div id="lens"><div id="world"></div></div></div></main>
+<section id="panel" hidden aria-live="polite"><button id="back">返回街区</button><h2 id="pname"></h2><p id="note"></p><button id="action"></button><a id="caseLink">阅读项目</a></section><footer><span>拖动环绕 · 双指或滚轮缩放</span><button id="resetView">复位视角</button><nav aria-label="街区地点"><button data-go="0"><img alt="" src="assets/street-b9dd4083cd.webp"><span>咖啡店<small>口味探索</small></span></button><button data-go="1"><img alt="" src="assets/street-58b80cc357.webp"><span>电影院<small>观影决策</small></span></button><button data-go="2"><img alt="" src="assets/street-a14fded06c.webp"><span>住宅<small>智能家居</small></span></button></nav></footer><script>window.covers=Array.from(document.querySelectorAll('footer [data-go] img'),function(im){return im.src;});const docs=window.docs={'film-case.html':1,'living-case.html':1,'coffee-case.html':1,'link-coffee.html':1,'journal-edition.html':1};
+let frames=[];
+let _fallbackState={};
+function appState(){try{return history.state&&typeof history.state==='object'?history.state:_fallbackState}catch(e){return _fallbackState}}
+function safePushState(st,title,url){_fallbackState=st||{};try{history.pushState(st,title,url);return true}catch(e){return false}}
+function safeReplaceState(st,title,url){_fallbackState=st||{};try{history.replaceState(st,title,url)}catch(e){}}
+function sheetTargets(){const s=appState().sheetStack;return Array.isArray(s)?s:[]}
+let navigating=false;
+function goBack(steps=1){
+ if(navigating)return;
+ navigating=true;
+ try{history.go(-steps)}catch(e){_fallbackState={};syncUI()}
+ setTimeout(()=>{navigating=false},400);
+}
+function closeSheet(){if(frames.length)goBack()}
+function syncSheets(){
+ const wanted=sheetTargets();
+ while(frames.length>wanted.length)frames.pop().remove();
+ while(frames.length<wanted.length)frames.push(buildSheet(wanted[frames.length]));
+ frames.forEach((pane,i)=>{pane.hidden=i!==frames.length-1});
+}
+function syncUI(){
+ syncSheets();
+ if(typeof syncPortal==='function')syncPortal();
+}
+window.addEventListener('popstate',()=>{navigating=false;syncUI()});
+function returnToStreet(){
+ const steps=sheetTargets().length+(appState().coffeeMode?1:0);
+ if(steps>0)goBack(steps);else overview();
+}
+function buildSheet(target){
+ const u=new URL(target,'https://offline.local/'),name=u.pathname.split('/').pop();
+ const pane=document.createElement('section');pane.style.cssText='position:fixed;inset:0;z-index:1000;background:white';
+ const back=document.createElement('button');back.textContent=frames.length?'返回上一页':'返回街区';back.style.cssText='width:100%;height:44px;background:#f6f4ee;text-align:left;padding-left:18px';back.onclick=closeSheet;
+ const frame=document.createElement('iframe');frame.style.cssText='border:0;width:100%;height:calc(100% - 44px)';frame.title='作品详情';pane.append(back,frame);document.body.append(pane);
+ frame.src=name+u.search+u.hash;
+ frame.onload=()=>{let doc=frame.contentDocument;if(!doc)return;
+  doc.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const dest=a.getAttribute('href');if(dest.startsWith('#'))return;e.preventDefault();if(/^journal-edition\.html/.test(dest)&&frames.length>1){closeSheet();return}if(/^(niana-street|selected-designs|journal-edition)\.html/.test(dest)){returnToStreet();return}openSheet(dest)},true);
+  doc.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeSheet()}},true);
+ };
+ return pane;
+}
+function openSheet(target){
+ const name=new URL(target,'https://offline.local/').pathname.split('/').pop();
+ if(name==='niana-street.html'){returnToStreet();return}
+ if(!docs[name])return;
+ const stack=sheetTargets();
+ if(stack[stack.length-1]===target)return;
+ safePushState({...appState(),sheetStack:[...stack,target]},'','#sheet');
+ syncUI();
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');
+ if(!a||a.closest('.coffee-portal'))return;
+ const target=a.getAttribute('href');
+ if(!target)return;
+ const dest=new URL(target,location.href);
+ if(dest.origin!==location.origin)return;
+ const name=dest.pathname.split('/').pop();
+ if(!docs[name])return;
+ e.preventDefault();
+ openSheet(dest.href);
+});
+</script><script>// Every architectural part has six faces in the same street coordinate system.
+function addBlock(parent, material, centre, size, tilt = 0) {
+  const [x, y, z] = centre;
+  const [width, height, depth] = size;
+  const block = document.createElement('div');
+  block.className = 'model-block ' + material;
+  block.setAttribute('aria-hidden', 'true');
+  block.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateX(${tilt}deg)`;
+  const panels = [
+    ['front', width, height, 'rotateY(0deg)', depth / 2],
+    ['rear', width, height, 'rotateY(180deg)', depth / 2],
+    ['right', depth, height, 'rotateY(90deg)', width / 2],
+    ['left', depth, height, 'rotateY(-90deg)', width / 2],
+    ['top', width, depth, 'rotateX(90deg)', height / 2],
+    ['base', width, depth, 'rotateX(-90deg)', height / 2]
+  ];
+  for (const [side, w, h, rotation, offset] of panels) {
+    const panel = document.createElement('i');
+    panel.className = 'plane-' + side;
+    Object.assign(panel.style, {
+      width: w + 'px', height: h + 'px', left: -w / 2 + 'px', top: -h / 2 + 'px',
+      transform: `${rotation} translateZ(${offset}px)`
+    });
+    block.append(panel);
+  }
+  parent.append(block);
+  return block;
+}
+
+function addSign(parent, text, centre, size, material = 'cream-sign') {
+  const sign = addBlock(parent, material, centre, size);
+  sign.querySelector('.plane-front').textContent = text;
+  return sign;
+}
+
+function addWindow(parent, x, y, width, height, z = 72, glass = 'window-glass') {
+  addBlock(parent, glass, [x, y, z], [width, height, 2]);
+  for (const offset of [-width / 2, width / 2]) {
+    addBlock(parent, 'window-frame', [x + offset, y, z + 4], [4, height + 7, 7]);
+  }
+  for (const offset of [-height / 2, height / 2]) {
+    addBlock(parent, 'window-frame', [x, y + offset, z + 4], [width + 4, 4, 7]);
+  }
+  addBlock(parent, 'window-frame', [x, y, z + 4], [2, height, 5]);
+  addBlock(parent, 'window-sill', [x, y + height / 2 + 3, z + 6], [width + 12, 4, 15]);
+}
+
+function addElevation(building, angle) {
+  const elevation = document.createElement('div');
+  elevation.className = 'model-elevation';
+  elevation.style.transform = `rotateY(${angle}deg)`;
+  building.append(elevation);
+  return elevation;
+}
+
+function addPlanter(parent, x, y, z, width = 30) {
+  addBlock(parent, 'planter', [x, y - 8, z], [width, 16, 20]);
+  addBlock(parent, 'soil', [x, y - 16, z], [width - 4, 1, 16]);
+  for (const offset of [-width / 3, 0, width / 3]) {
+    addBlock(parent, 'foliage', [x + offset, y - 22, z], [width / 3 + 2, 13, 13]);
+  }
+}
+
+function buildStreetModel(world) {
+  addBlock(world, 'foundation', [0, 21, 35], [1120, 32, 580]);
+  addBlock(world, 'asphalt', [0, 3, 35], [1118, 4, 578]);
+  addBlock(world, 'sidewalk', [0, -1, -20], [1106, 6, 390]);
+  addBlock(world, 'curbstone', [0, -1, 176], [1106, 6, 5]);
+  addBlock(world, 'far-curb', [0, -1, 313], [1106, 6, 22]);
+  for (let x = -494; x < 520; x += 86) {
+    addBlock(world, 'road-paint', [x, .5, 245], [40, 1, 2]);
+  }
+  for (let z = 188; z < 301; z += 19) {
+    addBlock(world, 'road-paint', [166, .5, z], [55, 1, 10]);
+  }
+  // Fixed to the sidewalk, so the lanterns and their light turn with the street.
+  for (const x of [-478, 466]) {
+    const z = 139;
+    addBlock(world, 'street-iron', [x, -9, z], [14, 10, 14]);
+    addBlock(world, 'street-iron', [x, -70, z], [4, 118, 4]);
+    addBlock(world, 'street-iron', [x, -132, z], [19, 3, 19]);
+    addBlock(world, 'lantern-pane', [x, -143, z], [15, 19, 15]);
+    addBlock(world, 'street-iron', [x, -154, z], [22, 3, 22]);
+    const pool = document.createElement('div');
+    pool.className = 'pavement-light';
+    pool.setAttribute('aria-hidden','true');
+    pool.style.transform = 'translate3d('+x+'px,-5px,'+z+'px) rotateX(90deg)';
+    world.append(pool);
+  }
+  const cafe = world.querySelector('.cafe');
+  const film = world.querySelector('.film');
+  const flat = world.querySelector('.living');
+
+  // Café counter, folded canopy and ordering terminal.
+  addBlock(cafe, 'cream-trim', [0, -204, 0], [259, 8, 151]);
+  addSign(cafe, 'LINK COFFEE', [0, -178, 73], [227, 32, 7]);
+  addWindow(cafe, 0, -89, 211, 92, 71, 'coffee-interior');
+  for (const y of [-110, -87]) {
+    addBlock(cafe, 'timber', [-34, y, 74], [100, 3, 4]);
+    for (const x of [-72, -51, -30, -9]) addBlock(cafe, 'ceramic', [x, y - 7, 76], [10, 12, 7]);
+  }
+  addBlock(cafe, 'awning', [0, -143, 96], [249, 4, 55], -14);
+  addBlock(cafe, 'awning', [0, -131, 123], [249, 12, 3]);
+  addBlock(cafe, 'counter-sill', [0, -43, 82], [227, 7, 27]);
+  addBlock(cafe, 'cladding', [0, -20, 73], [211, 38, 7]);
+  const terminal = addBlock(cafe, 'terminal-case', [59, -62, 87], [25, 33, 5], -8);
+  terminal.querySelector('.plane-front').classList.add('menu-screen');
+  addBlock(cafe, 'terminal-case', [59, -44, 86], [23, 3, 12]);
+  const cat = document.createElement('div');
+  cat.className = 'cat-model';
+  cafe.append(cat);
+  addBlock(cat, 'ceramic', [-53, -54, 86], [22, 21, 15]);
+  addBlock(cat, 'ceramic', [-61, -67, 86], [5, 7, 8]);
+  addBlock(cat, 'ceramic', [-45, -67, 86], [5, 7, 8]);
+  addSign(cat, '· ω ·', [-53, -54, 95], [19, 11, 1], 'cat-face');
+  for (const x of [-60, -54, -48]) addBlock(cat, 'fortune-sticks', [x, -74, 83], [2, 18, 2]);
+  addPlanter(cafe, -103, 0, 103, 25);
+
+  // Cinema doors, stepped parapet, ticket booth and projecting marquee.
+  addBlock(film, 'cinema-cap', [0, -230, 0], [259, 7, 150]);
+  addBlock(film, 'cinema-cap', [0, -240, 0], [199, 14, 145]);
+  addBlock(film, 'cinema-cap', [0, -252, -3], [137, 10, 135]);
+  addSign(film, 'CINEMA', [0, -194, 74], [218, 38, 6], 'cinema-sign');
+  addWindow(film, 55, -57, 68, 107, 72, 'cinema-doors');
+  addWindow(film, -54, -57, 57, 72, 78, 'coffee-interior');
+  addBlock(film, 'cream-trim', [-54, -16, 79], [65, 31, 16]);
+  addSign(film, 'TICKET', [-54, -103, 80], [70, 17, 13]);
+  addBlock(film, 'marquee', [0, -139, 91], [259, 18, 56]);
+  addBlock(film, 'cream-trim', [0, -152, 85], [259, 5, 47]);
+  for (const x of [-106, 106]) {
+    addBlock(film, 'cream-trim', [x, -58, 75], [21, 49, 6]);
+    addBlock(film, 'poster', [x, -58, 79], [15, 42, 2]);
+  }
+  addBlock(film, 'step', [0, -2, 90], [208, 4, 39]);
+
+  // Townhouse glazing, deep balconies and separate metal railings.
+  addBlock(flat, 'terrace', [0, -269, 0], [261, 9, 152]);
+  addSign(flat, 'SMART LIVING', [0, -79, 74], [239, 22, 6]);
+  addWindow(flat, 0, -37, 207, 66, 72, 'living-glass');
+  for (const direction of [-1, 1]) {
+    const leaf = document.createElement('div');
+    leaf.className = 'window-leaf ' + (direction < 0 ? 'leaf-left' : 'leaf-right');
+    flat.append(leaf);
+    addBlock(leaf, 'window-glass', [-direction * 51, -37, 0], [102, 66, 2]);
+    for (const y of [-69, -5]) addBlock(leaf, 'window-frame', [-direction * 51, y, 2], [104, 2, 3]);
+    addBlock(leaf, 'window-frame', [-direction * 102, -37, 2], [2, 66, 3]);
+  }
+
+  // Each slat rotates around its own horizontal axis in front of the glazing.
+  const blinds = document.createElement('div');
+  blinds.className = 'room-blinds';
+  flat.append(blinds);
+  for (let row = 0; row < 7; row++) {
+    const slat = document.createElement('i');
+    slat.style.top = (row * 8) + 'px';
+    blinds.append(slat);
+  }
+  const spill = document.createElement('div');
+  spill.className = 'threshold-light';
+  flat.append(spill);
+
+  for (const level of [110, 197]) {
+    addWindow(flat, 0, -level - 30, 205, 53, 72);
+    addBlock(flat, 'terrace', [0, -level, 85], [251, 6, 43]);
+    addBlock(flat, 'railing', [0, -level - 20, 105], [247, 2, 2]);
+    for (let x = -120; x <= 120; x += 20) addBlock(flat, 'railing', [x, -level - 10, 105], [1.5, 20, 1.5]);
+    for (const x of [-121, 121]) addBlock(flat, 'railing', [x, -level - 20, 85], [2, 2, 40]);
+    addPlanter(flat, -80, -level - 3, 87, 40);
+  }
+  addPlanter(flat, -86, 0, 99, 42);
+  addBlock(flat, 'sofa', [49, -15, 75], [59, 21, 5]);
+  addBlock(flat, 'lamp', [-5, -40, 76], [23, 14, 3]);
+  addBlock(flat, 'railing', [-5, -20, 76], [2, 25, 2]);
+
+  // Side and rear windows continue the same architectural treatment.
+  for (const building of [cafe, film, flat]) {
+    const shadow = document.createElement('div');
+    shadow.className = 'building-shadow';
+    shadow.setAttribute('aria-hidden', 'true');
+    building.append(shadow);
+    const height = Number.parseFloat(building.style.getPropertyValue('--h'));
+    for (const angle of [-90, 90]) {
+      const side = addElevation(building, angle);
+      addWindow(side, 0, -68, 69, 63, 126);
+      if (height > 230) addWindow(side, 0, -181, 69, 63, 126);
+    }
+    const rear = addElevation(building, 180);
+    const rearButton = building.querySelector('.rear');
+    addSign(rear, rearButton.textContent, [0, -height + 24, 74], [218, 17, 3], 'back-sign');
+    rearButton.textContent = '';
+    addWindow(rear, -55, -76, 66, 58, 72);
+    addBlock(rear, 'back-door', [56, -43, 74], [42, 83, 5]);
+    addBlock(rear, 'window-sill', [56, -86, 76], [51, 3, 15]);
+    if (height > 230) addWindow(rear, 0, -187, 156, 55, 72);
+  }
+}
+</script><script>const shops=[
+ {name:'零刻 LINK COFFEE',sign:'LINK COFFEE',id:'cafe',x:-318,z:25,h:202,c:['#e7cfa4','#bc9c79','#d1b98e'],note:'柜台上的猫咪签筒，藏着今天的签语。',action:'抽一张签',url:'coffee-case'},
+ {name:'如影随心',sign:'CINEMA',id:'film',x:0,z:-40,h:228,c:['#9caea4','#788e83','#c6d0bd'],note:'售票窗里留了一张电影票。',action:'翻看票根',url:'film-case'},
+ {name:'Smart Living',sign:'Smart Living',id:'living',x:318,z:10,h:265,c:['#d7d9c5','#a7b09b','#bbc4ae'],note:'临街的这扇窗，连着客厅的灯。',action:'点亮客厅',url:'living-case'}
+];
+const $=id=>document.getElementById(id);
+const world=$('world'), lens=$('lens'), viewport=$('viewport');
+let pitch=-27,zoom=1;
+let active=-1,yaw=-24,start=null,dragged=false,lit=false;
+let wideView={yaw,pitch,zoom};
+const directory=document.querySelector('.header-links a');
+function rememberView(){
+ if(active===-1)wideView={yaw,pitch,zoom};
+ const view=[wideView.yaw,wideView.pitch,wideView.zoom].map(n=>Number(n.toFixed(4))).join(',');
+ const params=new URLSearchParams({view});
+ if(document.body.classList.contains('evening'))params.set('night','1');
+ directory.href='journal-edition.html?'+params;
+}
+shops.forEach((s,i)=>{
+ const el=document.createElement('div');el.className='building '+s.id;
+ el.style.cssText='--front:'+s.c[0]+';--side:'+s.c[1]+';--top:'+s.c[2]+';--h:'+s.h+'px;transform:translate3d('+s.x+'px,-4px,'+s.z+'px)';
+ el.innerHTML='<div class="roof"></div><div class="side"></div><div class="side left"></div><button class="face" aria-label="靠近'+s.name+'"><b>'+s.sign+'</b><span class="glass">'+['<span class="cat">·ω·</span>','ADMIT ONE',''][i]+'</span></button>';
+ const rear=document.createElement('button');
+ rear.className='rear';rear.tabIndex=-1;rear.textContent=s.sign;
+ rear.setAttribute('aria-label','靠近'+s.name);
+ rear.onclick=()=>{if(!dragged)visit(i)};
+ el.append(rear);
+ for(const surface of el.querySelectorAll('.side,.roof'))surface.onclick=()=>{if(!dragged)visit(i)};
+ el.querySelector('.face').onclick=()=>{if(!dragged)visit(i)};world.append(el);
+});
+buildStreetModel(world);
+const cafe=document.querySelector('.cafe');
+cafe.insertAdjacentHTML('beforeend', `<div class="counter">
+  <button class="terminal" aria-label="打开零刻点单屏"></button>
+  <div class="fortune"><button class="jar" aria-label="打开猫咪签筒"><small>抽一签</small></button></div>
+</div>`);
+const portal=document.createElement('dialog');
+portal.className='coffee-portal';
+portal.setAttribute('aria-label','零刻咖啡原型');
+portal.innerHTML='<nav><button type="button">返回咖啡亭</button><a href="coffee-case.html?from=street">看设计过程</a></nav><iframe title="零刻咖啡交互原型"></iframe>';
+document.body.append(portal);
+const demo=portal.querySelector('iframe');
+function syncPortal(){
+ const mode=history.state?.coffeeMode;
+ const sheetOpen=sheetTargets().length>0;if(location.hash!=='#cafe'||!['order','fortune'].includes(mode)||sheetOpen){
+  if(portal.open)portal.close();
+  return;
+ }
+ if(!portal.open)portal.showModal();
+ if(!demo.dataset.loaded){demo.dataset.loaded='1';demo.src='link-coffee.html';return}
+ const app=demo.contentWindow;
+ if(!app.linkCoffeeCatEntry)return;
+ if(mode==='fortune' && history.state?.drink){app.linkCoffeeCatEntry.close();app.openDetail(history.state.drink)}
+ else if(mode==='fortune'){app.showPage('home');app.linkCoffeeCatEntry.open()}
+ else{app.linkCoffeeCatEntry.close();app.showPage('order')}
+}
+let portalTrigger;
+function openPortal(mode,drink=null){
+ if(portal.open&&appState().coffeeMode===mode)return;
+ portalTrigger=document.activeElement;
+ safePushState({...appState(),coffeeMode:mode,drink},'','#cafe');
+ syncUI();
+}
+demo.onload=()=>{syncPortal();const d=demo.contentDocument;if(d&&d.documentElement&&!d.documentElement.dataset.escBound){d.documentElement.dataset.escBound='1';d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();goBack()}},true)}};
+portal.addEventListener('close',()=>{if(portalTrigger?.isConnected)portalTrigger.focus({preventScroll:true})});
+portal.querySelector('button').onclick=()=>goBack();
+portal.oncancel=e=>{e.preventDefault();goBack()};
+const portalCaseLink=portal.querySelector('nav a');
+portalCaseLink.onclick=e=>{
+ const dest=new URL(portalCaseLink.href);
+ if(!docs[dest.pathname.split('/').pop()])return;
+ e.preventDefault();
+ openSheet(dest.href);
+};
+cafe.querySelector('.terminal').onclick=()=>openPortal('order');
+
+function cafeState(open){
+ document.body.classList.toggle('at-cafe',open);
+ cafe.querySelector('.face').tabIndex=open?-1:0;
+ cafe.querySelector('.counter').inert=!open;
+
+ cafe.querySelector('.jar small').textContent='抽一签';
+}
+cafeState(false);
+const cinema=document.querySelector('.film');
+cinema.insertAdjacentHTML('beforeend', `<div class="box-office">
+ <button class="stub" aria-expanded="false" aria-controls="ticket-routes"><span class="ticket-head">如影随心</span><span class="ticket-paper"><b>下拉取票</b><i aria-hidden="true"></i></span></button>
+ <div id="ticket-routes" inert><strong>今晚在哪儿看？</strong>
+ <a href="film-case.html?from=street&amp;mode=cinema#watch">去影院<small>院线热映</small></a>
+ <a href="film-case.html?from=street&amp;mode=home#watch">在家看<small>经典老片</small></a><button class="refold" aria-label="翻回票根正面">收起</button></div></div>`);
+const booth=cinema.querySelector('.box-office'),stub=booth.querySelector('.stub'),routes=$('ticket-routes');
+let ticketStart=null;
+let suppressPointerClick=false;
+const tearDistance=56;
+function resetPull(){
+ ticketStart=null;
+ booth.classList.remove('pulling');
+ booth.style.removeProperty('--pull');
+}
+function revealRoutes(){
+ if(active!==1 || booth.classList.contains('turned'))return;
+ booth.classList.add('turned');routes.inert=false;stub.inert=true;stub.setAttribute('aria-expanded','true');
+ routes.querySelector('a').focus({preventScroll:true});
+}
+stub.onclick=e=>{
+ if(e.detail && suppressPointerClick)return;
+ revealRoutes();
+};
+stub.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ e.stopPropagation();
+ suppressPointerClick=false;
+ ticketStart={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+ stub.setPointerCapture(e.pointerId);
+ booth.classList.add('pulling');
+};
+stub.onpointermove=e=>{
+ if(ticketStart?.id!==e.pointerId)return;
+ const dy=e.clientY-ticketStart.y;
+ if(Math.hypot(e.clientX-ticketStart.x,dy)>7)ticketStart.moved=true;
+ booth.style.setProperty('--pull',String(Math.max(0,Math.min(1,dy/tearDistance))));
+};
+stub.onpointerup=e=>{
+ if(ticketStart?.id!==e.pointerId)return;
+ const dy=e.clientY-ticketStart.y;
+ const dx=e.clientX-ticketStart.x;
+ suppressPointerClick=ticketStart.moved||Math.hypot(dx,dy)>7;
+ if(dy>=tearDistance && dy>Math.abs(dx))revealRoutes();
+ resetPull();
+};
+stub.onpointercancel=stub.onlostpointercapture=resetPull;
+function cinemaState(open){
+ resetPull();
+ document.body.classList.toggle('at-film',open);
+ cinema.querySelector('.face').tabIndex=open?-1:0;
+ booth.inert=!open;booth.classList.remove('turned');stub.inert=false;routes.inert=true;stub.setAttribute('aria-expanded','false');
+}
+booth.querySelector('.refold').onclick=()=>{cinemaState(true);stub.focus({preventScroll:true})};
+cinemaState(false);
+function pointersInMotion(){return document.body.classList.contains('drag')}
+function position(){
+ if(!pointersInMotion())rememberView();
+ const s=shops[active],w=viewport.clientWidth,h=viewport.clientHeight;
+ const portrait = w <= 650 && h > w;
+ const overviewWidth = portrait ? 1140 : 1390;
+ const scale=s?Math.min(w/340,h/325,2.25):Math.min(w/overviewWidth,h/650,1.15);
+ lens.style.transform='scale('+(scale*zoom)+')';
+ world.style.transform='rotateX('+ pitch+'deg) rotateY('+yaw+'deg) translate3d('+(s?-s.x:0)+'px,'+(s?s.h*.48:35)+'px,'+(s?-s.z-70:0)+'px)';
+}
+function visit(i){
+ active=i;cafeState(i===0);cinemaState(i===1);const s=shops[i];yaw=360*Math.round((yaw+7)/360)-7;pitch=-9;zoom=1;document.body.classList.add('closeview');
+ $('panel').hidden=false;$('pname').textContent=s.name;$('note').textContent=s.note;$('action').textContent=i===2&&lit?'熄灭客厅':s.action;
+ document.querySelectorAll('[data-go]').forEach(button=>button.setAttribute('aria-current',String(Number(button.dataset.go)===i)));
+ $('caseLink').href=s.url+'.html?from=street';safeReplaceState(location.hash==='#'+s.id?appState():null,'','#'+s.id);position();window.dispatchEvent(new CustomEvent('streetviewchange'));
+}
+function overview(reset=false){active=-1;cafeState(false);cinemaState(false);yaw=360*Math.round((yaw+24)/360)-24;pitch=reset?-27:wideView.pitch;zoom=reset?1:wideView.zoom;if(!reset)yaw=wideView.yaw;document.body.classList.remove('closeview');$('panel').hidden=true;document.querySelectorAll('[data-go]').forEach(button=>button.removeAttribute('aria-current'));safeReplaceState(null,'',location.href.split('#')[0]);position();window.dispatchEvent(new CustomEvent('streetviewchange'))}
+$('back').onclick=()=>{const previous=active;overview();document.querySelector('[data-go="'+previous+'"]')?.focus({preventScroll:true})};
+$('resetView').onclick=()=>overview(true);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>visit(Number(b.dataset.go)));
+const pointers=new Map();
+let initialGap=0,initialZoom=1;
+function gap(){
+ const [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y);
+}
+viewport.onpointerdown=e=>{
+ if(pointers.size>=2||e.button!==0)return;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===1){start={x:e.clientX,y:e.clientY,yaw,pitch};dragged=false}
+ else{initialGap=Math.max(1,gap());initialZoom=zoom;dragged=true;document.body.classList.add('drag')}
+};
+viewport.onpointermove=e=>{
+ if(!pointers.has(e.pointerId))return;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===2){
+  viewport.setPointerCapture(e.pointerId);
+  zoom=Math.max(.75,Math.min(1.65,initialZoom*gap()/initialGap));position();return;
+ }
+ const dx=e.clientX-start.x,dy=e.clientY-start.y;
+ const threshold=e.pointerType==='touch'?10:5;
+ if(Math.hypot(dx,dy)<threshold&&!dragged)return;
+ dragged=true;viewport.setPointerCapture(e.pointerId);document.body.classList.add('drag');
+ yaw=start.yaw+dx*.32;
+ pitch=Math.max(-56,Math.min(-4,start.pitch-dy*.16));position();
+};
+viewport.addEventListener('wheel',e=>{
+ e.preventDefault();zoom=Math.max(.75,Math.min(1.65,zoom*Math.exp(-e.deltaY*.001)));position();
+},{passive:false});
+function release(e){
+ if(!pointers.delete(e.pointerId))return;
+ if(pointers.size){const [point]=pointers.values();start={...point,yaw,pitch};return}
+ start=null;document.body.classList.remove('drag');rememberView();
+}
+window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
+viewport.addEventListener('click',e=>{if(dragged&&e.detail){e.preventDefault();e.stopImmediatePropagation()}},true);
+window.addEventListener('resize',position);
+window.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(frames.length){e.preventDefault();closeSheet();return}
+ if(portal.open)return;
+ if(document.body.classList.contains('closeview'))$('back').click();
+});
+const params=new URLSearchParams(history.state?.streetScene||location.search);
+const saved=(params.get('view')||'').split(',').map(Number);
+if(saved.length===3&&saved.every(Number.isFinite)&&saved[1]>=-56&&saved[1]<=-4&&saved[2]>=.75&&saved[2]<=1.65){
+ [yaw,pitch,zoom]=saved;wideView={yaw,pitch,zoom};
+}
+if(params.get('night')==='1')window.addEventListener('DOMContentLoaded',()=>$('timeOfDay').click());
+directory.addEventListener('focus',rememberView);
+directory.addEventListener('click',rememberView);
+// Carry both the street overview and the storefront framing through a case visit.
+function updateCaseDestination(event){
+ const link=event.target.closest('a[href]');
+ if(!link)return;
+ let url;try{url=new URL(link.href);}catch(e){return;}
+ if(url.origin!==location.origin||url.searchParams.get('from')!=='street')return;
+ const scene=new URL(directory.href).searchParams;
+ url.searchParams.set('view',scene.get('view'));
+ if(document.body.classList.contains('evening'))url.searchParams.set('night','1');
+ else url.searchParams.delete('night');
+ url.searchParams.set('near',[yaw,pitch,zoom].map(n=>Number(n.toFixed(4))).join(','));
+ if(event.type==='click')safeReplaceState({...appState(),streetScene:url.searchParams.toString()},'');
+ link.href=url.href;
+}
+document.addEventListener('click',updateCaseDestination,true);
+document.addEventListener('focusin',updateCaseDestination);
+if(matchMedia('(pointer:coarse)').matches)document.querySelector('footer>span').textContent='点建筑进入 · 单指环绕 · 双指缩放';
+const initial=shops.findIndex(s=>'#'+s.id===location.hash);if(initial>=0)visit(initial);else position();
+const near=(params.get('near')||'').split(',').map(Number);
+if(initial>=0&&near.length===3&&near.every(Number.isFinite)&&near[1]>=-56&&near[1]<=-4&&near[2]>=.75&&near[2]<=1.65){
+ [yaw,pitch,zoom]=near;position();
+}
+syncUI();
+</script><script>// Small, reversible interactions belong to the physical objects in each shop.
+const residence = world.querySelector('.living');
+const catModel = cafe.querySelector('.cat-model');
+const jarButton = cafe.querySelector('.jar');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let drawTimer;
+let fortuneIndex = -1;
+let brightness = 70;
+let previousBrightness = 70;
+let windowOpen = false;
+let cinemaLights = false;
+const fortunes = [
+  { id: 'yuzu', name: '柚香美式', note: '宜尝点清新的。' },
+  { id: 'flatwhite', name: '澳白', note: '宜留一口醇厚。' },
+  { id: 'oat', name: '燕麦拿铁', note: '宜慢享谷物香。' }
+];
+
+const slip = document.createElement('div');
+slip.className = 'fortune-slip';
+slip.hidden = true;
+slip.innerHTML = '<span class="fortune-copy" role="status"></span><button type="button"><strong></strong><small>查看这杯</small></button>';
+cafe.querySelector('.counter').append(slip);
+slip.querySelector('button').onclick = () => openPortal('fortune', fortunes[fortuneIndex].id);
+jarButton.setAttribute('aria-expanded', 'false');
+jarButton.setAttribute('aria-label', '摇一摇猫咪签筒');
+jarButton.onclick = () => {
+  if (drawTimer || active !== 0) return;
+  slip.hidden = true;
+  jarButton.setAttribute('aria-expanded', 'false');
+  jarButton.setAttribute('aria-busy', 'true');
+  $('action').textContent='摇签中…';
+  jarButton.querySelector('small').textContent = '摇签中';
+  catModel.classList.add('shaking');
+  drawTimer = setTimeout(() => {
+    drawTimer = undefined;
+    catModel.classList.remove('shaking');
+    jarButton.removeAttribute('aria-busy');
+    const choices = fortunes.map((_, index) => index).filter(index => index !== fortuneIndex);
+    fortuneIndex = choices[Math.floor(Math.random() * choices.length)];
+    const pick = fortunes[fortuneIndex];
+    slip.querySelector('.fortune-copy').textContent = pick.note;
+    slip.querySelector('strong').textContent = pick.name;
+    slip.querySelector('button').setAttribute('aria-label', '查看' + pick.name);
+    slip.hidden = false;
+    $('action').textContent='再抽一签';
+    jarButton.setAttribute('aria-expanded', 'true');
+    jarButton.querySelector('small').textContent = '再抽一签';
+  }, reducedMotion.matches ? 0 : 600);
+};
+
+new MutationObserver(()=>{
+  if(active===1)$('action').textContent=booth.classList.contains('turned')?'收起票根':'翻开票根';
+}).observe(booth,{attributes:true,attributeFilter:['class']});
+
+const cinemaSwitch = document.createElement('button');
+cinemaSwitch.className = 'cinema-switch';
+cinemaSwitch.setAttribute('aria-label', '点亮影院招牌');
+cinemaSwitch.setAttribute('aria-pressed', 'false');
+cinemaSwitch.innerHTML = '<span>点亮招牌</span>';
+cinema.append(cinemaSwitch);
+function updateCinemaLights() {
+  cinema.classList.toggle('marquee-on', cinemaLights);
+  cinemaSwitch.setAttribute('aria-pressed', String(cinemaLights));
+  cinemaSwitch.setAttribute('aria-label', cinemaLights ? '熄灭影院招牌' : '点亮影院招牌');
+  cinemaSwitch.querySelector('span').textContent = cinemaLights ? '熄灭招牌' : '点亮招牌';
+}
+cinemaSwitch.onclick = () => {
+  cinemaLights = !cinemaLights;
+  updateCinemaLights();
+};
+
+const windowHandle = document.createElement('button');
+windowHandle.className = 'window-handle';
+windowHandle.setAttribute('aria-label', '打开客厅窗户');
+windowHandle.setAttribute('aria-pressed', 'false');
+windowHandle.innerHTML = '<span>开窗</span>';
+residence.append(windowHandle);
+const roomControls = document.createElement('div');
+roomControls.className = 'room-controls';
+roomControls.id = 'room-controls';
+const roomToggle = document.createElement('button');
+roomToggle.className = 'room-toggle';
+roomToggle.type = 'button';
+roomToggle.textContent = '调光';
+roomToggle.setAttribute('aria-label','调节客厅设备');
+roomToggle.setAttribute('aria-controls',roomControls.id);
+roomToggle.setAttribute('aria-expanded','false');
+roomToggle.onclick = () => {
+  roomToggle.setAttribute('aria-expanded',String(roomToggle.getAttribute('aria-expanded') !== 'true'));
+};
+
+roomControls.innerHTML = '<label for="roomBrightness">亮度 <output id="brightnessValue">70%</output></label><input id="roomBrightness" type="range" min="0" max="100" step="1" value="70" aria-label="客厅灯光亮度"><span id="windowState" role="status">窗户已关闭</span>';
+const scenes = document.createElement('div');
+scenes.className = 'lighting-scenes';
+scenes.setAttribute('role','group');
+scenes.setAttribute('aria-label','客厅灯光场景');
+let lightingScene = '';
+for (const [name, level] of [['阅读', 85], ['观影', 20]]) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = name;
+  button.onclick = () => {
+    lightingScene = name;
+    brightness = previousBrightness = level;
+    lit = true;
+    updateRoom();
+  };
+  scenes.append(button);
+}
+roomControls.prepend(scenes);
+const windowToggle = document.createElement('button');
+windowToggle.type = 'button';
+windowToggle.className = 'window-toggle';
+windowToggle.onclick = () => windowHandle.click();
+roomControls.append(windowToggle);
+$('panel').append(roomToggle,roomControls);
+const dimmer = $('roomBrightness');
+function updateRoom() {
+  const level = lit ? brightness : 0;
+  const strength = level / 100;
+  residence.style.setProperty('--room-light', strength);
+  residence.style.setProperty('--lit-pane', `rgb(${Math.round(59+195*strength)},${Math.round(75+147*strength)},${Math.round(76+66*strength)})`);
+  residence.style.setProperty('--slat-angle', lightingScene === '观影' ? '16deg' : '76deg');
+  for (const button of scenes.children) {
+    button.setAttribute('aria-pressed', String(lit && lightingScene === button.textContent));
+  }
+  dimmer.setAttribute('aria-valuetext', level + '%');
+  residence.classList.toggle('lit', lit);
+  residence.classList.toggle('ventilating', windowOpen);
+  if(active===2)$('action').textContent = lit ? '熄灭客厅' : '点亮客厅';
+  dimmer.value = lit ? brightness : 0;
+  $('brightnessValue').textContent = `${lit ? brightness : 0}%`;
+  windowHandle.setAttribute('aria-pressed', String(windowOpen));
+  windowHandle.setAttribute('aria-label', windowOpen ? '关闭客厅窗户' : '打开客厅窗户');
+  windowToggle.setAttribute('aria-pressed',String(windowOpen));
+  windowToggle.textContent = windowOpen ? '关闭窗户' : '打开窗户';
+  windowHandle.querySelector('span').textContent = windowOpen ? '关窗' : '开窗';
+  $('windowState').textContent = windowOpen ? '窗户已打开' : '窗户已关闭';
+  if (active === 2) $('note').textContent = lit ? '客厅灯光已开启。' : '客厅灯光已关闭。';
+}
+windowHandle.onclick = () => {
+  windowOpen = !windowOpen;
+  updateRoom();
+};
+dimmer.oninput = () => {
+  lightingScene = '';
+  brightness = Number(dimmer.value);
+  lit = brightness > 0;
+  if (lit) previousBrightness = brightness;
+  updateRoom();
+};
+$('action').onclick = () => {
+  if (active === 0) { jarButton.click(); return; }
+  if (active === 1) {
+    if(booth.classList.contains('turned'))booth.querySelector('.refold').click();
+    else stub.click();
+    return;
+  }
+  if (active !== 2) return;
+  lit = !lit;
+  if (lit) brightness = previousBrightness;
+  updateRoom();
+};
+
+const timeOfDay = $('timeOfDay');
+timeOfDay.onclick = () => {
+  const evening = document.body.classList.toggle('evening');
+  timeOfDay.textContent = evening ? '回到白天' : '入夜看看';
+  timeOfDay.setAttribute('aria-pressed', String(evening));
+  cinemaLights = evening;
+  updateCinemaLights();
+};
+function updateSceneControls() {
+  cinemaSwitch.inert = active !== 1;
+  windowHandle.inert = active !== 2;
+  if(active !== 2)roomToggle.setAttribute('aria-expanded','false');
+  document.body.classList.toggle('at-living', active === 2);
+  if (active !== 0) {
+    clearTimeout(drawTimer);
+    drawTimer = undefined;
+    slip.hidden = true;
+    catModel.classList.remove('shaking');
+    jarButton.removeAttribute('aria-busy');
+    jarButton.setAttribute('aria-expanded', 'false');
+  }
+  updateRoom();
+}
+window.addEventListener('streetviewchange', updateSceneControls);
+updateSceneControls();
+
+// Pair the model with the same project cover used in the printed directory.
+const projectPrint = document.createElement('button');
+projectPrint.type = 'button';
+projectPrint.className = 'project-print';
+projectPrint.hidden = true;
+projectPrint.innerHTML = '<img alt=""><span></span>';
+document.body.append(projectPrint);
+const cover = projectPrint.querySelector('img');
+const caption = projectPrint.querySelector('span');
+let printIndex = -1;
+
+function showPrint(index) {
+  if (index < 0) {
+    projectPrint.hidden = true;
+    printIndex = -1;
+    return;
+  }
+  if (printIndex !== index) {
+    printIndex = index;
+    cover.src = covers[index];
+    caption.textContent = shops[index].name;
+  }
+  projectPrint.hidden = false;
+  projectPrint.setAttribute('aria-label', (active < 0 ? '靠近' : '阅读项目：') + shops[index].name);
+}
+projectPrint.onclick = () => {
+  if (active < 0) visit(printIndex);
+  else $('caseLink').click();
+};
+shops.forEach((shop, index) => {
+  const building = world.querySelector('.building.' + shop.id);
+  const place = document.querySelector('[data-go="' + index + '"]');
+  for (const target of [building, place]) {
+    target.addEventListener('pointerover', event => {
+      if (active < 0 && event.pointerType === 'mouse' && !event.buttons) showPrint(index);
+    });
+    target.addEventListener('focusin', () => {
+      if (active < 0) showPrint(index);
+    });
+  }
+});
+window.addEventListener('streetviewchange', () => showPrint(active));
+showPrint(active);
+
+function updateSceneTitle(){
+  const title=$('sceneTitle');
+  title.textContent=active<0?'街角作品集':shops[active].name;
+  $('sceneType').textContent=active<0?'交互设计作品集':document.querySelector('[data-go="'+active+'"] small').textContent;
+  if(!reducedMotion.matches)title.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:260});
+}
+updateSceneTitle();
+window.addEventListener('streetviewchange',updateSceneTitle);
+</script></body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Niana · 交互设计手记</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#292722;font:16px/1.5 system-ui,sans-serif}header,footer,main{width:min(90%,1300px);margin:auto}header,footer,.caption{display:flex;align-items:center;justify-content:space-between;gap:16px}header{height:72px;border-bottom:1px solid #aaa79d}a,button{color:inherit;font:inherit}button{cursor:pointer;background:none;border:0}.intro{display:flex;align-items:baseline;gap:32px}.intro h1{font:italic clamp(82px,10vw,154px)/1 Georgia,serif;letter-spacing:-.085em;margin:.21em 0}.intro h1 span{color:#ac4734}.intro p{font-weight:600}.spread{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:6%;align-items:center}.spread nav button{width:100%;display:block;text-align:left;padding:20px 8px;border-top:1px solid #bdbab1;font-size:clamp(20px,2.3vw,36px);line-height:1.25}.spread nav small{display:block;font-size:13px;color:#67635a;margin:6px 0}.spread nav [aria-pressed=true]{color:#983d2d;border-top:2px solid}.stage{position:relative;height:clamp(300px,47vh,550px);perspective:1000px;background:#eae6db;overflow:hidden}.leaf{position:absolute;inset:0;width:100%;height:100%;padding:16px;background:#eeebe3;transform-origin:left center}.leaf img{width:100%;height:100%;object-fit:contain}.leaf[hidden]{display:none}.flip{animation:turn .48s ease-out}@keyframes turn{from{transform:rotateY(-26deg);opacity:.45}}.caption{padding:14px 0}.caption button,#close{white-space:nowrap;text-decoration:underline;text-underline-offset:5px}footer{margin-top:4vh;padding:18px 0;border-top:1px solid #aaa79d;font-size:14px}.space{background:#edf0ec}.space .spread{display:flex;flex-direction:column-reverse;gap:8px}.space .spread>div{width:100%}.space .stage{background:radial-gradient(ellipse at center,#fff,#dee4df);height:44vh;min-height:270px}.space .leaf{width:51%;left:24.5%;inset-block:8%;height:84%;background:#faf9f4;box-shadow:0 15px 25px #26352e26;transition:transform .55s,opacity .55s}.space .prev{transform:translateX(-70%) translateZ(-190px) rotateY(40deg);opacity:.68}.space .next{transform:translateX(70%) translateZ(-190px) rotateY(-40deg);opacity:.68}.space .current{z-index:1}.space nav{display:flex;width:100%;gap:16px}.space nav button{font-size:20px}dialog{border:0;background:#f7f5ee;color:inherit;width:min(850px,94vw);max-height:90dvh;padding:24px 5%}dialog::backdrop{background:#29272280}article h2{font:clamp(32px,5vw,62px)/1.15 Georgia,serif;margin:.5em 0}article img{width:100%;height:38vh;object-fit:contain;background:#eeebe3}article p{max-width:36em}article a{display:inline-block;margin:12px 20px 12px 0}@media(max-width:700px){.intro{gap:18px}.spread{display:flex;flex-direction:column-reverse;gap:10px;align-items:stretch}.stage{height:34vh;min-height:210px}.intro p,.caption{font-size:14px}.spread nav button{padding:10px 4px}.space nav{flex-wrap:wrap;gap:0}.space .leaf{width:66%;left:17%;padding:4px}.space nav small{display:inline;margin-left:10px}.space .stage{height:32vh}.caption button{padding:8px 0}}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+body:not(.space) .stage{border:1px solid #d4d0c5;box-shadow:3px 3px #f7f5ee,4px 4px #c8c2b8,7px 7px #f7f5ee,8px 8px #d7d1c7}body:not(.space) .leaf{background:linear-gradient(90deg,#d9d4c8,#f1eee7 3%,#f1eee7)}.caption{margin-top:8px}@media(max-width:700px){.intro{align-items:center}.intro p{white-space:nowrap}.caption strong{min-width:0}.spread nav button{min-height:48px}}
+</style><body><header><b>Niana 肖茵</b><a id="alternate"></a></header><main><section class="intro"><h1>Niana<span>.</span></h1><p id="subtitle"></p></section><section class="spread"><nav aria-label="项目目录"></nav><div><div class="stage"></div><div class="caption"><strong id="question"></strong><button id="read">阅读案例 ↗</button></div></div></section></main><footer>浙江科技大学 · 工业设计<span>交互设计作品集</span></footer><dialog><button id="close">返回目录</button><article></article></dialog><script>const projects=[
+ ['零刻 LINK COFFEE','小程序交互','第一次点咖啡，怎么找到合口味的一杯？','从「奶味足」这样的日常描述出发，再到饮品详情确认风味。','coffee-case.html'],
+ ['如影随心','信息架构','今晚去影院，还是在家看电影？','先区分院线热映和经典老片，再按情绪和类型缩小范围。','film-case.html'],
+ ['Smart Living','界面与图标','客厅里的设备，该从哪里找？','先选择房间，再看属于这个空间的设备、图标与状态。','living-case.html']
+];
+const space=document.body.classList.contains('space'),nav=document.querySelector('nav'),stage=document.querySelector('.stage'),dialog=document.querySelector('dialog');
+let active=0;
+alternate.textContent=space?'手记版':'三维展厅';alternate.href=space?'journal-edition.html':'gallery-walk.html';
+if(!space){
+ alternate.href='index.html'+location.search;
+ alternate.textContent='← 返回空间街道';
+}
+subtitle.textContent=space?'空间作品展':'交互设计手记';
+projects.forEach(([name,category],i)=>{
+ const tab=document.createElement('button');tab.innerHTML=name+'<small>'+category+'</small>';tab.onclick=()=>select(i);nav.append(tab);
+ const page=document.createElement('button');page.className='leaf';page.innerHTML='<img alt="'+name+' 项目封面" src="'+(window.parent&&window.parent!==window&&window.parent.covers?window.parent.covers[i]:["assets/street-b9dd4083cd.webp", "assets/street-58b80cc357.webp", "assets/street-a14fded06c.webp"][i])+'">';page.onclick=()=>active===i?openCase():select(i);stage.append(page);
+});
+function select(i){
+ active=i;try{history.replaceState(null,'','#'+(i+1));}catch(e){}question.textContent=projects[i][2];
+ [...nav.children].forEach((tab,n)=>tab.setAttribute('aria-pressed',n===i));
+ [...stage.children].forEach((page,n)=>{page.hidden=!space&&i!==n;page.className='leaf '+(i===n?'current flip':(n+1)%3===i?'prev':'next')});
+}
+function openCase(){
+ const [name,kind,q,note,url]=projects[active];
+ dialog.querySelector('article').innerHTML='<p>'+kind+'</p><h2>'+name+'</h2><img alt="'+name+' 项目画面" src="'+(window.parent&&window.parent!==window&&window.parent.covers?window.parent.covers[active]:["assets/street-b9dd4083cd.webp", "assets/street-58b80cc357.webp", "assets/street-a14fded06c.webp"][active])+'"><h3>'+q+'</h3><p>'+note+'</p><a href="'+url+'">阅读全文</a><button id="nextCase">下一件作品</button>';
+ document.querySelector('#nextCase').onclick=()=>{select((active+1)%3);openCase();dialog.scrollTop=0};
+ if(!dialog.open)dialog.showModal();
+}
+function readProject(){ const params=new URLSearchParams(location.search);params.set('from','journal');if(window.parent&&window.parent!==window&&typeof window.parent.openSheet==='function'){window.parent.openSheet(projects[active][4]+'?'+params);}else{location.href=projects[active][4]+'?'+params;} }
+if(!space){document.querySelectorAll('.leaf').forEach(page=>page.onclick=readProject);}
+document.querySelector('#read').onclick=space?openCase:readProject;document.querySelector('#close').onclick=()=>dialog.close();
+select(['#1','#2','#3'].includes(location.hash)?Number(location.hash.slice(1))-1:0);
+</script></body></html>
