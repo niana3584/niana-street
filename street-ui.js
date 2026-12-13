@@ -53,9 +53,24 @@ browseMode.onclick=()=>showSimpleView(!simpleRequested);
 function finishStreetSetup(){
  const supportsScene=window.CSS&&CSS.supports('transform-style','preserve-3d');
  const hasScene=world.querySelectorAll('.building').length===3;
- const visible=viewport.clientWidth>0&&viewport.clientHeight>150;
- if(supportsScene&&hasScene&&visible){
-  document.body.classList.add('street-ready');browseMode.hidden=false;
+ if(supportsScene&&hasScene){
+  // Embedded previews can start at zero width. Keep the static links available
+  // until layout resolves, then use the real viewport size for the camera.
+  let watcher;
+  const activate=()=>{
+   if(!viewport.clientWidth||viewport.clientHeight<151)return;
+   if(watcher)watcher.disconnect();
+   window.removeEventListener('resize',activate);
+   position();
+   document.body.classList.add('street-ready');
+   browseMode.hidden=false;
+  };
+  if('ResizeObserver' in window){
+   watcher=new ResizeObserver(activate);
+   watcher.observe(viewport);
+  }
+  window.addEventListener('resize',activate);
+  activate();
  }else{
   document.body.classList.add('simple-view');
   document.querySelectorAll('.view-tools,footer [data-go]').forEach(el=>{el.hidden=true});

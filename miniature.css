@@ -1,0 +1,174 @@
+/* Miniature street, dimensions are in local model pixels. */
+.street-page .anchor{perspective:3600px;top:59%}
+.street-page.closeview .anchor{top:51%}
+.street-page .heading{pointer-events:none;z-index:3;top:23px}
+.street-page .detail{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
+.street-page .face,.street-page .side,.street-page .rear{box-shadow:inset 0 7px 12px #4b341c26,inset 0 -4px 8px #43342026}
+.street-page .face:hover,.street-page .building.is-previewed .face{outline:0}
+.base-shadow{background:#6e594840;box-shadow:13px 16px 30px 13px #6e59483b}
+.evening .base-shadow{box-shadow:13px 16px 30px 13px #101a2677}
+.foundation{--material:#cdb595}
+.foundation>.plane-front,.foundation>.plane-rear,.foundation>.plane-left,.foundation>.plane-right{background:linear-gradient(#d9c4a4,#b69a78)}
+.asphalt{--material:#63665f}
+.sidewalk>.plane-top{background-color:#dfd6c6;background-image:linear-gradient(90deg,#a28e782e 1px,transparent 1px),linear-gradient(#a28e783b 1px,transparent 1px);background-size:42px 32px}
+.road-paint{background:#eee8d8}
+.cast{background:#563c284d;box-shadow:5px 0 15px 7px #4c342946}
+.tree-shadow{background:radial-gradient(ellipse,#57472766,transparent 72%)}
+.stone{--material:linear-gradient(105deg,#f5e8ce,#e2ceb0)}
+.roof-well{--material:#c9b699}
+.roof-well .plane-top{box-shadow:inset 2px 3px 6px #604b3961}
+.tabletop{border-radius:50%;background:#c89056;box-shadow:0 -2px #86582b}
+.street-iron{--material:linear-gradient(90deg,#25332d,#485549 40%,#29332e)}
+.lantern-pane{--material:linear-gradient(105deg,#fff7c9,#ffe4a7)}
+.lantern-pane>i{border-inline:1px solid #354434}
+.lane-sign{--material:#284034}
+.lane-sign .plane-front,.ticket-title .plane-front{color:#ffefc9;text-align:center;border:1.5px solid #dbb474;font:12px/17px Georgia,serif}
+.timber,.counter-sill{--material:linear-gradient(#b07847,#70422a)}
+.cafe .cream-sign,.living .cream-sign{--material:#edddc0}
+.cafe .cream-sign>.plane-front,.living .cream-sign>.plane-front{font:700 17px/1 Arial,sans-serif;letter-spacing:.09em;color:#493324;text-shadow:1px 1px 0 #fff8db;box-shadow:inset 0 -1px 1px #ffecc9,0 2px 5px #59422845}
+.living .cream-sign>.plane-front{color:#273b32;letter-spacing:.23em;background:#ede5d5}
+.bar-room{--material:radial-gradient(ellipse at 48% 58%,#ab7951,#543d2a 72%,#362718)}
+.cladding{--material:repeating-linear-gradient(90deg,#895036,#985a37 9px,#61381f 10px)}
+.awning{--material:repeating-linear-gradient(90deg,#b85843 0 19px,#fff1d6 19px 38px)}
+.awning .plane-top{box-shadow:inset 0 8px 15px #70442535}
+.valance{filter:drop-shadow(1px 5px 3px #20170966)}
+.cat-figure{transform-origin:50% 95%;transition:translate .25s}
+.coffee-steam{opacity:.35}
+.cafe:hover .coffee-steam,.cafe.is-previewed .coffee-steam,.at-cafe .coffee-steam{animation:coffee-aroma 2.6s ease-in-out infinite}
+.cafe:hover .cat-figure,.cafe.is-previewed .cat-figure,.at-cafe .cat-figure{translate:0 -3px}
+@keyframes coffee-aroma{0%{translate:0 6px;opacity:0}50%{opacity:.92}100%{translate:4px -14px;opacity:0}}
+.street-page .fortune-slip{transform:translateZ(132px)}
+/* The marquee and its blade have independent, staggered lamps. */
+.film .face{background-image:linear-gradient(90deg,#293e3422,transparent 55%,#293e3438)}
+.cinema-cap{--material:#708c78}
+.fin{--material:linear-gradient(90deg,#a7b59b,#718671 65%,#4a6657)}
+.fin .plane-front{box-shadow:4px 1px 4px #142e2a44}
+.brass{--material:linear-gradient(100deg,#885524,#e9bc6a 25%,#ffe1a4 39%,#bf8640 70%,#98611d)}
+.film .cinema-sign{--material:#b8833c}
+.film .cinema-sign>.plane-front{pointer-events:auto;cursor:pointer;flex-direction:column;justify-content:space-evenly;font:600 19px/1 Arial,sans-serif;letter-spacing:0;color:#ffdf9c;background:linear-gradient(110deg,#385747,#183730);border:3px double #efbf6c;border-radius:17px 17px 4px 4px;box-shadow:4px 4px 8px #1c201740}
+.film .marquee>.plane-front{display:flex;align-items:flex-end;justify-content:space-evenly;padding:0 3px 2px;background:linear-gradient(#bc9049,#fce5b5 12%,#fff1cd 39%,#e3bd79 42%,#fff0c6 49%,#f7da9d 66%,#815d32 69%,#906534);box-shadow:2px 7px 12px #2f1d1544}
+.marquee b{width:4.5px;height:4.5px;background:#ffe6ab;border-radius:50%;transition:background .15s,box-shadow .15s}
+.cinema-sign span{transition:text-shadow .2s,color .2s}
+.marquee-on .marquee b,.film.is-previewed .marquee b,body:not(.closeview) .film:hover .marquee b{background:#fffde4;box-shadow:0 0 5px 2px #ffc650;transition-delay:calc(var(--i)*32ms)}
+.film.marquee-on .cinema-sign span,.film.is-previewed .cinema-sign span,body:not(.closeview) .film:hover .cinema-sign span{color:#fff6d1;text-shadow:0 0 5px #ffb746,0 0 9px #f99c34;transition-delay:calc(var(--i)*65ms)}
+.film .cinema-switch{top:-323px;left:-24px;width:48px;height:159px;transform:translateZ(106px)}
+.film .cinema-switch span{top:80%;left:147%}
+.doorway{--material:linear-gradient(105deg,#382c22,#433527 44%,#212c25)}
+.doorway>.plane-front{border:5px double #c3995e;background:linear-gradient(90deg,transparent 49%,#bb9458 49% 51%,transparent 51%),linear-gradient(145deg,#2b2b20,#594130 56%,#302a20);box-shadow:inset 0 9px 12px #19140990}
+.box-base{--material:linear-gradient(90deg,#8d602b,#ffc87c,#bf8d51)}
+.box-base .plane-front{background:linear-gradient(100deg,#48311d,#b17b47 43%,#57452e) top/100% 65% no-repeat,repeating-linear-gradient(90deg,#926031,#d7ae67 4px);border:3px solid #c8944a}
+.ticket-title{--material:#825828}
+.ticket-title .plane-front{font:600 8px/12px Arial;letter-spacing:.18em;border:0}
+.film .box-office{transform:translateZ(132px)}
+.print-art{box-shadow:1px 3px 4px #36241688}
+/* Glazed studio, the printer feeds a short brief on approach. */
+.skylight{--material:#3e4b40}
+.skylight .plane-top{background:repeating-linear-gradient(90deg,transparent 0 32px,#546256 32px 35px),linear-gradient(0deg,transparent 47%,#546256 47% 51%,transparent 51%),linear-gradient(115deg,#899688,#d3dacb,#7b8b83);border:3px solid #414d43}
+.atelier{--material:radial-gradient(ellipse at 68% 45%,#f0ca8f,#b18d69 47%,#5e513e 97%)}
+.atelier .plane-front{box-shadow:inset 0 6px 15px #291e1288,inset 5px 0 14px #3d302658;border-block:3px solid #424e3d}
+.side-glass .plane-front{filter:brightness(.72)}
+.glaze{background:linear-gradient(110deg,#f8f9e825,transparent 34%,#fcfff011 35%,#f9fbe91a 47%,transparent 48%)}
+.printer{--material:#efe7d8}
+.printer .plane-front{background:linear-gradient(#eadfcb,#fffff2 26%,#dbd2bb 27% 38%,#403f33 39% 60%,#faf3e4 61%);border:2px solid #eddfc8}
+.quote-strip{background:repeating-linear-gradient(#fffdf2 0 4px,#c6b397 4px 5px);border:3px solid #fffdf2;box-shadow:1px 3px 5px #32250f66;clip-path:inset(0 0 62%);transition:clip-path .75s ease .2s}
+.quote-monitor{filter:brightness(.8);transition:filter .32s,box-shadow .32s}
+.living:hover .quote-strip,.living.is-previewed .quote-strip,.at-living .quote-strip{clip-path:inset(0)}
+.living:hover .quote-monitor,.living.is-previewed .quote-monitor,.at-living .quote-monitor{filter:brightness(1.12);box-shadow:0 0 9px #fffff790}
+.print-brief{position:absolute;left:39px;top:-62px;transform:translateZ(100px);width:52px;height:61px;backface-visibility:hidden;color:#61412c;font:11px system-ui;padding:40px 0 0;background:linear-gradient(transparent 66%,#fff9ec 66%);border-radius:3px}
+body:not(.at-living) .print-brief{visibility:hidden}
+.at-living .living .face{pointer-events:none}
+.evening .detail{filter:brightness(.59) saturate(.72)}
+.evening .room-art,.evening .bar-art,.evening .cat-figure,.evening .coffee-steam,.evening .quote-strip,.evening .pavement-light{filter:none}
+.evening .atelier>.plane-front,.evening .bar-room>.plane-front,.evening .lantern-pane>i,.evening .box-base>.plane-front,.evening .marquee-on .marquee>.plane-front,.evening .marquee-on .cinema-sign>.plane-front{filter:none;box-shadow:inset 0 5px 14px #51361a99,0 0 16px #ffcc7938}
+.evening .lantern-pane>i{box-shadow:0 0 24px 7px #ffb95a88}
+.evening .cast{background:#13263488}
+@media(max-width:650px) and (orientation:portrait){
+ .street-page:not(.closeview) .anchor{perspective:2200px}
+ .street-page.closeview .heading h1{font-size:clamp(21px,6vw,32px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .street-page .building *,.street-page .building .coffee-steam{transition:none!important;animation:none!important}
+}
+.street-page .header-links{display:grid;grid-auto-flow:column;align-items:center}
+.street-page .header-links a,.street-page .header-links button{display:inline-flex;align-items:center;text-decoration:none}
+.street-page footer [data-go]{display:grid;grid-template-columns:auto 1fr}
+.street-page footer [data-go] img{width:clamp(58px,6.5vw,96px)}
+.street-page .quote-monitor:after{top:5px;bottom:5px;left:5px;right:5px}
+.street-page #sceneGuide{margin-top:9px}
+.street-page .heading h1{font-size:clamp(30px,3.4vw,52px)}
+.street-page .project-print img{max-height:105px}
+@media(max-height:720px) and (min-width:651px){
+ .street-page .heading{top:15px}
+ .street-page .heading h1{font-size:32px}
+ .street-page #sceneGuide{margin-top:4px}
+}
+@media(max-width:650px){
+ .street-page footer [data-go] img{width:29px}
+ .street-page footer [data-go]{gap:5px}
+ .street-page:not(.closeview) .anchor{top:53%}
+}
+@media(max-width:365px){
+ .street-page footer [data-go] img{display:none}
+ .street-page .header-links{gap:9px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .street-page .heading h1{font-size:22px}
+ .street-page:not(.closeview) .anchor{top:56%}
+}
+/* Keep the labels clear of neighbouring rooftops at close range. */
+.street-page.evening #panel{color:#ece8dd}
+.street-page #viewport:before{top:0;left:0;right:0;bottom:0}
+.film .stub{top:0;left:0;width:100%;height:100%}
+.film .ticket-paper{top:24px;bottom:0;right:0}
+.film #ticket-routes{left:0}
+.street-page.closeview #panel{display:grid;grid-template-columns:repeat(3,auto);gap:0 14px}
+.street-page.closeview #panel[hidden]{display:none}
+.street-page.closeview #panel #back{padding-right:11px}
+.at-living .bench{visibility:hidden}
+@media(min-width:651px){
+ .street-page.closeview #viewport:after{
+   content:"";position:absolute;pointer-events:none;z-index:2;left:0;top:0;bottom:0;width:100%;
+   background:linear-gradient(90deg,var(--portfolio-bg) 0%,transparent 39%,transparent 70%,var(--portfolio-bg) 100%);
+ }
+ .street-page.closeview .heading{max-width:28%}
+ .street-page.closeview .heading h1{font-size:clamp(23px,2.7vw,42px);line-height:1.15}
+ .street-page.closeview #sceneGuide{max-width:19em}
+}
+@media(max-width:1000px) and (min-width:651px){
+ .street-page.closeview .heading{max-width:23%}
+ .street-page .project-print{display:none}
+}
+@media(max-width:650px){
+ .street-page.closeview #panel{gap:0 10px}
+ .street-page.closeview .anchor{top:53%}
+}
+@media(max-width:365px){
+ .street-page.closeview #panel{gap:0 7px}
+ .street-page.closeview #panel #back,.street-page.closeview #panel #action,.street-page.closeview #panel #caseLink{font-size:12px}
+}
+/* Opaque road surfaces must stay in the same depth context at night. */
+.evening .sidewalk>.plane-top{background-color:#667375}
+.evening .curbstone>.plane-front,.evening .foundation>i{background:#48545c}
+.evening .asphalt>i{background:#364248}
+.evening .road-paint{background:#d2dbcf}
+.evening .sidewalk>i{background-color:#576467}
+.evening .street-iron>i{background:#233133}
+.evening .lane-sign>.plane-front{color:#fff0bc}
+/* Let neighbouring buildings recede without flattening the model. */
+.building{transition:translate .42s ease-out,visibility .42s}
+.street-page.closeview .building:not(.current-shop){visibility:hidden;translate:0 0 -280px}
+@media(prefers-reduced-motion:reduce){.building{transition:none}}
+/* Darken the masonry without promoting every wall to a filter layer. */
+body.evening #world .model-block>i{filter:none}
+body.evening .building .model-block>i:before{content:"";position:absolute;top:0;bottom:0;right:0;left:0;background:#0c233b77;pointer-events:none}
+body.evening .building .model-block>.plane-front:before{background:#0c233b55}
+body.evening .building .lamp-lit>.plane-front:before,
+body.evening .building .marquee>.plane-front:before,
+body.evening .building .cinema-sign>.plane-front:before,
+body.evening .building .cream-sign>.plane-front:before,
+body.evening .building .quote-monitor:before,
+body.evening .building .menu-screen:before{display:none}
+body.evening .building .side,body.evening .building .rear,body.evening .building .face,body.evening .building .roof{box-shadow:inset 0 0 0 350px #0c233b55}
+/* Explicit edges also work in embedded readers without CSS inset. */
+.street-page .sheet-pane{top:0;right:0;bottom:0;left:0}
+.street-page .sheet-back nav{display:grid;grid-auto-flow:column}
