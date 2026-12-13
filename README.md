@@ -9,7 +9,10 @@
 - `link-coffee.html` — 零刻咖啡移动端交互原型
 - `link-cat.html` — 猫咪签语交互弹窗页
 - `film-case.html` — 如影随心案例详情页
-- `living-case.html` — Smart Living 案例详情页
+- `security-case.html` — 智眸安防报价工具案例（替换第三个主入口）
+- `living-case.html` — Smart Living 历史案例，保留直接访问
+- `security-case.css` / `security-case.js` — 智眸案例排版与交互说明
+- `security-street.css` — 工作室与需求简报样式
 - `assets/` — 已压缩优化的 WebP 图片、SVG 与 WOFF 字体资源
 
 ## 快速部署到 GitHub Pages

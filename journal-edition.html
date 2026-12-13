@@ -3,7 +3,7 @@ body:not(.space) .stage{border:1px solid #d4d0c5;box-shadow:3px 3px #f7f5ee,4px 
 </style><link rel="stylesheet" href="portfolio.css"><body class="portfolio"><header><b>Niana 肖茵</b><a id="alternate"></a></header><main><section class="intro"><h1>Niana<span>.</span></h1><p id="subtitle"></p></section><section class="spread"><nav aria-label="项目目录"></nav><div><div class="stage"></div><div class="caption"><strong id="question"></strong><button id="read">阅读案例 ↗</button></div></div></section></main><footer>浙江科技大学 · 工业设计<span>交互设计作品集</span></footer><dialog><button id="close">返回目录</button><article></article></dialog><script>const projects=[
  ['零刻 LINK COFFEE','小程序交互','第一次点咖啡，怎么找到合口味的一杯？','从「奶味足」这样的日常描述出发，再到饮品详情确认风味。','coffee-case.html'],
  ['如影随心','信息架构','今晚去影院，还是在家看电影？','先区分院线热映和经典老片，再按情绪和类型缩小范围。','film-case.html'],
- ['Smart Living','界面与图标','客厅里的设备，该从哪里找？','先选择房间，再看属于这个空间的设备、图标与状态。','living-case.html']
+ ['智眸 ZHIMU','商业工具 · 复杂交互','一句客户需求，如何变成可核对的报价？','把需求确认、选品核对、预算调整和客户报价串成一条工作流程。','security-case.html']
 ];
 const space=document.body.classList.contains('space'),nav=document.querySelector('nav'),stage=document.querySelector('.stage'),dialog=document.querySelector('dialog');
 let active=0;
@@ -15,7 +15,7 @@ if(!space){
 subtitle.textContent=space?'空间作品展':'交互设计手记';
 projects.forEach(([name,category],i)=>{
  const tab=document.createElement('button');tab.innerHTML=name+'<small>'+category+'</small>';tab.onclick=()=>select(i);nav.append(tab);
- const page=document.createElement('button');page.className='leaf';page.innerHTML='<img alt="'+name+' 项目封面" src="'+(window.parent&&window.parent!==window&&window.parent.covers?window.parent.covers[i]:["assets/street-b9dd4083cd.webp", "assets/street-58b80cc357.webp", "assets/street-a14fded06c.webp"][i])+'">';page.onclick=()=>active===i?openCase():select(i);stage.append(page);
+ const page=document.createElement('button');page.className='leaf';page.innerHTML='<img alt="'+name+' 项目封面" src="'+(window.parent&&window.parent!==window&&window.parent.covers?window.parent.covers[i]:["assets/street-b9dd4083cd.webp", "assets/street-58b80cc357.webp", "assets/security-cover.svg"][i])+'">';page.onclick=()=>active===i?openCase():select(i);stage.append(page);
 });
 function select(i){
  active=i;try{history.replaceState(null,'','#'+(i+1));}catch(e){}question.textContent=projects[i][2];
@@ -24,7 +24,7 @@ function select(i){
 }
 function openCase(){
  const [name,kind,q,note,url]=projects[active];
- dialog.querySelector('article').innerHTML='<p>'+kind+'</p><h2>'+name+'</h2><img alt="'+name+' 项目画面" src="'+(window.parent&&window.parent!==window&&window.parent.covers?window.parent.covers[active]:["assets/street-b9dd4083cd.webp", "assets/street-58b80cc357.webp", "assets/street-a14fded06c.webp"][active])+'"><h3>'+q+'</h3><p>'+note+'</p><a href="'+url+'">阅读全文</a><button id="nextCase">下一件作品</button>';
+ dialog.querySelector('article').innerHTML='<p>'+kind+'</p><h2>'+name+'</h2><img alt="'+name+' 项目画面" src="'+(window.parent&&window.parent!==window&&window.parent.covers?window.parent.covers[active]:["assets/street-b9dd4083cd.webp", "assets/street-58b80cc357.webp", "assets/security-cover.svg"][active])+'"><h3>'+q+'</h3><p>'+note+'</p><a href="'+url+'">阅读全文</a><button id="nextCase">下一件作品</button>';
  document.querySelector('#nextCase').onclick=()=>{select((active+1)%3);openCase();dialog.scrollTop=0};
  if(!dialog.open)dialog.showModal();
 }
