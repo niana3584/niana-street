@@ -306,3 +306,51 @@ body.evening #world .film:not(.marquee-on) .marquee>.plane-front{filter:brightne
 .evening #world .living .task-light{filter:drop-shadow(0 4px 6px #ffc1617d)}
 .evening #world .stone>.plane-top{box-shadow:inset 0 1px #fffafa41}
 @media(prefers-reduced-motion:reduce){#world .counter-glow{transition:none}}
+
+/* Cut stone, stitched canvas and oiled timber. Keep textures on individual faces. */
+#world .coping{--material:linear-gradient(#f8ebd3,#ccb595)}
+#world .coping>.plane-top{background:#fff2d8;box-shadow:inset 0 1px #fff9e8}
+#world .roof-well>.plane-top{
+ background:repeating-linear-gradient(90deg,transparent 0 47px,#6d584822 47px 48px),linear-gradient(127deg,#cebfa5,#bbaa8d);
+ box-shadow:inset -4px 5px 7px #54351d50,inset 0 0 0 2px #806d5740
+}
+#world .planter-shadow{background:radial-gradient(ellipse,#4930198a,transparent 70%)}
+#world .awning>.plane-top{
+ background:repeating-linear-gradient(90deg,#4a211c38 0 1px,#fff3cf44 1px 2px,transparent 3px 19px),
+ linear-gradient(#33120b65,transparent 36%,#fff4c725 76%,#54241422),var(--grain,none),var(--material)
+}
+#world .counter-sill>.plane-front,#world .tabletop{
+ background:repeating-linear-gradient(178deg,#67381d30 0 1px,transparent 1px 3px),linear-gradient(103deg,#8d492a,#ca8852 40%,#995e37);
+ box-shadow:inset 0 1px #ffd79d80,0 2px 3px #391c0b55
+}
+#world .canopy-shadow{background:linear-gradient(#3522135e,#58331c23 65%,transparent);clip-path:polygon(6% 0,100% 0,95% 100%,0 100%)}
+#world .fan-panel{box-shadow:inset 0 -8px 9px #172f28,2px 2px 4px #192f2370}
+#world .fin>.plane-front{
+ background:linear-gradient(90deg,#bfd1ae,#89a28b 15%,#647f71 76%,#345447);
+ box-shadow:5px 2px 6px #10282059,inset 0 1px #dee8c7
+}
+#world .brass>.plane-front{background:linear-gradient(110deg,#9d713a,#ffe2a0 31%,#b78541 55%,#f6d795)}
+#world .marquee>.plane-front{border-top:1px solid #f4d095;border-bottom:2px solid #885b2b}
+#world .living .sun-grid{
+ background:repeating-linear-gradient(90deg,#fff1b973 0 34px,transparent 34px 39px);
+ transform-origin:center;clip-path:polygon(13% 0,100% 0,87% 100%,0 100%);filter:blur(1.4px);
+ transition:opacity .5s
+}
+#world .living .window-shadow{background:linear-gradient(transparent,#4533285c)}
+#world .living .glaze:before{
+ content:"";position:absolute;left:0;right:0;top:0;bottom:0;
+ background:linear-gradient(135deg,#edffff26,transparent 35%,transparent 72%,#99b7c12e);
+ box-shadow:inset 2px 0 1px #e2fff66b,inset -5px 0 7px #192f302b
+}
+#world .road-glimmer{
+ background:var(--grain,none),radial-gradient(ellipse at 50% 3%,#ffc06752,transparent 69%);
+ opacity:0;transition:opacity .65s
+}
+.evening #world .road-glimmer{opacity:1;filter:none}
+.evening #world .canopy-shadow,.evening #world .living .sun-grid,.evening #world .living .window-shadow{opacity:0}
+.evening #world .fan-panel{filter:brightness(.85)}
+.evening #world .marquee-on .fan-panel{filter:drop-shadow(0 0 3px #ffd88670)}
+.evening #world .living .skylight>.plane-top{
+ background:repeating-linear-gradient(90deg,transparent 0 32px,#354446 32px 35px),linear-gradient(transparent 47%,#354446 47% 51%,transparent 51%),radial-gradient(ellipse,#ffdc97,#a98863 52%,#465554)
+}
+@media(prefers-reduced-motion:reduce){#world .living .sun-grid,#world .road-glimmer{transition:none}}

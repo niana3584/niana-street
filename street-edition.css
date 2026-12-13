@@ -1,8 +1,8 @@
 /* Street edition. A common margin for the masthead, scene label and index. */
 body.street-page{
- --edge:5%;--serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;
- --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
- --type:#2c302b;--quiet:#65665b;--rule:#cfcbbf;--mark:#a4442f;--paper:#f6f4ee;
+ --edge:5%;--serif:var(--edition-serif);
+ --sans:var(--edition-sans);
+ --type:#2c302b;--quiet:#65665b;--rule:#cfcbbf;--mark:var(--edition-red);--paper:#f6f4ee;
  --mast:72px;--index:108px;--header-height:calc(var(--mast) + env(safe-area-inset-top,0px));
  --strip:calc(var(--index) + env(safe-area-inset-bottom,0px));--safe:env(safe-area-inset-bottom,0px);
  --tool-base:10px;
@@ -278,4 +278,23 @@ body.street-page.evening{
 }
 @media(prefers-reduced-motion:reduce){
  .street-page #viewport .heading,.street-page #viewport .orbit-hint{transition:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .street-page.street-ready:not(.drag) #world,.street-page.street-ready:not(.drag) #lens{
+  transition:transform .68s cubic-bezier(.23,.73,.22,1)
+ }
+ .street-page.street-ready:not(.drag).closeview #world,.street-page.street-ready:not(.drag).closeview #lens{
+  transition-duration:.76s
+ }
+ .street-page.street-ready:not(.drag).adjust-camera #world,.street-page.street-ready:not(.drag).adjust-camera #lens{
+  transition-duration:.21s
+ }
+ .street-page.closeview #panel:not([hidden]){animation:enter-actions .28s .13s both ease-out}
+ @keyframes enter-actions{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+ .street-page .sheet-pane:not([hidden]){animation:enter-sheet .29s cubic-bezier(.2,.75,.25,1)}
+ @keyframes enter-sheet{from{opacity:.4;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ .street-page #timeOfDay svg{animation:reveal-light .32s ease-out}
+ @keyframes reveal-light{from{opacity:0;transform:rotate(-28deg)}}
+ .street-page .project-index [data-go] i{transition:transform .22s}
+ .street-page .project-index [data-go].on-street i,.street-page .project-index [data-go]:hover i{transform:translateY(-2px)}
 }

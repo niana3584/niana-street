@@ -11,7 +11,7 @@ function updateCameraControls(){
  zoomOutput.textContent=Math.round(zoom*100)+'%';
  zoomIn.disabled=zoom>=1.65;zoomOut.disabled=zoom<=.75;
 }
-function changeZoom(delta){zoom=Math.max(.75,Math.min(1.65,Number((zoom+delta).toFixed(2))));position();}
+function changeZoom(delta){document.body.classList.add('adjust-camera');zoom=Math.max(.75,Math.min(1.65,Number((zoom+delta).toFixed(2))));position();}
 zoomIn.onclick=()=>changeZoom(.1);
 zoomOut.onclick=()=>changeZoom(-.1);
 window.addEventListener('streetcamerachange',updateCameraControls);
@@ -29,7 +29,7 @@ document.getElementById('homeMark').onclick=()=>{
 viewport.addEventListener('keydown',event=>{
  if(event.target!==viewport||event.altKey||event.ctrlKey||event.metaKey)return;
  const delta={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[event.key];
- if(delta){event.preventDefault();yaw+=delta[0];pitch=Math.max(-56,Math.min(-4,pitch+delta[1]));position();}
+ if(delta){document.body.classList.add('adjust-camera');event.preventDefault();yaw+=delta[0];pitch=Math.max(-56,Math.min(-4,pitch+delta[1]));position();}
  else if(['+','=','-','_'].includes(event.key)){event.preventDefault();changeZoom(event.key==='-'||event.key==='_'?-.1:.1);}
  else if(event.key==='Home'){event.preventDefault();overview(true);}
 });

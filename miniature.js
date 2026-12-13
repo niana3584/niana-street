@@ -94,6 +94,10 @@ function buildStreetModel(world) {
   shade(bench,385,140,116,41,-5.2);
   for(const [x,z,w,h] of [[-122,119,105,21],[6,137,117,40],[102,127,46,24]])shade(cafe,x,z,w,h);
   for(const x of [-118,-72,72,118])shade(film,x,127,29,18);
+  // Warm reflections are confined to the road under each lamp.
+  for(const x of [-448,448])ground(world,'road-glimmer',x,207,121,98,-.45);
+  ground(cafe,'canopy-shadow',-9,94,243,43,-1.6);
+  ground(film,'canopy-shadow',-8,98,253,53,-1.5);
   // Street lights and shop interiors are separate light sources.
   for(const [b,w,z] of [[cafe,270,116],[film,310,116],[studio,280,113]]){
     ground(b,'window-spill',0,z,w,Math.min(119,(165-z-(b===cafe?4:0))*2),-1.25);
@@ -121,6 +125,12 @@ function buildStreetModel(world) {
   // Coffee bar. Keep the interactive jar and terminal on the counter plane.
   addBlock(cafe,'stone',[0,-194,0],[258,8,149]);
   addBlock(cafe,'roof-well',[0,-198,0],[243,2,134]);
+  // A raised coping and its shallow inner shadow frame the recessed roof.
+  for(const side of [-1,1]){
+    addBlock(cafe,'coping',[0,-201,side*70],[255,6,6]);
+    addBlock(cafe,'coping',[side*124,-201,0],[7,6,135]);
+  }
+  ground(cafe,'planter-shadow',79,46,92,38,-199.4);
   addSign(cafe,'LINK COFFEE',[0,-169,73],[229,34,6]);
   addBlock(cafe,'bar-room lamp-lit',[0,-99,72],[220,98,3]);
   plane(cafe,'bar-art',0,-96,75,216,94,
@@ -184,6 +194,14 @@ function buildStreetModel(world) {
       addBlock(film,'brass',[d*(96-i*28),-149-h/2,77],[2,h-4,2]);
     }
   }
+  // Recessed fan motifs sit between the theatre's vertical fins.
+  for(const d of [-1,1]){
+    for(const col of [0,1]){
+      const x=d*(57+28*col);
+      plane(film,'fan-panel',x,-203,71,16,78,
+        '<path fill="#264a42" d="M0 9L8 0L16 9V78H0Z"/><g stroke="#d9b579" stroke-width=".85" fill="none"><path d="M1 77V10L8 2L15 10V77M8 15V70M2 12L8 37L14 12M2 29L8 50L14 29"/><path fill="#d9b579" d="M8 56L11 62L8 68L5 62Z"/></g>');
+    }
+  }
   addBlock(film,'brass',[0,-244,86],[40,164,24]);
   const blade=addSign(film,'CINEMA',[0,-244,99],[39,166,6],'cinema-sign');
   blade.querySelector('.plane-front').innerHTML=Array.from('CINEMA',(l,i)=>'<span style="--i:'+i+'">'+l+'</span>').join('');
@@ -222,6 +240,11 @@ function buildStreetModel(world) {
     for(const x of [-67,-25,25,68])addBlock(corner,'mullion',[x,y,123],[3,h,4]);
     glints.push(plane(corner,'glaze corner-window',0,y,125,140,h));
     glints.push(plane(studio,'glaze '+level,0,y,71,247,h));
+  }
+  // Skylight projection on the meeting floor, with the mullions left in shadow.
+  ground(studio,'sun-grid',-12,14,155,95,-133.1);
+  for(const x of [-67,-25,25,68]){
+    ground(studio,'window-shadow',x,52,4,37,-8.8);
   }
   // Only the glass changes with the camera. No animation loop while idle.
   window.addEventListener('streetcamerachange',()=>{
