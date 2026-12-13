@@ -672,10 +672,13 @@ $('action').onclick = () => {
 };
 
 const timeOfDay = $('timeOfDay');
+const simpleStreet = document.querySelector('.street-fallback img');
+const dayStreet = simpleStreet.src;
 timeOfDay.onclick = () => {
   const evening = document.body.classList.toggle('evening');
   timeOfDay.textContent = evening ? '回到白天' : '入夜看看';
   timeOfDay.setAttribute('aria-pressed', String(evening));
+  simpleStreet.src = evening ? 'assets/street-night.webp' : dayStreet;
   cinemaLights = evening;
   updateCinemaLights();
   rememberView();

@@ -17,7 +17,7 @@ function buildStreetModel(world) {
   const poster='<rect width="32" height="47" fill="#e7cd98"/><path fill="#ae503a" d="M2 2H30V45H2Z"/><path fill="#294d49" d="M2 41L30 6V45H2Z"/><circle cx="16" cy="20" r="11" fill="#f5dfad"/>'+repeat(5,i=>'<circle cx="16" cy="14" r="2.7" transform="rotate('+i*72+' 16 20)" fill="#524432"/>')+'<path stroke="#fff0cb" d="M8 37H24M12 40H20"/>';
   const artPrint='<rect width="32" height="47" fill="#eedab2"/><path fill="#40675d" d="M2 2H30L2 43Z"/><circle fill="#cb733e" cx="20" cy="31" r="10"/><path d="M2 2L30 45H18Z" fill="#273b3b"/><path stroke="#fef2c7" stroke-width="2" d="M5 40L27 5"/>';
   // A shallow plinth and narrower carriageway leave room for the shopfronts.
-  ground(world,'base-shadow',13,79,1030,392,25);
+  ground(world,'base-shadow',0,60,1039,399,22.1);
   addBlock(world,'foundation',[0,13,60],[1040,18,400]);
   addBlock(world,'asphalt',[0,2,60],[1038,4,398]);
   addBlock(world,'sidewalk',[0,-2,13],[1038,4,304]);
@@ -37,9 +37,9 @@ function buildStreetModel(world) {
       let art='<path fill="#6b5133" d="M48 162L50 40L54 117L54 162Z"/>';
       for(const [cx,cy] of [[26,62],[69,63],[43,47],[78,36],[24,35],[51,22],[54,76]]){
         art+='<path d="M51 '+(cy+49)+' Q50 '+(cy+27)+' '+cx+' '+cy+'" stroke="#765633" stroke-width="2" fill="none"/>';
-        art+=repeat(34,()=>{
+        art+=repeat(46,()=>{
           const a=random()*6.28,r=Math.sqrt(random())*21;
-          return '<ellipse cx="'+(cx+Math.cos(a)*r).toFixed(1)+'" cy="'+(cy+Math.sin(a)*r*.84).toFixed(1)+'" rx="4.2" ry="3.1" fill="'+['#516739','#768638','#899f4f','#a6b451','#bbc35d'][Math.floor(random()*5)]+'"/>';
+          return '<ellipse cx="'+(cx+Math.cos(a)*r).toFixed(1)+'" cy="'+(cy+Math.sin(a)*r*.84).toFixed(1)+'" rx="3.4" ry="2.45" fill="'+['#516739','#768638','#899f4f','#a6b451','#bbc35d'][Math.floor(random()*5)]+'"/>';
         });
       }
       plane(world,'tree',x,-97,45,104,162,art,'rotateY('+angle+'deg)');
@@ -60,6 +60,64 @@ function buildStreetModel(world) {
   for(const x of [351,412])addBlock(bench,'street-iron',[x,-30,128],[3,22,3]);
   addBlock(bench,'timber',[381,-21,140],[80,4,22]);
 
+  // Bake a fine, repeatable material grain once. Text, controls and the
+  // transparent panes are deliberately excluded from this texture.
+  const texture=document.createElement('canvas');
+  texture.width=texture.height=96;
+  const context=texture.getContext('2d');
+  if(context){
+    const grain=context.createImageData(96,96);
+    for(let k=0;k<grain.data.length;k+=4){
+      const value=random()<.5?250:28;
+      grain.data[k]=grain.data[k+1]=grain.data[k+2]=value;
+      grain.data[k+3]=Math.floor(17*random());
+    }
+    context.putImageData(grain,0,0);
+    world.style.setProperty('--grain','url("'+texture.toDataURL()+'")');
+  }
+
+  // Local floor planes stay attached to their subjects through orbit/zoom.
+  const shade=(parent,x,z,w,h,y=-.8)=>ground(parent,'footprint',x,z,w,h,y);
+  for(const side of [-1,1]){
+    const x=448*side;
+    shade(world,x,137,43,28,-5.4);
+    ground(world,'pole-cast',x+34,120,78,43,-5.5);
+    plane(world,'light-halo',x,-139,146,88,88);
+    plane(world,'lamp-cage',x,-141,145.5,25,44,
+      '<path stroke="#25362f" stroke-width="1.6" d="M3 14L6 35M22 14L19 35M12 14V35"/><path fill="#293a32" d="M0 13L12 4L25 13Z"/><circle cx="12" cy="4" r="2.8" fill="#9d7647"/>');
+    const bed=plane(world,'groundcover',side*475,-23,64,44,18,
+      repeat(60,()=>'<ellipse cx="'+(3+random()*38).toFixed(1)+'" cy="'+(5+random()*8).toFixed(1)+'" rx="2.4" ry="4" fill="'+['#53683a','#839248','#a7aa55','#697d40'][Math.floor(random()*4)]+'"/>'));
+    bed.style.borderBottom='2px solid #675331';
+    shade(world,side*475,45,90,67,-5);
+    ground(world,'tree-cast',side*475+19,15,81,98,-5.2);
+  }
+  shade(bench,385,140,116,41,-5.2);
+  for(const [x,z,w,h] of [[-122,119,105,21],[6,137,117,40],[102,127,46,24]])shade(cafe,x,z,w,h);
+  for(const x of [-118,-72,72,118])shade(film,x,127,29,18);
+  // Street lights and shop interiors are separate light sources.
+  for(const [b,w,z] of [[cafe,270,116],[film,310,116],[studio,280,113]]){
+    ground(b,'window-spill',0,z,w,Math.min(119,(165-z-(b===cafe?4:0))*2),-1.25);
+    ground(b,'wall-foot',0,76,276,32,-.5);
+  }
+  ground(film,'door-mat',31,114,75,34,-1.6);
+  for(const d of [-1,1]){
+    const x=d*101;
+    addBlock(film,'brass',[x,-103,79],[17,3,9]);
+    plane(film,'poster-light',x,-76,84,56,64);
+  }
+  plane(film,'foyer-light',0,-96,105,249,53);
+  plane(film,'ticket-window',-47,-59,96,52,46,
+    '<path stroke="#bf9a65" stroke-width="1.4" d="M4 0V45M48 0V45M0 34H52"/><path fill="#f8d693" d="M12 24L16 15H25L29 24Z"/><path stroke="#997044" stroke-width="2" d="M20 24V33M15 33H25"/><path stroke="#ffebbc" stroke-width="1.5" d="M33 29H43M34 31H44"/><path d="M6 0H20L7 32Z" fill="#fff9e5" opacity=".13"/>');
+  const leafGroups=repeat(20,()=>{
+    const x=Math.floor(random()*954+18),y=Math.floor(random()*69+1);
+    return '<ellipse transform="rotate('+Math.floor(random()*160)+' '+x+' '+y+')" cx="'+x+'" cy="'+y+'" rx="3.8" ry="1.6" fill="'+['#9f632c','#b79338','#d4ab49','#965136'][Math.floor(random()*4)]+'"/>';
+  });
+  plane(world,'leaves',0,-5.45,125,1000,78,leafGroups,'rotateX(90deg)');
+  // Recessed kerb drains and a slatted bench.
+  for(const x of [-370,337])ground(world,'drain',x,176,39,10,-1);
+  for(const x of [350,412])plane(bench,'arm-rest',x,-24,141,28,35,
+    '<path d="M2 0V31M2 8H17Q26 8 26 17V34" fill="none" stroke="#364336" stroke-width="3"/>','rotateY(-90deg)');
+
   // Coffee bar. Keep the interactive jar and terminal on the counter plane.
   addBlock(cafe,'stone',[0,-194,0],[258,8,149]);
   addBlock(cafe,'roof-well',[0,-198,0],[243,2,134]);
@@ -69,7 +127,7 @@ function buildStreetModel(world) {
     '<path stroke="#bc9165" stroke-width="4" d="M0 28H216M0 51H216"/>'+
     repeat(10,i=>'<rect x="'+(i*21+5)+'" y="'+(i%3*3+9)+'" width="13" height="'+(17-i%3*3)+'" rx="2" fill="'+['#a87955','#c2ae87','#596251'][i%3]+'"/>')+
     repeat(6,i=>'<path fill="#fbe2b8" d="M'+(i*31+15)+' 38h16l-2 11h-12z"/>')+
-    '<rect x="76" y="53" width="57" height="41" rx="4" fill="#d5ccb5"/><path fill="#413f38" d="M81 64H128V89H81Z"/><path stroke="#c6b18c" stroke-width="4" d="M91 65V73M115 65V73"/><path fill="#faf1dc" d="M85 78H98L96 88H87ZM109 78H122L120 88H111Z"/><circle cx="103" cy="59" r="4" fill="#65594d"/>');
+    '<path d="M1 84H215" stroke="#54381e" stroke-width="2"/>');
   addBlock(cafe,'awning',[0,-138,96],[247,4,57],-22);
   plane(cafe,'valance',0,-120,123,247,17,repeat(13,i=>'<path fill="'+(i%2?'#ffefcd':'#b4543d')+'" d="M'+(19*i)+' 0h19v8a9.5 8 0 0 1 -19 0Z"/>'));
   addBlock(cafe,'cladding',[0,-23,73],[222,46,6]);
@@ -90,6 +148,33 @@ function buildStreetModel(world) {
   ground(cafe,'tabletop',3,143,42,42,-27);
   plane(cafe,'',3,-36,143,16,20,'<g transform="scale(.4)">'+plant+'</g>');
 
+  // A shallow planter at the roof edge breaks up the straight cornice.
+  addBlock(cafe,'terracotta',[89,-204,53],[58,11,25]);
+  const leafColor=['#48613c','#7a8d47','#99a651','#aeb652','#587941'];
+  function ivy(count){
+    return repeat(count,i=>{
+      const x=4+random()*61, end=13+random()*25, tilt=random()*5-2.5;
+      const path='<path d="M'+x+' 8l'+tilt+' '+(end-8)+'" stroke="#506436" fill="none"/>';
+      return path+repeat(7,j=>{
+        const y=5+(end-5)*j/7;
+        return '<ellipse rx="2.5" ry="3.8" fill="'+leafColor[Math.floor(random()*5)]+'" transform="translate('+(x+tilt*j/7+(j%2?2:-2)).toFixed(1)+' '+y.toFixed(1)+') rotate('+(j%2?-44:44)+')"/>';
+      });
+    });
+  }
+  plane(cafe,'ivy',89,-194,78,70,43,ivy(13));
+  plane(cafe,'ivy',89,-203,60,70,43,ivy(9));
+  plane(cafe,'bar-shade',0,-92,76,218,85);
+  for(const x of [-73,79]){
+    plane(cafe,'copper-drop',x,-106,81,27,31,
+      '<path stroke="#3c3025" stroke-width="2" d="M13 0V13"/><path fill="#a46537" d="M2 25Q3 14 13 12Q24 14 25 25"/><ellipse cx="13" cy="25" rx="12" ry="2.5" fill="#fff5c3"/>');
+    plane(cafe,'counter-glow',x,-78,84,106,78);
+  }
+  plane(cafe,'espresso',-1,-67,82,57,38,
+    '<defs><linearGradient id="metal"><stop stop-color="#85786a"/><stop offset=".24" stop-color="#eee3cb"/><stop offset=".68" stop-color="#ad9e89"/><stop offset="1" stop-color="#d9cbb2"/></linearGradient></defs>'+
+    '<rect x="0" y="1" width="57" height="37" rx="3" fill="url(#metal)"/><rect x="4" y="12" width="49" height="22" fill="#3e362c"/><circle cx="28" cy="7" r="4.5" stroke="#403527" fill="#fff0d5"/><path d="M28 8L30 5" stroke="#493728"/>'+
+    '<path stroke="#c6ad89" stroke-width="3" d="M15 13V20M40 13V20M9 15H22M35 15H47"/><path fill="#f6e7cf" d="M9 24h13l-2 8H11ZM35 24h13l-2 8H37Z"/><circle fill="#874532" cx="47" cy="7" r="2"/><circle fill="#566b40" cx="10" cy="7" r="2"/>');
+  for(const x of [-90,-53,-3,58]) shade(cafe,x,87,45,17,-49.4);
+
   // Art Deco theatre. The stepped crown continues around the back.
   for(let i=0;i<3;i++){
     addBlock(film,'cinema-cap',[0,-255-i*19,0],[201-56*i,19,140-i*5]);
@@ -108,7 +193,7 @@ function buildStreetModel(world) {
   for(const x of [26,38])addBlock(film,'brass',[x,-53,80],[3,23,4]);
   addBlock(film,'box-base lamp-lit',[-47,-48,83],[59,95,24]);
   for(const y of [-33,-96])addBlock(film,'brass',[-47,y,84],[65,5,28]);
-  addSign(film,'TICKET',[-47,-91,96],[57,12,3],'ticket-title');
+  addSign(film,'TICKET',[-47,-89,98],[57,12,3],'ticket-title');
   for(const d of [-1,1]){
     plane(film,'print-art',d*101,-64,73,32,47,d===1?artPrint:poster);
     plane(film,'rope',d*95,-20,127,55,40,'<path d="M4 7Q27 39 51 7" fill="none" stroke="#9e342b" stroke-width="4"/><path d="M4 6V39M51 6V39M0 39H9M46 39H55" stroke="#aa7833" stroke-width="3"/><g fill="#d5a450"><circle cx="4" cy="5" r="4"/><circle cx="51" cy="5" r="4"/></g>');
@@ -118,32 +203,76 @@ function buildStreetModel(world) {
   const marquee=addBlock(film,'marquee',[0,-135,95],[262,26,56]);
   marquee.querySelector('.plane-front').innerHTML=repeat(18,i=>'<b style="--i:'+i+'"></b>');
 
-  // Two storeys of the quote studio, with the same window line on both faces.
+  // The street-facing walls are glass. Place the work surfaces, shelving and
+  // lights at separate depths so that the view through the corner has parallax.
   addBlock(studio,'stone',[0,-243,0],[262,12,152]);
   addBlock(studio,'skylight',[5,-252,0],[141,7,84]);
-  for(const y of [-60,-183]){
-    addBlock(studio,'atelier lamp-lit',[3,y,72],[231,102,4]);
-    const corner=addElevation(studio,90);
-    addBlock(corner,'atelier side-glass lamp-lit',[0,y,126],[138,102,3]);
-    plane(corner,'side-art',0,y,128,136,100,'<path stroke="#34453e" stroke-width="4" d="M46 0V100M92 0V100"/><path fill="#fff9db" opacity=".12" d="M0 95L44 0H74L30 100Z"/><g transform="translate(85 50)">'+plant+'</g>');
-    for(const x of [-112,116])addBlock(studio,'street-iron',[x,y,76],[4,105,6]);
-  }
   addBlock(studio,'stone',[0,-121,0],[257,22,146]);
   addSign(studio,'ZHIMU',[0,-121,76],[246,26,8]);
-  const shelf='<path d="M6 0V92M40 0V92M6 29H40M6 60H40" stroke="#825e40" fill="none" stroke-width="4"/>'+repeat(6,i=>'<rect x="'+(9+5*i)+'" y="'+(14-i%3*4)+'" width="4" height="'+(13+i%3*4)+'" fill="'+['#cc9458','#665541','#f8e5b9'][i%3]+'"/>');
-  plane(studio,'room-art',0,-183,75,224,100,shelf+
-    '<g transform="translate(180 9) scale(.9)">'+artPrint+'</g><path stroke="#353d34" d="M44 59L96 22L155 12L160 26" stroke-width="3.5" fill="none"/><path fill="#37413b" d="M146 37L154 24H165L174 37Z"/><ellipse cx="159" cy="38" rx="14" ry="2.5" fill="#fff0a9"/><path d="M71 67Q55 32 84 45L96 64M135 65Q145 34 162 49L158 65" fill="#ecce91"/><path d="M112 70V99M82 68L75 94M151 68L158 94" stroke="#664731" stroke-width="5"/><ellipse cx="115" cy="65" rx="54" ry="11" fill="#ac6638"/><ellipse cx="115" cy="62" rx="54" ry="10" fill="#d89550"/><g transform="translate(175 50)">'+plant+'</g>');
-  plane(studio,'room-art',0,-61,75,224,100,'<path stroke="#795034" stroke-width="4" d="M25 23H180M49 70V100M191 70V100"/><g transform="translate(3 49)">'+plant+'</g><g transform="translate(145 2) scale(.4)">'+plant+'</g><path fill="#fff0c9" d="M39 47L45 31H57L63 47Z"/><path d="M51 47V70" stroke="#523d28" stroke-width="2"/>');
-  addBlock(studio,'timber',[10,-39,81],[181,6,16]);
-  addBlock(studio,'terminal-case',[-12,-49,79],[7,14,7]);
-  addBlock(studio,'terminal-case',[-12,-74,80],[65,40,6]).querySelector('.plane-front').classList.add('quote-monitor');
-  addBlock(studio,'printer',[65,-53,83],[38,21,16]);
-  plane(studio,'quote-strip',65,-29,93,27,40);
+  addBlock(studio,'stone',[0,-4,0],[253,8,143]);
+  const corner=addElevation(studio,90);
+  const glints=[];
+  for(const [level,y] of [['downstairs',-59],['upstairs',-184]]){
+    const h=level==='downstairs'?103:106;
+    plane(studio,'plaster '+level,0,y,-68,249,h);
+    plane(studio,'plaster return-wall',-124,y,0,139,h,'','rotateY(90deg)');
+    ground(studio,'oak-floor '+level,0,0,250,140,level==='downstairs'?-8.4:-132.4);
+    plane(studio,'ceiling',0,y-h/2,0,250,140,'','rotateX(-90deg)');
+    for(const x of [-121,121])addBlock(studio,'mullion',[x,y,68],[7,h,5]);
+    for(const x of [-67,-25,25,68])addBlock(corner,'mullion',[x,y,123],[3,h,4]);
+    glints.push(plane(corner,'glaze corner-window',0,y,125,140,h));
+    glints.push(plane(studio,'glaze '+level,0,y,71,247,h));
+  }
+  // Only the glass changes with the camera. No animation loop while idle.
+  window.addEventListener('streetcamerachange',()=>{
+    const angle=yaw*Math.PI/180;
+    const front=(50+Math.sin(angle)*45).toFixed(1)+'% 50%, 50% 50%';
+    const side=(50+Math.cos(angle)*45).toFixed(1)+'% 50%, 50% 50%';
+    for(const pane of glints){
+      pane.style.backgroundPosition=pane.classList.contains('corner-window')?side:front;
+    }
+  });
+  const books=(count)=>repeat(count,i=>{
+    const h=13+(i*13%9);
+    return '<rect x="'+(i*5)+'" y="'+(23-h)+'" width="4" height="'+h+'" fill="'+['#a35337','#354438','#dfc09a','#f1debd','#827355'][i%5]+'"/>';
+  });
+  const shelf='<path d="M1 0V94M51 0V94M1 25H51M1 54H51M1 82H51" stroke="#704626" fill="none" stroke-width="3"/><g transform="translate(4 0)">'+books(7)+'</g><g transform="translate(20 29)">'+books(6)+'</g><g transform="translate(5 57)">'+books(8)+'</g>';
+  plane(studio,'bookcase',-89,-180,-55,52,94,shelf);
+  plane(studio,'wall-art',69,-188,-65,32,47,artPrint);
+  plane(studio,'studio-plant',89,-159,16,40,50,plant);
+  ground(studio,'contact',0,12,162,95,-133);
+  for(const x of [-42,42]){
+    shade(studio,x,-18,49,28,-133);
+    plane(studio,'lounge-chair',x,-153,-18,38,42,
+      '<path d="M7 41L11 22H29L32 41" stroke="#53381e" stroke-width="3" fill="none"/><path d="M4 25L1 8Q1 1 8 1H29Q36 1 37 8L34 25Z" fill="#c29361"/><rect x="4" y="5" width="30" height="17" rx="4" fill="#e0bd88"/>');
+  }
+  addBlock(studio,'walnut',[0,-148,15],[9,32,9]);
+  ground(studio,'meeting-edge',0,15,113,65,-162);
+  ground(studio,'meeting-top',0,15,114,66,-165);
+  plane(studio,'desk-vase',-9,-173,19,14,18,'<g transform="scale(.35)">'+plant+'</g>');
+  plane(studio,'task-light',24,-209,22,102,54,
+    '<path stroke="#303933" stroke-width="3" d="M4 0V25L82 12V25" fill="none"/><circle cx="4" cy="25" r="4" fill="#ab814a"/><path fill="#313e36" d="M66 39L76 23H88L98 39Z"/><ellipse cx="82" cy="39" rx="16" ry="3" fill="#fff1be"/>');
+  plane(studio,'read-light',47,-186,32,105,74);
+  addBlock(studio,'walnut',[-17,-73,-54],[167,4,18]);
+  plane(studio,'bookcase',-60,-86,-48,65,23,books(12));
+  plane(studio,'studio-plant',40,-86,-49,20,25,'<g transform="scale(.5)">'+plant+'</g>');
+  plane(studio,'studio-plant',-95,-40,30,53,65,'<g transform="scale(1.3)">'+plant+'</g>');
+  plane(studio,'task-light',-61,-64,39,35,42,
+    '<path d="M17 39V13M6 39H28" stroke="#614225" stroke-width="3"/><path fill="#f4dfb5" d="M2 20L9 2H26L33 20Z"/><ellipse cx="17" cy="20" rx="15" ry="2" fill="#fff4cb"/>');
+  plane(studio,'read-light',-61,-64,47,93,68);
+  ground(studio,'contact',9,34,211,68,-9);
+  for(const x of [-69,91])addBlock(studio,'walnut',[x,-24,36],[5,31,14]);
+  addBlock(studio,'walnut',[10,-40,33],[181,6,56]);
+  addBlock(studio,'terminal-case',[-12,-49,32],[7,14,7]);
+  addBlock(studio,'terminal-case',[-12,-71,32],[65,40,6]).querySelector('.plane-front').classList.add('quote-monitor');
+  ground(studio,'keyboard',-12,47,51,13,-44);
+  addBlock(studio,'printer',[65,-54,44],[38,21,30]);
+  plane(studio,'quote-strip',65,-30,62,27,40);
   const trigger=document.createElement('button');
   trigger.type='button';trigger.className='print-brief';trigger.textContent='取简报';
   trigger.setAttribute('aria-label','从打印机取出需求简报');
   studio.append(trigger);
-  for(const y of [-60,-183])plane(studio,'glaze',0,y,96,224,101);
+
 
   for(const building of [cafe,film,studio]){
     ground(building,'cast',23,-10,263,155);
