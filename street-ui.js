@@ -4,6 +4,10 @@ const zoomIn=document.getElementById('zoomIn');
 const zoomOut=document.getElementById('zoomOut');
 const sceneGuide=document.getElementById('sceneGuide');
 function updateCameraControls(){
+ // Free the scene for inspection when the camera leaves its initial framing.
+ const turn=(yaw-(active<0?homeYaw:-7))*Math.PI/180;
+ const exploring=zoom>1.05||Math.cos(turn)<.975||Math.abs(pitch-(active<0?homePitch:-13))>5;
+ document.body.classList.toggle('exploring',exploring);
  zoomOutput.textContent=Math.round(zoom*100)+'%';
  zoomIn.disabled=zoom>=1.65;zoomOut.disabled=zoom<=.75;
 }
@@ -12,11 +16,16 @@ zoomIn.onclick=()=>changeZoom(.1);
 zoomOut.onclick=()=>changeZoom(-.1);
 window.addEventListener('streetcamerachange',updateCameraControls);
 function updateStreetGuide(){
- sceneGuide.textContent=active<0?'选择一座建筑，走近一个设计故事。':shops[active].note;
+ sceneGuide.textContent=active<0?'':shops[active].note;
 }
 window.addEventListener('streetviewchange',updateStreetGuide);
-const gestureHint=document.querySelector('footer>span');
-gestureHint.textContent='点建筑进入 · 拖动环绕';
+const gestureHint=document.getElementById('gestureHint');
+if(matchMedia('(pointer:coarse)').matches)gestureHint.textContent='点建筑探索 · 双指缩放';
+document.getElementById('homeMark').onclick=()=>{
+ if(simpleRequested)showSimpleView(false);
+ overview(true);
+ viewport.focus({preventScroll:true});
+};
 viewport.addEventListener('keydown',event=>{
  if(event.target!==viewport||event.altKey||event.ctrlKey||event.metaKey)return;
  const delta={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[event.key];
@@ -25,7 +34,15 @@ viewport.addEventListener('keydown',event=>{
  else if(event.key==='Home'){event.preventDefault();overview(true);}
 });
 for(const button of document.querySelectorAll('footer [data-go]')){
- const building=world.querySelectorAll('.building')[Number(button.dataset.go)];
+ const building=buildings[Number(button.dataset.go)];
+ building.addEventListener('pointerenter',e=>{
+  if(active<0&&e.pointerType==='mouse'&&!e.buttons)button.classList.add('on-street');
+ });
+ const clear=()=>button.classList.remove('on-street');
+ building.addEventListener('pointerleave',clear);
+ building.addEventListener('focusin',()=>{if(active<0)button.classList.add('on-street')});
+ building.addEventListener('focusout',clear);
+ window.addEventListener('streetviewchange',clear);
  const show=()=>building.classList.add('is-previewed');
  const hide=()=>building.classList.remove('is-previewed');
  button.addEventListener('pointerenter',show);button.addEventListener('pointerleave',hide);
@@ -38,16 +55,16 @@ updateCameraControls();updateStreetGuide();
 const browseMode=document.getElementById('browseMode');
 let simpleRequested=false;
 window.addEventListener('streetviewchange',()=>{
- if(active>=0&&simpleRequested){simpleRequested=false;document.body.classList.remove('simple-view');browseMode.textContent='简洁浏览';browseMode.setAttribute('aria-pressed','false');}
+ if(active>=0&&simpleRequested)showSimpleView(false);
 });
 function showSimpleView(simple){
  simpleRequested=simple;
  if(simple&&active>=0)overview();
  document.body.classList.toggle('simple-view',simple);
- browseMode.textContent=simple?'探索街区':'简洁浏览';
+ browseMode.querySelector('span').textContent=simple?'探索街区':'简洁浏览';
  browseMode.setAttribute('aria-pressed',String(simple));
  if(simple)document.querySelector('.street-fallback a').focus({preventScroll:true});
- else viewport.focus({preventScroll:true});
+ else {position();viewport.focus({preventScroll:true});}
 }
 browseMode.onclick=()=>showSimpleView(!simpleRequested);
 function finishStreetSetup(){
