@@ -34,4 +34,43 @@ for(const button of document.querySelectorAll('footer [data-go]')){
 }
 updateCameraControls();updateStreetGuide();
 
-requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('street-ready')));
+/* Keep direct case links available if the spatial enhancement cannot start. */
+const browseMode=document.getElementById('browseMode');
+let simpleRequested=false;
+window.addEventListener('streetviewchange',()=>{
+ if(active>=0&&simpleRequested){simpleRequested=false;document.body.classList.remove('simple-view');browseMode.textContent='简洁浏览';browseMode.setAttribute('aria-pressed','false');}
+});
+function showSimpleView(simple){
+ simpleRequested=simple;
+ if(simple&&active>=0)overview();
+ document.body.classList.toggle('simple-view',simple);
+ browseMode.textContent=simple?'探索街区':'简洁浏览';
+ browseMode.setAttribute('aria-pressed',String(simple));
+ if(simple)document.querySelector('.street-fallback a').focus({preventScroll:true});
+ else viewport.focus({preventScroll:true});
+}
+browseMode.onclick=()=>showSimpleView(!simpleRequested);
+function finishStreetSetup(){
+ const supportsScene=window.CSS&&CSS.supports('transform-style','preserve-3d');
+ const hasScene=world.querySelectorAll('.building').length===3;
+ const visible=viewport.clientWidth>0&&viewport.clientHeight>150;
+ if(supportsScene&&hasScene&&visible){
+  document.body.classList.add('street-ready');browseMode.hidden=false;
+ }else{
+  document.body.classList.add('simple-view');
+  document.querySelectorAll('.view-tools,footer [data-go]').forEach(el=>{el.hidden=true});
+ }
+ syncUI();
+ if(new URL(location.href).searchParams.get('mode')==='read')showSimpleView(true);
+ const shared=new URL(location.href).searchParams.get('page');
+ if(shared&&!sheetTargets().length){
+  let dest;try{dest=new URL(shared,location.href)}catch(error){return}
+  const name=dest.pathname.split('/').pop();
+  if(!docs[name])return;
+  const base=new URL(location.href);base.searchParams.delete('page');
+  safeReplaceState(appState(),'',base.href);
+  openSheet(name+dest.search+dest.hash);
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',finishStreetSetup,{once:true});
+else finishStreetSetup();

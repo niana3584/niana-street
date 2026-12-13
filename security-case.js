@@ -15,7 +15,7 @@
   document.querySelector('#stage-description').textContent=value.description;
   document.querySelector('#stage-question').textContent=value.question;
   const preview=document.querySelector('#stage-preview');
-  preview.replaceChildren();
+  preview.textContent='';
   const top=document.createElement('div');top.className='preview-topline';
   for(const text of ['ZHIMU',value.label]){const span=document.createElement('span');span.textContent=text;top.append(span);}
   const heading=document.createElement('h4');heading.className='preview-title';heading.textContent=value.heading;

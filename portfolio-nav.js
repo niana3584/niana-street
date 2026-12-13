@@ -1,5 +1,6 @@
 /* Every case has a working default route, including direct visits. */
 (() => {
+  if(window.parent!==window&&window.parent.docs)document.body.classList.add('is-embedded');
   const caseId = document.body.dataset.case;
   if (!caseId) return;
   // The third building keeps its scene ID so existing saved street views work.
