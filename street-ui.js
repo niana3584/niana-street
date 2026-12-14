@@ -8,6 +8,8 @@ function updateCameraControls(){
  const turn=(yaw-(active<0?homeYaw:-7))*Math.PI/180;
  const exploring=zoom>1.05||Math.cos(turn)<.975||Math.abs(pitch-(active<0?homePitch:-13))>5;
  document.body.classList.toggle('exploring',exploring);
+ if(active>=0||pointersInMotion()||zoom!==1||Math.abs(pitch-homePitch)>1||Math.cos(turn)<.999)
+  document.body.classList.add('gestures-known');
  zoomOutput.textContent=Math.round(zoom*100)+'%';
  zoomIn.disabled=zoom>=1.65;zoomOut.disabled=zoom<=.75;
 }
@@ -20,7 +22,7 @@ function updateStreetGuide(){
 }
 window.addEventListener('streetviewchange',updateStreetGuide);
 const gestureHint=document.getElementById('gestureHint');
-if(matchMedia('(pointer:coarse)').matches)gestureHint.textContent='点建筑探索 · 双指缩放';
+if(matchMedia('(pointer:coarse)').matches)gestureHint.textContent='轻点探索 · 拖动旋转 · 双指缩放';
 document.getElementById('homeMark').onclick=()=>{
  if(simpleRequested)showSimpleView(false);
  overview(true);

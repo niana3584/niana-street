@@ -35,15 +35,15 @@ body.street-page.evening{
 .street-page .masthead .header-links a:after{content:"";position:absolute;left:0;right:0;bottom:7px;border-bottom:1px solid var(--mark);transform:scaleX(0);transform-origin:left;transition:transform .23s}
 .street-page .masthead .header-links a:hover:after,.street-page .masthead .header-links a:focus-visible:after{transform:scaleX(1)}
 /* The title and hand-drawn cancellation mark share a single baseline area. */
-.street-page #viewport .heading{top:clamp(24px,4.2vh,55px);left:var(--edge);max-width:none;color:var(--type)}
+.street-page #viewport .heading{top:clamp(24px,3.5vh,52px);left:var(--edge);max-width:none;color:var(--type)}
 .street-page #sceneType{
  display:flex;align-items:center;letter-spacing:.085em;margin:0 0 10px;color:var(--quiet);
  font:500 14px/1.5 var(--sans)
 }
 #sceneType:before{content:"";width:26px;margin-right:12px;border-top:2px solid var(--mark)}
 .title-row{display:flex;align-items:center}
-.street-page #sceneTitle{color:var(--type);font:700 clamp(41px,4.05vw,72px)/1.2 var(--serif);letter-spacing:-.035em;margin:0}
-.street-stamp{margin-left:16px;width:clamp(62px,5.5vw,90px);height:auto;transform:rotate(-11deg);color:var(--mark);opacity:.91}
+.street-page #sceneTitle{color:var(--type);font:700 clamp(41px,min(4.05vw,6.25vh),72px)/1.2 var(--serif);letter-spacing:-.035em;margin:0}
+.street-stamp{margin-left:16px;width:clamp(56px,min(5vw,8vh),84px);height:auto;transform:rotate(-11deg);color:var(--mark);opacity:.91}
 .closeview .street-stamp,.street-page #sceneGuide:empty{display:none}
 .street-page.closeview #viewport .heading{max-width:27vw}
 .street-page.closeview #sceneTitle{font-size:clamp(26px,2.8vw,46px);line-height:1.3}
@@ -297,4 +297,44 @@ body.street-page.evening{
  @keyframes reveal-light{from{opacity:0;transform:rotate(-28deg)}}
  .street-page .project-index [data-go] i{transition:transform .22s}
  .street-page .project-index [data-go].on-street i,.street-page .project-index [data-go]:hover i{transform:translateY(-2px)}
+}
+
+/* Frame the street between its masthead and index. */
+.street-page.gestures-known #viewport .orbit-hint{opacity:0;transition-delay:0s}
+.street-page #viewport .view-tools button{touch-action:manipulation}
+.street-page #viewport .view-tools button:not(:disabled):active{color:var(--mark);background:var(--wash)}
+.street-page #viewport .view-tools #resetView:active{background:none}
+@media(max-width:650px) and (min-height:501px){
+ .street-page:not(.closeview) #viewport .anchor{top:52%}
+ .street-page:not(.closeview) #viewport .orbit-hint{
+  top:auto;bottom:16%;left:0;width:100%;justify-content:center;letter-spacing:.035em
+ }
+ .street-page:not(.closeview) #viewport .heading{top:clamp(20px,4vh,42px)}
+ .street-page #viewport .view-tools{margin-right:-8px}
+ .street-page #viewport #zoomLevel{font-size:13px}
+ .street-page .project-index [data-go] i{font-size:25px}
+ .street-page .project-index .read-now{color:var(--type)}
+ .street-page:not(.simple-view) #viewport{
+  background:radial-gradient(ellipse 75% 33% at 55% 57%,#e0d9c8,transparent),var(--paper)
+ }
+}
+@media(max-width:650px) and (min-height:501px) and (max-height:680px){
+ .street-page:not(.closeview) #viewport .heading{top:13px}
+ .street-page:not(.closeview) #viewport .anchor{top:55%}
+ .street-page #viewport .orbit-hint{display:none}
+}
+@media(max-width:650px) and (min-height:681px){
+ .street-page.closeview #viewport .view-tools{top:auto;bottom:60px;left:50%;right:auto;transform:translateX(-50%);margin:0}
+ .street-page.closeview #viewport #zoomLevel{display:block}
+ .street-page.closeview #viewport .anchor{top:49%}
+ .street-page.closeview #viewport .heading{top:clamp(20px,4vh,44px)}
+ .street-page.closeview #viewport #sceneGuide{margin-top:9px;font-size:14px}
+ .street-page.closeview #sceneTitle{font-size:clamp(24px,6.6vw,32px)}
+}
+
+@media(min-width:651px) and (max-width:1000px) and (orientation:portrait){
+ .street-page:not(.closeview) #viewport .anchor{top:52%}
+ .street-page:not(.closeview) #sceneTitle{font-size:clamp(42px,6vw,56px)}
+ .street-page .street-stamp{width:68px}
+ .street-page .project-index .read-now{align-self:center;margin:0}
 }

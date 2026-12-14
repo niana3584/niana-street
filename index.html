@@ -587,10 +587,16 @@ function position(){
  if(!pointersInMotion())rememberView();
  const s=shops[active],w=viewport.clientWidth,h=viewport.clientHeight;
  const portrait = matchMedia('(max-width:650px) and (min-height:501px)').matches;
- const overviewWidth = portrait ? 1170 : 1230;
- const scale=s?Math.min((portrait?w-32:w*.50)/340,Math.max(110,h-(portrait?205:135))/340,2.25):Math.min(w/overviewWidth,h/638,1.28);
+ // On tall phones crop only the outer pavement. Reserve the title and controls
+ // before sizing the model on squat screens. Zoom remains relative to this fit.
+ const tablet=w>650&&w<=1000&&h>w;
+ const fit=portrait?Math.min(w/980,(h-112)/750)
+                    :Math.min(w/(tablet?1090:1200),h/616,1.72);
+ const tilt=(portrait||tablet)&&!s?pitch-5*(pitch+56)/(homePitch+56):pitch;
+ const nearSpace=portrait?(window.innerHeight>=681?265:205):135;
+ const scale=s?Math.min((portrait?w-32:w*.50)/340,Math.max(110,h-nearSpace)/340,2.25):Math.max(.2,fit);
  lens.style.transform='scale('+(scale*zoom)+')';
- world.style.transform='rotateX('+ pitch+'deg) rotateY('+yaw+'deg) translate3d('+(s?-s.x:0)+'px,'+(s?(active===1?163:s.h*.5):57)+'px,'+(s?-s.z-70:-56)+'px)';
+ world.style.transform='rotateX('+ tilt+'deg) rotateY('+yaw+'deg) translate3d('+(s?-s.x:0)+'px,'+(s?(active===1?163:s.h*.5):57)+'px,'+(s?-s.z-70:-56)+'px)';
  window.dispatchEvent(new CustomEvent('streetcamerachange'));
 }
 function visit(i){document.body.classList.remove('adjust-camera');
@@ -609,7 +615,7 @@ function gap(){
  const [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y);
 }
 viewport.onpointerdown=e=>{
- if(pointers.size>=2||e.button!==0||e.target.closest('.view-tools,.street-fallback'))return;
+ if(document.body.classList.contains("simple-view")||pointers.size>=2||e.button!==0||e.target.closest('.view-tools,.street-fallback'))return;
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pointers.size===1){start={x:e.clientX,y:e.clientY,yaw,pitch};dragged=false}
  else{initialGap=Math.max(1,gap());initialZoom=zoom;dragged=true;document.body.classList.add('drag')}
@@ -625,7 +631,7 @@ viewport.onpointermove=e=>{
  const threshold=e.pointerType==='touch'?10:5;
  if(Math.hypot(dx,dy)<threshold&&!dragged)return;
  dragged=true;viewport.setPointerCapture(e.pointerId);document.body.classList.add('drag');
- yaw=start.yaw+dx*.32;
+ yaw=start.yaw+dx*(e.pointerType==='touch' ? .4 : .32);
  pitch=Math.max(-56,Math.min(-4,start.pitch-dy*.16));position();
 };
 viewport.addEventListener('wheel',e=>{
@@ -640,6 +646,15 @@ function release(e){
 window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
 window.addEventListener('blur',()=>{pointers.clear();start=null;dragged=false;document.body.classList.remove('drag')});
 viewport.addEventListener('click',e=>{if(dragged&&e.detail&&!e.target.closest('.view-tools,.street-fallback')){e.preventDefault();e.stopImmediatePropagation()}},true);
+// Only a tap which starts and ends on the empty backdrop goes back.
+let backdropTap=false;
+viewport.addEventListener('pointerdown',e=>{
+ backdropTap=active>=0&&e.target===viewport&&pointers.size===1;
+});
+viewport.addEventListener('click',e=>{
+ if(backdropTap&&!dragged&&e.target===viewport&&active>=0)overview();
+ backdropTap=false;
+});
 window.addEventListener('resize',position);
 window.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
