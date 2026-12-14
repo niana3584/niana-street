@@ -354,3 +354,97 @@ body.evening #world .film:not(.marquee-on) .marquee>.plane-front{filter:brightne
  background:repeating-linear-gradient(90deg,transparent 0 32px,#354446 32px 35px),linear-gradient(transparent 47%,#354446 47% 51%,transparent 51%),radial-gradient(ellipse,#ffdc97,#a98863 52%,#465554)
 }
 @media(prefers-reduced-motion:reduce){#world .living .sun-grid,#world .road-glimmer{transition:none}}
+
+/* Joinery and small-scale finishes. */
+#world .service-cover{
+ border-radius:50%;border:1px solid #323b35;box-shadow:0 1px 1px #eee8cd6b,inset 0 0 0 2px #494d43;
+ background:repeating-linear-gradient(45deg,#3f453d 0 1px,#66675b 1px 3px)
+}
+#world .lamp-apron{background:radial-gradient(ellipse at 50% 0,#ffdc8d8a,transparent 65%);opacity:0}
+#world .canvas-arm,#world .wire,#world .rail{--material:#414537}
+#world .wood-post,#world .chair-frame{--material:linear-gradient(90deg,#85512f,#4c3423)}
+#world .basket{--material:repeating-linear-gradient(90deg,#3e322224 0 1px,transparent 1px 3px),repeating-linear-gradient(#96633a 0 1px,#c6915d 1px 3px)}
+#world .basket>.plane-top{background:#624529;border:1.5px solid #c89362}
+#world .seat{--material:linear-gradient(115deg,#bb8556,#844925)}
+#world .porcelain{--material:linear-gradient(90deg,#fff6df,#d5bfa0)}
+#world .porcelain>i{border-radius:2px}
+#world .saucer,#world .coffee-surface{background:#f6edda;border-radius:50%;box-shadow:1px 1px 2px #2f140972}
+#world .coffee-surface{background:#64361f}
+#world .table-lip{background:#724227;box-shadow:0 1px 1px #4e2b1a}
+#world .counter-menu{box-shadow:1px 2px 4px #160e09b0}
+#world .awning>.plane-top:after{
+ content:"";position:absolute;top:0;right:0;bottom:0;left:0;
+ background:repeating-linear-gradient(90deg,#46201136 0,transparent 6px,#fff4d421 10px,transparent 16px,#5629192b 19px);
+ border-bottom:1px dashed #ffe5b88f
+}
+#world .cafe .cream-sign>.plane-front{
+ background:linear-gradient(#956e4324,transparent 20%,#fff2c42b);
+ border:1px solid #a5855a77;box-shadow:inset 0 0 0 2px #fdf0d57a,0 3px 4px #62320a42
+}
+#world .film .poster-box{--material:linear-gradient(145deg,#d8ae6c,#835729 62%,#d8ae6c)}
+#world .film .poster-box>.plane-front{box-shadow:3px 5px 7px #0f211e88}
+#world .film .door-jamb{--material:linear-gradient(90deg,#60482e,#dbab61 22%,#684124 50%,#342417)}
+#world .film .show-board{
+ background:linear-gradient(#ead1a2,#fff1ce 42%,#f8e6b9);color:#633e27;
+ white-space:nowrap;text-align:center;font:700 9px/14px Georgia,serif;letter-spacing:1.1px;
+ box-shadow:inset 0 1px 3px #7140164a,0 1px 0 #7b5026
+}
+#world .booth-glass{background:linear-gradient(120deg,transparent 25%,#fff4c82e 26% 38%,transparent 39% 45%,#fff4c826 46% 49%,transparent 50%);border:1px solid #ffdda460}
+#world .film .box-shadow{background:radial-gradient(ellipse,#40210880,transparent 70%)}
+#world .film .cinema-cap>.plane-top{border-top:1px solid #d3e7cb99;border-right:1px solid #24473166}
+#world .fascia{--material:linear-gradient(105deg,#454e42,#807459 52%,#2e4037)}
+#world .leather{--material:linear-gradient(120deg,#cea36d,#996238)}
+#world .leather>i{border-radius:3px}
+#world .printer-tray{--material:#56635c}
+#world .plans{background:repeating-linear-gradient(#fcf7e7 0 4px,#c2baa4 4px 5px);border:3px solid #faf5e8;box-shadow:1px 2px 2px #43392b70}
+#world .reveal{background:linear-gradient(#25372e,#485949);border-top:1px solid #879188}
+#world .shelf-wash{background:radial-gradient(ellipse at 50% 8%,#ffca75a8,transparent 70%);opacity:0}
+#world .rail-light{background:#fff3c9}
+#world .living .glaze:before{
+ background:linear-gradient(145deg,#e6f9ff38,transparent 41%,#e1e8c509 81%,#fff4c12b)
+}
+#world .living .cream-sign>.plane-front{text-shadow:0 1px #f6e9d8,1px 2px 2px #56463761}
+#world .living .quote-monitor:after{display:none}
+.evening #world .lamp-apron,.evening #world .shelf-wash{opacity:1;filter:none}
+.evening #world .rail-light{background:#fff8db;box-shadow:0 2px 8px 3px #ffc878a8}
+.evening #world .living .glaze:before{background:linear-gradient(110deg,#15333a40,transparent 48%,#c7894c19)}
+.evening #world .marquee-on .show-board{background:#fff0b6;filter:none;box-shadow:0 1px 10px #ffb14890}
+
+/* Warm interior light on the ceiling and the edge of the workbench. */
+#world .living .plaster:after{
+ content:"";position:absolute;top:0;left:0;right:0;height:68%;opacity:0;
+ background:radial-gradient(ellipse at 46% 0,#ffdf9dca,transparent 69%)
+}
+.evening #world .living .plaster:after{opacity:.85}
+.evening #world .living .quote-screen{box-shadow:0 0 10px #f4f3c996}
+.evening #world .living .rail-light{box-shadow:0 2px 8px 3px #ffcf74,0 3px 18px 6px #ffaa3d69}
+.evening #world .living .rail>.plane-front:before{display:none}
+.evening #world .living .studio-plant{filter:brightness(.82)}
+.evening #world .living .bookcase{filter:brightness(.9)}
+.evening #world .living .glaze{background-color:#14263026}
+#world .living .glaze{background-size:184% 100%,100% 100%}
+#world .living .glaze.corner-window{background-size:220% 100%,100% 100%}
+
+/* Light cues use reversible CSS transitions. Simultaneous camera movement
+   never depends on a timer or waits for a lighting cue to finish. */
+@media(prefers-reduced-motion:no-preference){
+ .street-page #viewport:before{transition:opacity .78s ease}
+ .street-page .building>.face,.street-page .building>.side,.street-page .building>.roof,
+ .street-page .building>.rear{transition:box-shadow .68s ease,background-color .65s ease}
+ #world .sidewalk>.plane-top{transition:background-color .67s ease}
+ #world .lamp-apron,#world .shelf-wash,#world .living .plaster:after,#world .canopy-shadow,
+ #world .living .window-shadow{transition:opacity .48s ease}
+ #world .rail-light,#world .lantern-pane>i,#world .living .quote-screen,
+ #world .marquee>.plane-front,#world .cinema-sign>.plane-front{transition:box-shadow .44s ease}
+ #world .film .show-board{transition:box-shadow .52s,filter .45s}
+ .evening #world .cafe .counter-glow,.evening #world .cafe .window-spill{transition-delay:.25s}
+ .evening #world .marquee-on .marquee b{transition-delay:calc(.42s + var(--i)*32ms)}
+ .evening #world .marquee-on .cinema-sign span{transition-delay:calc(.49s + var(--i)*65ms)}
+ .evening #world .marquee-on .poster-light,.evening #world .marquee-on .foyer-light,
+ .evening #world .marquee-on .show-board,.evening #world .marquee-on .marquee>.plane-front,
+ .evening #world .marquee-on .cinema-sign>.plane-front,.evening #world .film .window-spill{transition-delay:.52s}
+ .evening #world .living .rail-light,.evening #world .living .shelf-wash,.evening #world .living .plaster:after,
+ .evening #world .living .window-spill,.evening #world .living .read-light{transition-delay:.82s}
+ .evening #world .light-halo,.evening #world .lantern-pane>i,.evening #world .pavement-light{transition-delay:1s}
+ .evening #world .lamp-apron,.evening #world .road-glimmer{transition-delay:1.19s}
+}

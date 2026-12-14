@@ -122,6 +122,13 @@ function buildStreetModel(world) {
   for(const x of [350,412])plane(bench,'arm-rest',x,-24,141,28,35,
     '<path d="M2 0V31M2 8H17Q26 8 26 17V34" fill="none" stroke="#364336" stroke-width="3"/>','rotateY(-90deg)');
 
+  // Kerb joints and flush service covers sit below the street furniture.
+  for(const x of [-206,276]){
+    ground(world,'service-cover',x,191,23,23,-.55);
+  }
+  for(const x of [-448,448]){
+    ground(world,'lamp-apron',x,149,122,31,-5.65);
+  }
   // Coffee bar. Keep the interactive jar and terminal on the counter plane.
   addBlock(cafe,'stone',[0,-194,0],[258,8,149]);
   addBlock(cafe,'roof-well',[0,-198,0],[243,2,134]);
@@ -132,6 +139,13 @@ function buildStreetModel(world) {
   }
   ground(cafe,'planter-shadow',79,46,92,38,-199.4);
   addSign(cafe,'LINK COFFEE',[0,-169,73],[229,34,6]);
+  // Recessed board, twin enamel rosettes, metal arms under the canvas.
+  for(const d of [-1,1]){
+    plane(cafe,'bean-mark',d*89,-169,76.6,16,16,
+      '<circle cx="8" cy="8" r="7.5" fill="#884732"/><g transform="rotate(33 8 8)"><ellipse cx="8" cy="8" rx="3.3" ry="5.4" fill="#f9e6c4"/><path d="M8 2C4 7 12 9 8 14" fill="none" stroke="#884732" stroke-width="1.2"/></g>');
+    addBlock(cafe,'canvas-arm',[d*115,-106,95],[2.5,2.5,56],38);
+    addBlock(cafe,'wood-post',[d*110,-92,76],[6,91,7]);
+  }
   addBlock(cafe,'bar-room lamp-lit',[0,-99,72],[220,98,3]);
   plane(cafe,'bar-art',0,-96,75,216,94,
     '<path stroke="#bc9165" stroke-width="4" d="M0 28H216M0 51H216"/>'+
@@ -150,13 +164,32 @@ function buildStreetModel(world) {
   plane(cafe,'',-91,-67,87,32,40,'<g transform="scale(.78)">'+plant+'</g>');
   plane(cafe,'coffee-steam',8,-88,88,23,33,'<path d="M5 32C19 18 -3 17 10 2M15 31Q23 24 16 14" stroke="#fff5e0" stroke-width="2" fill="none"/>');
   plane(cafe,'',102,-20,127,32,40,'<path fill="#b58350" d="M0 40L4 0H28L32 40H28V36H4V40Z"/><rect x="5" y="3" width="22" height="30" fill="#37413c"/><path d="M10 14h10q0 13-10 0M10 23h12M16 11q-4-2 0-5" fill="none" stroke="#fdf1d6"/>');
-  plane(cafe,'bike',-122,-24,119,82,48,'<g fill="none" stroke="#423b2a" stroke-width="2.2"><circle cx="16" cy="31" r="15"/><circle cx="66" cy="31" r="15"/><path d="M66 31L55 3H63M25 3H35M30 3L41 32H16L31 12H57L41 32" stroke="#8b5430" stroke-width="3"/></g>');
-  for(const x of [-25,32]){
-    plane(cafe,'chair',x,-17,132,24,34,'<path d="M4 34L6 16Q-4 1 12 1T18 16L21 34M2 17H22" stroke="#694628" stroke-width="2.8" fill="none"/>');
+  // Wheels, basket and handlebars occupy different depth planes.
+  const spokes=repeat(8,i=>'<path d="M0 -14V14" transform="rotate('+i*22.5+')" stroke="#7a7461" stroke-width=".5"/>');
+  for(const x of [-147,-97]){
+    plane(cafe,'wheel',x,-16,119,34,34,'<g transform="translate(17 17)">'+spokes+'<circle r="15" stroke="#3a3329" stroke-width="2.4" fill="none"/><circle r="2" fill="#594132"/></g>');
+    shade(cafe,x,119,30,8);
+  }
+  plane(cafe,'bike',-122,-24,120,82,48,
+    '<g fill="none" stroke-linecap="round"><path d="M66 32L55 4H63M30 5L41 32H16L31 13H58L41 32" stroke="#94502b" stroke-width="2.8"/><path d="M26 5H35M54 4H61M16 30L41 32L46 37" stroke="#3b3933" stroke-width="2.4"/><circle cx="41" cy="32" r="5" stroke="#49392e" stroke-width="1.6"/></g>');
+  addBlock(cafe,'basket',[-95,-35,120],[16,12,12]);
+  addBlock(cafe,'street-iron',[-107,-44,120],[3,2,17]);
+  for(const x of [-26,32]){
+    addBlock(cafe,'seat',[x,-17,132],[20,3,18]);
+    for(const d of [-1,1])for(const z of [125,139])addBlock(cafe,'chair-frame',[x+d*8,-8,z],[2,16,2]);
+    plane(cafe,'chair',x,-25,124,24,22,'<path d="M4 22L4 13Q-2 2 12 2T20 13V22M5 8H19" stroke="#694628" stroke-width="2.6" fill="none"/>');
   }
   addBlock(cafe,'street-iron',[3,-13,143],[3,26,3]);
   ground(cafe,'tabletop',3,143,42,42,-27);
-  plane(cafe,'',3,-36,143,16,20,'<g transform="scale(.4)">'+plant+'</g>');
+  plane(cafe,'',-5,-36,140,16,20,'<g transform="scale(.4)">'+plant+'</g>');
+
+  ground(cafe,'saucer',10,148,14,14,-27.7);
+  addBlock(cafe,'porcelain',[10,-31,148],[8,6,8]);
+  ground(cafe,'coffee-surface',10,148,6,6,-34.2);
+  shade(cafe,3,143,39,18);
+  ground(cafe,'tabletop table-lip',3,143,42,42,-25);
+  plane(cafe,'counter-menu',34,-80,78,27,49,
+    '<rect x="1" y="1" width="25" height="47" rx="1" stroke="#ab875c" fill="#27352d"/><text x="13" y="10" fill="#fff6ce" text-anchor="middle" font-size="5">MENU</text>'+repeat(5,i=>'<path d="M5 '+(16+i*6)+'h11m3 0h3" stroke="#f2dab0" stroke-width="1"/>'));
 
   // A shallow planter at the roof edge breaks up the straight cornice.
   addBlock(cafe,'terracotta',[89,-204,53],[58,11,25]);
@@ -207,6 +240,14 @@ function buildStreetModel(world) {
   blade.querySelector('.plane-front').innerHTML=Array.from('CINEMA',(l,i)=>'<span style="--i:'+i+'">'+l+'</span>').join('');
   // The sign rises above the building's main hit area.
   blade.onclick=()=>{if(active!==1&&!dragged)visit(1)};
+  for(const d of [-1,1]){
+    addBlock(film,'poster-box',[d*101,-64,71],[38,53,3]);
+    addBlock(film,'brass',[d*116,-63,79],[2,50,2]);
+    for(const x of [72,118])addBlock(film,'brass',[d*x,-2,127],[10,3,10]);
+  }
+  for(const x of [-13,77])addBlock(film,'door-jamb',[x,-61,78],[5,121,7]);
+  addBlock(film,'brass',[32,-92,79],[86,2,3]);
+  addBlock(film,'brass',[32,-9,79],[86,5,3]);
   addBlock(film,'doorway',[32,-58,74],[88,115,7]);
   for(const x of [26,38])addBlock(film,'brass',[x,-53,80],[3,23,4]);
   addBlock(film,'box-base lamp-lit',[-47,-48,83],[59,95,24]);
@@ -221,6 +262,11 @@ function buildStreetModel(world) {
   const marquee=addBlock(film,'marquee',[0,-135,95],[262,26,56]);
   marquee.querySelector('.plane-front').innerHTML=repeat(18,i=>'<b style="--i:'+i+'"></b>');
 
+  const board=plane(film,'show-board',0,-139,123.6,241,14);
+  board.textContent='✦　 N I A N A　 P I C T U R E S　 ✦';
+  plane(film,'booth-glass',-47,-59,97,50,45);
+  ground(film,'box-shadow',-47,95,100,58,-4.3);
+
   // The street-facing walls are glass. Place the work surfaces, shelving and
   // lights at separate depths so that the view through the corner has parallax.
   addBlock(studio,'stone',[0,-243,0],[262,12,152]);
@@ -228,6 +274,10 @@ function buildStreetModel(world) {
   addBlock(studio,'stone',[0,-121,0],[257,22,146]);
   addSign(studio,'ZHIMU',[0,-121,76],[246,26,8]);
   addBlock(studio,'stone',[0,-4,0],[253,8,143]);
+  for(const d of [-1,1]){
+    addBlock(studio,'fascia',[0,-121+d*10,80.5],[249,1.5,2]);
+    addBlock(studio,'fascia',[0,d===1?-9:-236,72],[249,3,5]);
+  }
   const corner=addElevation(studio,90);
   const glints=[];
   for(const [level,y] of [['downstairs',-59],['upstairs',-184]]){
@@ -260,6 +310,22 @@ function buildStreetModel(world) {
     return '<rect x="'+(i*5)+'" y="'+(23-h)+'" width="4" height="'+h+'" fill="'+['#a35337','#354438','#dfc09a','#f1debd','#827355'][i%5]+'"/>';
   });
   const shelf='<path d="M1 0V94M51 0V94M1 25H51M1 54H51M1 82H51" stroke="#704626" fill="none" stroke-width="3"/><g transform="translate(4 0)">'+books(7)+'</g><g transform="translate(20 29)">'+books(6)+'</g><g transform="translate(5 57)">'+books(8)+'</g>';
+  for(const y of [-227,-202,-173,-145]){
+    addBlock(studio,'walnut',[-89,y,-57],[55,2.5,18]);
+  }
+  for(const x of [-115,-63])addBlock(studio,'walnut',[x,-181,-57],[2.5,94,18]);
+  for(const x of [-42,42]){
+    addBlock(studio,'leather',[x,-152,-12],[33,4,26]);
+    addBlock(studio,'leather',[x,-162,-24],[32,19,5],-7);
+  }
+  // Suspended warm rail, recessed cove and window reveal.
+  for(const x of [-32,32])addBlock(studio,'wire',[x,-226,7],[1,22,1]);
+  addBlock(studio,'rail',[0,-215,7],[72,3,4]);
+  plane(studio,'rail-light',0,-213,9.4,70,2.4);
+  plane(studio,'shelf-wash',-89,-188,-46,57,78);
+  for(const y of [-184,-59]){
+    plane(studio,'reveal',0,y+49,69,244,5);
+  }
   plane(studio,'bookcase',-89,-180,-55,52,94,shelf);
   plane(studio,'wall-art',69,-188,-65,32,47,artPrint);
   plane(studio,'studio-plant',89,-159,16,40,50,plant);
@@ -273,9 +339,9 @@ function buildStreetModel(world) {
   ground(studio,'meeting-edge',0,15,113,65,-162);
   ground(studio,'meeting-top',0,15,114,66,-165);
   plane(studio,'desk-vase',-9,-173,19,14,18,'<g transform="scale(.35)">'+plant+'</g>');
-  plane(studio,'task-light',24,-209,22,102,54,
-    '<path stroke="#303933" stroke-width="3" d="M4 0V25L82 12V25" fill="none"/><circle cx="4" cy="25" r="4" fill="#ab814a"/><path fill="#313e36" d="M66 39L76 23H88L98 39Z"/><ellipse cx="82" cy="39" rx="16" ry="3" fill="#fff1be"/>');
-  plane(studio,'read-light',47,-186,32,105,74);
+  plane(studio,'task-light',73,-209,-6,37,54,
+    '<path stroke="#303933" stroke-width="3" d="M18 0V25" fill="none"/><path fill="#313e36" d="M2 39L12 23H24L34 39Z"/><ellipse cx="18" cy="39" rx="16" ry="3" fill="#fff1be"/>');
+  plane(studio,'read-light',73,-186,0,105,74);
   addBlock(studio,'walnut',[-17,-73,-54],[167,4,18]);
   plane(studio,'bookcase',-60,-86,-48,65,23,books(12));
   plane(studio,'studio-plant',40,-86,-49,20,25,'<g transform="scale(.5)">'+plant+'</g>');
@@ -288,6 +354,11 @@ function buildStreetModel(world) {
   addBlock(studio,'walnut',[10,-40,33],[181,6,56]);
   addBlock(studio,'terminal-case',[-12,-49,32],[7,14,7]);
   addBlock(studio,'terminal-case',[-12,-71,32],[65,40,6]).querySelector('.plane-front').classList.add('quote-monitor');
+  plane(studio,'quote-screen',-12,-71,35.35,58,33,
+    '<rect width="58" height="33" fill="#f7f5e9"/><path fill="#214e43" d="M0 0H58V6H0Z"/><path fill="#ccd6c8" d="M0 6H12V33H0Z"/><path stroke="#f4eac8" stroke-width="2" d="M3 3H19"/>'+repeat(4,i=>'<path stroke="#768e82" stroke-width="1.3" d="M16 '+(10+5*i)+'h'+(14+i*3)+' M46 '+(10+5*i)+'h8"/>')+'<path stroke="#ad653c" stroke-width="2" d="M40 30H54"/>');
+  addBlock(studio,'printer-tray',[65,-65,45],[31,2,20]);
+  ground(studio,'plans',31,43,24,29,-43.6);
+
   ground(studio,'keyboard',-12,47,51,13,-44);
   addBlock(studio,'printer',[65,-54,44],[38,21,30]);
   plane(studio,'quote-strip',65,-30,62,27,40);
