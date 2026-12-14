@@ -1,0 +1,111 @@
+/* Shared portfolio surfaces. Product prototypes keep their own palettes. */
+:root{--portfolio-bg:#f6f4ee;--portfolio-paper:#fcfbf7;--portfolio-ink:#403d36;--portfolio-heading:#292722;--portfolio-muted:#68645b;--portfolio-line:#d9d5ca;--portfolio-focus:#904d37}
+body.portfolio{background:var(--portfolio-bg);color:var(--portfolio-ink)}
+.portfolio h1,.portfolio h2,.portfolio h3{color:var(--portfolio-heading)}
+.portfolio.evening{--portfolio-focus:#ffdcad}
+.portfolio.evening h1,.portfolio.evening h2,.portfolio.evening h3{color:inherit}
+.portfolio:not(.evening)>header,.portfolio:not(.evening)>footer{border-color:var(--portfolio-line)}
+.portfolio :is(a,button,input,select,textarea,[tabindex]):focus-visible,.prototype :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--portfolio-focus);outline-offset:4px}
+.portfolio :is(header,footer,.case-nav) a{display:inline-flex;align-items:center;min-height:44px}
+.portfolio :is(header,footer,.case-nav) a:hover{text-decoration:underline;text-underline-offset:5px}
+.portfolio :is(header,footer,.case-nav) a:active{opacity:.7}
+.portfolio .case-nav{display:flex;align-items:center;gap:clamp(12px,3vw,28px)}
+.portfolio .site-signature{font:italic bold 29px/1.2 Georgia,serif;color:var(--portfolio-heading);text-decoration:none}
+.portfolio.case-page{font:16px/1.65 system-ui,sans-serif}
+.portfolio.case-page>header{gap:16px;padding:12px 0;min-height:70px}
+.portfolio.case-page>header>span{display:none}
+.portfolio.case-page>footer{gap:16px;flex-wrap:wrap}
+.portfolio .case-return{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;font-size:14px;color:var(--portfolio-muted)}
+.portfolio .sheet-pane{background:var(--portfolio-bg)}
+.portfolio .sheet-back{border:0;border-bottom:1px solid var(--portfolio-line);color:var(--portfolio-ink);font:14px/1.4 system-ui;min-height:44px;cursor:pointer}
+@media(max-width:650px){.portfolio.case-page>header{gap:12px}.portfolio .site-signature{font-size:26px}.portfolio .case-nav{gap:16px;font-size:14px}.portfolio.case-page>footer{padding:16px 0}.portfolio .case-return{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.portfolio{scroll-behavior:auto}.portfolio *{scroll-behavior:auto!important}}
+
+/* Street and reading pages share the same type and ink. */
+body.portfolio{
+ --edition-serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;
+ --edition-sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+ --edition-red:#a4442f
+}
+body.portfolio:not(.street-page){
+ --portfolio-ink:#343830;--portfolio-heading:#2c302b;--portfolio-muted:#65665b;--portfolio-line:#cfcbbf;
+ font-family:var(--edition-sans)
+}
+body.portfolio:not(.street-page)>header,body.portfolio:not(.street-page)>main,
+body.portfolio:not(.street-page)>footer{width:min(90%,1260px);margin-left:auto;margin-right:auto}
+body.portfolio:not(.street-page)>header{
+ min-height:72px;align-items:center;font:500 15px/1.4 var(--edition-sans);border-bottom:1px solid var(--portfolio-line)
+}
+body.portfolio:not(.street-page) .site-signature{font:italic 700 36px/1 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+body.portfolio:not(.street-page) main h1{
+ font-family:var(--edition-serif);font-weight:700;letter-spacing:-.035em;line-height:1.22
+}
+body.portfolio:not(.street-page) main h2{font-family:var(--edition-sans);font-weight:600;letter-spacing:-.025em}
+body.portfolio:not(.street-page) main .eyebrow,body.directory-page #subtitle{
+ display:flex;align-items:center;gap:0;font:500 clamp(12px,1vw,14px)/1.6 var(--edition-sans);
+ color:var(--portfolio-muted);letter-spacing:.045em;text-transform:none
+}
+body.portfolio:not(.street-page) main .eyebrow:before,body.directory-page #subtitle:before{
+ content:"";display:block;width:24px;margin-right:11px;flex:none;border-top:2px solid var(--edition-red)
+}
+body.directory-page .intro{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:0;padding:clamp(24px,4vw,52px) 0}
+body.directory-page .intro h1{font:700 clamp(36px,4.05vw,66px)/1.22 var(--edition-serif);margin:8px 0 0}
+body.directory-page #subtitle{margin:0}
+body.directory-page .spread nav button{
+ position:relative;font:600 clamp(18px,1.65vw,25px)/1.45 var(--edition-sans);padding:20px 0 20px 52px;
+ border-top:1px solid var(--portfolio-line);color:var(--portfolio-heading)
+}
+body.directory-page .spread nav button i{
+ position:absolute;left:0;top:20px;font:italic 30px/1 Georgia,serif;letter-spacing:-.05em;color:var(--portfolio-muted)
+}
+body.directory-page .spread nav button[aria-pressed=true],body.directory-page .spread nav button[aria-pressed=true] i,
+body.directory-page .spread nav button:hover{color:var(--edition-red);border-color:currentColor}
+body.directory-page .spread nav small{font:400 14px/1.5 var(--edition-sans);margin:4px 0 0}
+body.directory-page .caption #read{background:var(--portfolio-heading);color:var(--portfolio-bg);border-radius:4px;padding:0 16px;min-height:44px;text-decoration:none;font:500 14px var(--edition-sans)}
+body.directory-page .caption #read:hover{background:var(--edition-red)}
+body.directory-page.has-tabs .directory-list{display:none}
+@media(max-width:650px){
+ body.portfolio:not(.street-page)>header{min-height:62px;height:auto;font-size:14px}
+ body.portfolio:not(.street-page) .site-signature{font-size:29px}
+ body.directory-page .spread nav button{padding:12px 0 12px 42px;font-size:16px}
+ body.directory-page .spread nav button i{top:14px;font-size:24px}
+ body.directory-page .spread nav small{font-size:13px;margin-top:2px}
+ body.directory-page .caption #read{padding:0 10px}
+ body.portfolio:not(.street-page) main .eyebrow{letter-spacing:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.directory-page .spread .leaf.flip{animation:page-turn .36s cubic-bezier(.2,.7,.25,1)}
+ @keyframes page-turn{from{opacity:.42;transform:translateY(6px) rotateY(-5deg)}}
+ body.directory-page .spread nav button{transition:color .2s,border-color .2s}
+ body.portfolio:not(.street-page)>header a{transition:color .2s}
+}
+@media(prefers-reduced-motion:reduce){
+ body.directory-page .spread .leaf.flip{animation:none}
+}
+body.portfolio:not(.street-page)>header nav,.street-page .sheet-back nav{
+ display:grid;grid-auto-flow:column;align-items:center;gap:clamp(16px,2.6vw,38px)
+}
+body.portfolio:not(.street-page)>header nav a,body.portfolio.directory-page #alternate{
+ display:inline-flex;align-items:center;min-height:44px;text-decoration:none;
+ font:500 clamp(14px,1.1vw,16px)/1.4 var(--edition-sans)
+}
+body.portfolio:not(.street-page)>header a:hover{color:var(--edition-red)}
+body.portfolio[data-case="security"] .hero-links{gap:0}
+body.portfolio[data-case="security"] .hero-links a:first-child{margin-right:18px}
+body.portfolio:not(.street-page) .hero-copy h1>span{font-weight:600}
+body.portfolio:not(.street-page) main .sequence h1{font-size:clamp(26px,7.6vw,32px)}
+@media(min-width:651px){
+ body.portfolio:not(.street-page) main .sequence h1{font-size:clamp(38px,5.2vw,76px)}
+}
+@media(max-width:650px){
+ body.portfolio:not(.street-page) main .sequence,body.portfolio:not(.street-page) main .cover,
+ body.portfolio:not(.street-page) main .security-hero,body.portfolio:not(.street-page) main .intro{padding-top:26px}
+ body.portfolio:not(.street-page) main .eyebrow{margin-top:0}
+}
+/* Let the sample cards grow when flavour labels wrap on small screens. */
+body.portfolio[data-case="cafe"] .frames .panel{height:auto;min-height:clamp(190px,23vw,300px)}
+@media(max-width:720px){
+ body.portfolio[data-case="cafe"] .frames .panel{min-height:132px}
+ body.portfolio[data-case="cafe"] .frames .flavors{padding:10px}
+ body.portfolio[data-case="cafe"] .frames .flavors span,body.portfolio[data-case="cafe"] .frames .flavors b{padding:3px 6px}
+}
