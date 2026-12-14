@@ -192,6 +192,7 @@ footer [data-go]:focus-visible{outline-offset:-3px}
 .counter .fortune-slip button{position:static;width:100%;min-height:44px;margin:5px 0 0;padding:5px 0;border-top:1px dashed #c7ad91;text-decoration:none}
 .fortune-slip strong,.fortune-slip small{display:block}.fortune-slip strong{font-size:15px}.fortune-slip small{color:#8b463c;font-size:12px}
 html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.rear){background:var(--front);background:color-mix(in srgb,var(--front) 50%,#283647)}body.evening .side{background:var(--side);background:color-mix(in srgb,var(--side) 37%,#253345)}body.evening .roof{background:var(--top);background:color-mix(in srgb,var(--top) 54%,#37485a)}#resetView{color:#5e584d}body.evening #resetView{color:#d4dce0}@media(max-width:650px){footer nav{gap:6px}footer [data-go]{gap:6px;padding:5px 4px}footer [data-go] img{width:34%;height:36px}}.noscript-banner{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;padding:24px;text-align:center;background:#f6f4ee;color:#443b33;font:16px/1.6 system-ui,sans-serif}</style><link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="street.css"><link rel="stylesheet" href="security-street.css"><link rel="stylesheet" href="round1.css"><link rel="stylesheet" href="miniature.css"><link rel="stylesheet" href="street-edition.css">
+<link rel="stylesheet" href="postmarks.css">
 <body class="portfolio street-page">
 <noscript><style>.street-page .view-tools,.street-page footer,.street-page .heading,#timeOfDay,.street-page .orbit-hint{display:none!important}.street-page #viewport{bottom:0}</style></noscript>
 <header class="masthead">
@@ -211,6 +212,7 @@ html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.r
     <p id="sceneType">肖茵 · 交互与产品设计</p>
     <div class="title-row">
       <h1 id="sceneTitle">街角作品集</h1>
+      <button id="stampBook" type="button" aria-haspopup="dialog" aria-controls="postcard" hidden>
       <svg class="street-stamp" viewBox="0 0 92 76" aria-hidden="true">
         <defs><path id="stampArc" d="M12 38a26 26 0 0 1 52 0"/></defs>
         <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
@@ -224,6 +226,8 @@ html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.r
           <circle cx="11" cy="45" r="1.6"/><circle cx="63" cy="53" r="1.6"/>
         </g>
       </svg>
+      <span class="stamp-label">邮戳 <span class="stamp-count">0/3</span></span>
+      </button>
     </div>
     <p id="sceneGuide" aria-live="polite"></p>
   </div>
@@ -235,7 +239,7 @@ html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.r
   </div>
   <section class="street-fallback" aria-label="作品快捷入口">
     <h1>肖茵的街角作品集</h1>
-    <p>交互与产品设计</p>
+    <p>交互与产品设计</p><button type="button" id="plainBook" aria-haspopup="dialog" hidden>街区邮戳　<span class="stamp-count">0/3</span></button>
     <img src="assets/street-fallback.webp" alt="零刻咖啡、如影随心影院和智眸工作室的微缩街景">
     <nav class="fallback-links" aria-label="直接阅读案例">
       <a href="coffee-case.html"><b>零刻咖啡</b><span>口味筛选与点单交互</span></a>
@@ -303,7 +307,9 @@ function syncSheets(){
  while(frames.length<wanted.length)frames.push(buildSheet(wanted[frames.length]));
  frames.forEach((pane,i)=>{pane.hidden=i!==frames.length-1;pane.inert=pane.hidden});
  const opened=frames.length>0;
+ document.body.classList.toggle('reading',opened);
  document.querySelectorAll('body>header,body>main,body>footer,body>#panel,body>#browseMode').forEach(el=>{el.inert=opened});
+ if(!opened)window.dispatchEvent(new Event('streetreturn'));
  if(!opened&&sheetTrigger&&sheetTrigger.isConnected){sheetTrigger.focus({preventScroll:true});sheetTrigger=null;}
 }
 function syncUI(){
@@ -332,7 +338,9 @@ function buildSheet(target){
  toolbar.append(back,nav);toolbar.onclick=event=>{const a=event.target.closest('a');if(a&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openSheet(a.href)}};
  const frame=document.createElement('iframe');frame.style.cssText='border:0;width:100%;height:calc(100% - 44px)';frame.title='作品详情';pane.append(toolbar,frame);document.body.append(pane);
  frame.src=name+u.search+u.hash;
- frame.onload=()=>{let doc=frame.contentDocument;if(!doc)return;doc.body.classList.add('is-embedded');frame.focus({preventScroll:true});
+ frame.onload=()=>{let doc=frame.contentDocument;if(!doc)return;doc.body.classList.add('is-embedded');
+  if(doc.querySelector('main h1'))window.dispatchEvent(new CustomEvent('caseopened',{detail:name}));
+  frame.focus({preventScroll:true});
   doc.addEventListener('click',e=>{
    const a=e.target.closest('a[href]');
    if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.hasAttribute('download')||a.target==='_blank')return;
@@ -517,7 +525,7 @@ portalCaseLink.onclick=e=>{
  e.preventDefault();
  openSheet(dest.href);
 };
-cafe.querySelector('.terminal').onclick=()=>openPortal('order');
+cafe.querySelector('.terminal').onclick=()=>{openPortal('order');collectMark('cafe')};
 
 function cafeState(open){
  document.body.classList.toggle('at-cafe',open);
@@ -544,7 +552,7 @@ function resetPull(){
 }
 function revealRoutes(){
  if(active!==1 || booth.classList.contains('turned'))return;
- booth.classList.add('turned');routes.inert=false;stub.inert=true;stub.setAttribute('aria-expanded','true');
+ booth.classList.add('turned');collectMark('film');routes.inert=false;stub.inert=true;stub.setAttribute('aria-expanded','true');
  routes.querySelector('a').focus({preventScroll:true});
 }
 stub.onclick=e=>{
@@ -615,7 +623,7 @@ function gap(){
  const [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y);
 }
 viewport.onpointerdown=e=>{
- if(document.body.classList.contains("simple-view")||pointers.size>=2||e.button!==0||e.target.closest('.view-tools,.street-fallback'))return;
+ if(document.body.classList.contains("simple-view")||pointers.size>=2||e.button!==0||e.target.closest('.view-tools,.street-fallback,#stampBook'))return;
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pointers.size===1){start={x:e.clientX,y:e.clientY,yaw,pitch};dragged=false}
  else{initialGap=Math.max(1,gap());initialZoom=zoom;dragged=true;document.body.classList.add('drag')}
@@ -645,7 +653,7 @@ function release(e){
 }
 window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
 window.addEventListener('blur',()=>{pointers.clear();start=null;dragged=false;document.body.classList.remove('drag')});
-viewport.addEventListener('click',e=>{if(dragged&&e.detail&&!e.target.closest('.view-tools,.street-fallback')){e.preventDefault();e.stopImmediatePropagation()}},true);
+viewport.addEventListener('click',e=>{if(dragged&&e.detail&&!e.target.closest('.view-tools,.street-fallback,#stampBook')){e.preventDefault();e.stopImmediatePropagation()}},true);
 // Only a tap which starts and ends on the empty backdrop goes back.
 let backdropTap=false;
 viewport.addEventListener('pointerdown',e=>{
@@ -733,6 +741,7 @@ jarButton.onclick = () => {
     slip.querySelector('strong').textContent = pick.name;
     slip.querySelector('button').setAttribute('aria-label', '查看' + pick.name);
     slip.hidden = false;
+    collectMark('cafe');
     $('action').textContent='再抽一签';
     jarButton.setAttribute('aria-expanded', 'true');
     jarButton.querySelector('small').textContent = '再抽一签';
@@ -758,6 +767,7 @@ function updateCinemaLights() {
 cinemaSwitch.onclick = () => {
   cinemaLights = !cinemaLights;
   updateCinemaLights();
+  collectMark('film');
 };
 
 const brief = document.createElement('dialog');
@@ -766,6 +776,7 @@ brief.setAttribute('aria-labelledby', 'brief-title');
 brief.innerHTML = `<button type="button" class="brief-close" aria-label="关闭需求简报">×</button>
  <small>来自工作室的需求简报 / 03</small><h2 id="brief-title">“店里想装监控，<br>先帮我报个价。”</h2>
  <p>销售拿到的是一句话，报价却需要明确点位、录像天数、供电与施工范围。</p>
+ <div class="brief-table"><span>点位 <b>8 处</b></span><span>录像 <b>30 天</b></span><span>施工 <b>待确认</b></span></div>
  <ol><li><b>补齐需求</b><span>把口头描述变成可核对的条件</span></li><li><b>核对清单</b><span>确认设备、配套与待核实项目</span></li><li><b>形成报价</b><span>调整预算，再生成客户版本</span></li></ol>
  <a href="security-case.html?from=street">阅读智眸设计案例 ↗</a><p class="brief-footnote">情境示意 · 不含客户信息与真实报价</p>`;
 document.body.append(brief);
@@ -779,7 +790,7 @@ $('action').onclick = () => {
     else stub.click();
     return;
   }
-  if (active === 2 && !brief.open) brief.showModal();
+  if (active === 2 && !brief.open) {brief.showModal();collectMark('living');}
 };
 
 const timeOfDay = $('timeOfDay');
@@ -825,4 +836,20 @@ function updateSceneTitle(){
 }
 updateSceneTitle();
 window.addEventListener('streetviewchange',updateSceneTitle);
-</script><script src="street-ui.js"></script></body></html>
+</script>
+<dialog id="postcard" aria-labelledby="postTitle" aria-describedby="postNote">
+  <div class="mail-edge"></div>
+  <button id="foldCard" type="button" aria-label="收起纪念卡" autofocus>×</button>
+  <div class="mail-body">
+    <div class="mail-line"><span>NIANA STREET</span><i>2026</i></div>
+    <h2 id="postTitle">街角纪念卡</h2>
+    <p id="postNote"></p>
+    <nav id="postStops" aria-label="街区邮戳与案例"></nav>
+    <div class="mail-bottom">
+      <div><em>Niana.</em><span id="postCount"></span></div>
+      <nav><a href="about.html">关于我</a><a href="mailto:3584632738@qq.com">联系我 ↗</a></nav>
+    </div>
+  </div>
+</dialog>
+<div id="markStatus" role="status" aria-live="polite"></div>
+<script src="postmarks.js"></script><script src="street-ui.js"></script></body></html>

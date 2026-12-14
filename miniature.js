@@ -9,6 +9,15 @@ function buildStreetModel(world) {
     p.setAttribute('aria-hidden','true');
     p.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(-w/2)+'px;top:'+(-h/2)+'px;transform:translate3d('+x+'px,'+y+'px,'+z+'px) '+turn;
     if(art) p.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+art+'</svg>')+'")';
+    // Keep the 3D anchor fixed while the artwork moves in its own plane.
+    if(['tree','ivy','coffee-steam'].includes(cls)){
+      const layer=document.createElement('span');
+      layer.className='air-layer';
+      layer.style.backgroundImage=p.style.backgroundImage;
+      p.style.backgroundImage='none';
+      if(x>0 && cls==='tree')layer.style.animationDelay='-1.3s';
+      p.append(layer);
+    }
     parent.append(p);
     return p;
   }

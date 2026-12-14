@@ -1,0 +1,120 @@
+/* The title cancellation doubles as the entry to the postcard. */
+#stampBook:not([hidden]){
+ display:inline-flex;pointer-events:auto;align-items:center;min-height:44px;
+ color:var(--mark);padding:0;cursor:pointer;white-space:nowrap
+}
+#stampBook .street-stamp{flex:none}
+#stampBook .stamp-label{font:500 12px/1.4 var(--sans);margin:1px 0 0 5px}
+#stampBook:hover .stamp-label,#plainBook:hover{text-decoration:underline;text-underline-offset:4px}
+#plainBook{min-height:44px;color:var(--mark);font:500 14px var(--sans)}
+.street-page.closeview #stampBook,.street-page.exploring #stampBook{visibility:hidden;pointer-events:none}
+#markStatus{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#postcard{
+ box-sizing:border-box;position:fixed;margin:auto;width:min(590px,92vw);max-width:92vw;
+ max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;border:0;border-radius:3px;
+ padding:0;color:#32372f;background:#fbf8ef;box-shadow:0 16px 64px #141b2340;text-align:left;
+ font:400 15px/1.65 var(--sans);touch-action:pan-y
+}
+#postcard::backdrop{background:#17212988;backdrop-filter:blur(4px)}
+.mail-edge{height:6px;background:repeating-linear-gradient(-55deg,#994833 0 12px,transparent 12px 22px,#406355 22px 34px,transparent 34px 44px)}
+#foldCard{position:absolute;top:12px;right:12px;width:44px;height:44px;font:28px/1 Georgia,serif;color:#534b41}
+.mail-body{padding:32px 40px 20px}
+.mail-line{display:flex;align-items:center;color:#a4442f;font:600 11px Georgia,serif;letter-spacing:.18em}
+.mail-line i{margin-left:12px;font-size:13px;letter-spacing:.06em}
+.street-page #postcard h2{color:#29362e;font:700 36px/1.25 var(--serif);letter-spacing:-.035em;margin:14px 0 10px}
+#postNote{font-size:15px;line-height:1.75;color:#605f54;margin:0;max-width:27em;min-height:3.5em}
+#postStops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px dashed #c7bfad;border-bottom:1px dashed #c7bfad;padding:25px 0 21px;margin:22px 0 12px}
+#postStops a{display:block;text-align:center;text-decoration:none;color:#313b32;padding:0 3px}
+#postStops svg{display:block;margin:auto;width:min(100%,116px);height:auto;color:#908979;opacity:.38;transform:rotate(var(--tilt))}
+#postStops a:not(.inked) svg circle:first-child{stroke-dasharray:5 4}
+#postStops .inked svg{opacity:1;color:var(--ink)}
+#postStops b,#postStops small{display:block}
+#postStops b{font-size:16px;margin-top:12px}
+#postStops small{font-size:13px;color:#696659}
+#postStops .inked small,#postStops a:hover b{color:var(--ink)}
+.mail-bottom,.mail-bottom nav,.mail-bottom>div{display:flex;align-items:center}
+.mail-bottom{justify-content:space-between;flex-wrap:wrap}
+.mail-bottom em{font:italic 700 27px Georgia,serif;letter-spacing:-.06em}
+#postCount{font-size:13px;color:#696659;margin-left:12px}
+.mail-bottom a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none;color:#34382f}
+.mail-bottom a+a{margin-left:20px}
+.mail-bottom a:hover,#foldCard:hover{color:#a4442f}
+#postcard :focus-visible{outline:2px solid #a4442f;outline-offset:1px}
+@media(max-width:650px){
+ #stampBook .stamp-label{margin-left:2px}
+ .mail-body{padding:24px 18px 14px}
+ #foldCard{top:11px;right:6px}
+ .street-page #postcard h2{font-size:28px}
+ #postNote{font-size:14px}
+ #postStops{padding:20px 0 17px;margin-top:18px}
+ #postStops a{padding:0 4px}
+ #postStops b{font-size:14px}
+ #postStops small,#postCount{font-size:12px}
+ .mail-bottom em{font-size:22px}
+ .mail-bottom a{font-size:13px}
+ .mail-bottom a+a,#postCount{margin-left:10px}
+}
+@media(max-width:370px){
+ #stampBook .street-stamp{width:44px;margin-left:6px}
+ #stampBook .stamp-label{font-size:11px;margin-left:0}
+ #postStops a{padding:0 2px}
+ .mail-body{padding-left:14px;padding-right:14px}
+}
+@media(max-height:500px){
+ #stampBook .street-stamp{display:none}
+ #stampBook:not([hidden]){margin-left:6px}
+ .mail-body{padding:15px 22px}
+ .street-page #postcard h2{font-size:24px;margin:6px 0}
+ #postNote{font-size:13px;min-height:0;max-width:none}
+ #postStops{padding:10px 0;margin:10px 0 0}
+ #postStops svg{width:64px}
+ #postStops b{margin-top:3px;font-size:13px}
+}
+.security-brief .brief-table{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px dashed #bdb4a2;padding-top:14px;color:#676459;font-size:12px}
+.brief-table b{display:block;font-size:16px;color:#345546}
+.security-brief[open]{max-height:85vh;max-height:85dvh}
+.street-page .fortune-slip:before{content:"LINK   /   01";font:700 9px Georgia,serif;color:#97402d;letter-spacing:.18em;display:block;margin-bottom:4px}
+.street-page .ticket-head:before,.street-page .ticket-head:after{font:10px Georgia,serif;position:absolute;top:4px;letter-spacing:0}
+.ticket-head:before{content:"02";left:8px}
+.ticket-head:after{content:"✦";right:8px}
+@media(prefers-reduced-motion:no-preference){
+ #postcard[open]{animation:open-post .28s ease-out}
+ @keyframes open-post{from{opacity:0;transform:translateY(12px) rotate(-1deg)}}
+ #postcard[open] .inked svg{animation:press-ink .38s .16s both ease-out}
+ #postcard[open] .inked:nth-child(2) svg{animation-delay:.26s}
+ #postcard[open] .inked:nth-child(3) svg{animation-delay:.36s}
+ @keyframes press-ink{0%{opacity:0;transform:scale(1.24) rotate(var(--tilt))}65%{opacity:1;transform:scale(.95) rotate(var(--tilt))}}
+ #stampBook:hover svg{transform:rotate(-5deg)}
+ #stampBook svg{transition:transform .22s ease}
+ .at-film .box-office:not(.turned):not(.pulling) .stub{animation:feed-ticket .46s .23s backwards ease-out}
+ @keyframes feed-ticket{from{clip-path:inset(0 0 90%);opacity:.25}to{clip-path:inset(0)}}
+ .security-brief[open] .brief-table,.security-brief[open] li{animation:print-line .26s .06s both ease-out}
+ .security-brief[open] li:nth-child(1){animation-delay:.14s}
+ .security-brief[open] li:nth-child(2){animation-delay:.22s}
+ .security-brief[open] li:nth-child(3){animation-delay:.30s}
+ @keyframes print-line{from{opacity:0;transform:translateY(-5px)}}
+}
+body:not(.evening) #stampBook .street-stamp{color:var(--recent,var(--mark))}
+#world .air-layer{display:block;width:100%;height:100%;background:center/contain no-repeat;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ #world .tree .air-layer{transform-origin:50% 100%;animation:street-breeze 10s ease-in-out infinite}
+ #world .ivy .air-layer{transform-origin:50% 0;animation:street-breeze 10s -.65s ease-in-out infinite;--sway:2.1deg}
+ @keyframes street-breeze{
+  0%,28%,76%,100%{transform:rotate(0)}
+  43%{transform:rotate(var(--sway,.95deg))}
+  55%{transform:rotate(calc(var(--sway,.95deg) * -.48))}
+  65%{transform:rotate(var(--sway,.95deg)) scaleY(.998)}
+ }
+ #world .coffee-steam{animation:none;opacity:.8}
+ #world .coffee-steam .air-layer{animation:cup-steam 4.7s ease-out infinite}
+ .at-cafe #world .coffee-steam .air-layer{animation-duration:2.9s}
+ @keyframes cup-steam{
+  0%,100%{opacity:0;transform:translateY(5px) scale(.85)}
+  28%{opacity:.86}
+  78%,99%{opacity:0;transform:translate(4px,-12px) scale(1.16)}
+ }
+ .evening #world .light-halo:after{content:"";position:absolute;inset:-12%;background:radial-gradient(#ffebae96,transparent 65%);animation:warm-halo 8s ease-in-out infinite}
+ @keyframes warm-halo{0%,100%{opacity:.25}50%{opacity:.85}}
+ body:is(.reading,.card-open,.simple-view) #world .air-layer,
+ body:is(.reading,.card-open,.simple-view) #world .light-halo:after{animation-play-state:paused}
+}
