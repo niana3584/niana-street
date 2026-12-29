@@ -1,7 +1,7 @@
 (()=>{
  const sun=$('sunDial'),sky=$('skyTrack'),body=document.body;
  const toggle=timeOfDay.onclick;
- let initial=StreetVisit.get().day, current=0,drag=null;
+ let initial=StreetVisit.get().day, current=0,drag=null,frame=0;
  function paint(x){
   current=Math.max(0,Math.min(1,x));
   const t=current,late=t>=.77,warm=Math.sin(Math.PI*t)**2;
@@ -17,9 +17,23 @@
  const save=()=>StreetVisit.save({day:current,night:current>=.77});
  timeOfDay.onclick=()=>{paint(current>=.77?0:1);save()};
  paint(params.has('night')&&!initial?1:initial??0);save();
- sun.onpointerdown=e=>{if(e.button||!e.isPrimary)return;e.stopPropagation();drag={x:e.clientX,t:current,id:e.pointerId};sun.setPointerCapture(e.pointerId)};
- sun.onpointermove=e=>{if(e.pointerId===drag?.id)paint(drag.t+(e.clientX-drag.x)/sky.clientWidth)};
- sun.onpointerup=e=>{if(e.pointerId===drag?.id){drag=null;save()}};
- sun.onpointercancel=sun.onlostpointercapture=e=>{if(e.pointerId===drag?.id){paint(drag.t);drag=null}};
+ sun.onpointerdown=e=>{if(e.button||!e.isPrimary)return;e.stopPropagation();drag={x:e.clientX,t:current,id:e.pointerId,width:Math.max(1,sky.clientWidth),next:current};sun.setPointerCapture(e.pointerId)};
+ function flush(){
+  frame=0;
+  if(drag&&drag.next!==current)paint(drag.next);
+ }
+ sun.onpointermove=e=>{
+  if(e.pointerId!==drag?.id)return;
+  drag.next=Math.max(0,Math.min(1,drag.t+(e.clientX-drag.x)/drag.width));
+  if(!frame)frame=requestAnimationFrame(flush);
+ };
+ sun.onpointerup=e=>{
+  if(e.pointerId!==drag?.id)return;
+  cancelAnimationFrame(frame);flush();drag=null;save();
+ };
+ sun.onpointercancel=sun.onlostpointercapture=e=>{
+  if(e.pointerId!==drag?.id)return;
+  cancelAnimationFrame(frame);frame=0;paint(drag.t);drag=null;
+ };
  sun.onkeydown=e=>{const x={ArrowLeft:current-.1,ArrowRight:current+.1,Home:0,End:1,' ':current>=.77?0:1,Enter:current>=.77?0:1}[e.key];if(x===undefined)return;e.preventDefault();e.stopPropagation();paint(x);save()};
 })();

@@ -10,8 +10,10 @@ function updateCameraControls(){
  document.body.classList.toggle('exploring',exploring);
  if(active>=0||pointersInMotion()||zoom!==1||Math.abs(pitch-homePitch)>1||Math.cos(turn)<.999)
   document.body.classList.add('gestures-known');
- zoomOutput.textContent=Math.round(zoom*100)+'%';
- zoomIn.disabled=zoom>=1.65;zoomOut.disabled=zoom<=.75;
+ const label=Math.round(zoom*100)+'%';
+ if(zoomOutput.textContent!==label)zoomOutput.textContent=label;
+ if(zoomIn.disabled!==(zoom>=1.65))zoomIn.disabled=zoom>=1.65;
+ if(zoomOut.disabled!==(zoom<=.75))zoomOut.disabled=zoom<=.75;
 }
 function changeZoom(delta){document.body.classList.add('adjust-camera');zoom=Math.max(.75,Math.min(1.65,Number((zoom+delta).toFixed(2))));position();}
 zoomIn.onclick=()=>changeZoom(.1);
@@ -158,3 +160,28 @@ if(window.StreetProjects && !navigator.connection?.saveData &&
  document.addEventListener('pointerover',prepare);
  document.addEventListener('focusin',prepare);
 }
+
+// Static daylight materials use hex colour stops. Keep textured surfaces,
+// switchable lamps and translucent glazing on the original rendering path.
+function shadeMobileBlocks(){
+ if(!matchMedia('(pointer:coarse), (max-width:850px)').matches)return;
+ const palette=new Map(), faces=[];
+ for(const block of world.querySelectorAll('.model-block:not(.lamp,.window-glass,.coffee-interior,.foundation,.sidewalk,.asphalt,.far-curb,.skylight,.awning,.cinema-cap,.brass,.marquee,.timber)')){
+  const material=getComputedStyle(block).getPropertyValue('--material').trim();
+  if(!/#[\da-f]{6}\b/i.test(material)||/url\(|var\(|transparent|rgba?\(/i.test(material))continue;
+  if(!palette.has(material)){
+   const shade=factor=>material.replace(/#([\da-f]{6})\b/gi,(_,hex)=>
+    '#'+hex.match(/../g).map(pair=>Math.min(255,Math.round(parseInt(pair,16)*factor)).toString(16).padStart(2,'0')).join(''));
+   palette.set(material,[shade(.8),shade(.9),shade(1.08)]);
+  }
+  faces.push([block,palette.get(material)]);
+ }
+ // Batch reads above and writes below to avoid repeated style calculation.
+ for(const [block,[dim,soft,bright]] of faces){
+  block.style.setProperty('--dim-side',dim);
+  block.style.setProperty('--soft-side',soft);
+  block.style.setProperty('--sun-top',bright);
+  block.classList.add('sunlit');
+ }
+}
+shadeMobileBlocks();

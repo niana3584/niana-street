@@ -118,3 +118,23 @@ body:not(.evening) #stampBook .street-stamp{color:var(--recent,var(--mark))}
  body:is(.reading,.card-open,.simple-view) #world .air-layer,
  body:is(.reading,.card-open,.simple-view) #world .light-halo:after{animation-play-state:paused}
 }
+
+/* Give the miniature one breeze on arrival. Once still, avoid repainting the
+   entire depth-sorted street for a few leaves or a wisp of steam. */
+@media (pointer:coarse), (max-width:850px){
+ .street-page:has(> #tripView[open]:not(.tripMap)) #viewport .anchor,
+ .street-page.reading:not(:has(> .houseDim)) #viewport .anchor{display:none}
+ .street-page.drag #viewport #world .air-layer,.street-page.drag #viewport #world .light-halo:after{animation-play-state:paused}
+}
+@media (prefers-reduced-motion:no-preference) and (pointer:coarse),
+       (prefers-reduced-motion:no-preference) and (max-width:850px){
+ #viewport #world :is(.tree,.ivy) .air-layer{animation-iteration-count:1;animation-duration:2.6s;animation-delay:-.68s!important}
+ #viewport #world .coffee-steam .air-layer{animation:cup-steam 1.9s ease-out both}
+ .at-cafe #viewport #world .coffee-steam .air-layer{animation-name:near-steam;animation-duration:2.8s}
+ @keyframes near-steam{
+  0%,100%{opacity:0;transform:translateY(5px) scale(.85)}
+  28%{opacity:.86}
+  78%,99%{opacity:0;transform:translate(4px,-12px) scale(1.16)}
+ }
+ .evening #viewport #world .light-halo:after{animation:warm-halo 1.5s ease-in-out both}
+}
