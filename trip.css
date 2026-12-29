@@ -81,6 +81,7 @@ img[role=button]{cursor:zoom-in}
 #match{font-size:15px;min-height:4em;color:var(--trip)}
 .tasteLab .tripTools,.categoryLab .tripTools{justify-content:center}
 #flavour{width:min(98%,470px);aspect-ratio:1;position:relative;margin:14px auto;touch-action:none;background:radial-gradient(circle,transparent 52%,#b9987a55 52.25%,transparent 53%)}
+#flavour [data-drink],#curveMenu button,#cupNow img{mix-blend-mode:multiply}
 #flavour img,#curveMenu img{display:block;object-fit:contain;pointer-events:none;width:100%;height:100%;margin:auto}
 #flavour [data-drink]{position:absolute;top:40%;left:40%;width:20%;height:20%;transform:rotate(calc((var(--index) - var(--spin))*30deg)) translateY(-196%) rotate(calc((var(--spin) - var(--index))*30deg));transition:transform .23s,opacity .18s;min-height:0;border:1px solid transparent}
 #flavour [data-drink].muted{opacity:.52}

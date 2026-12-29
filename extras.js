@@ -38,8 +38,7 @@ function add(before,markup){$(before).insertAdjacentHTML('beforebegin',markup)}
 let actions={};
 if(page==='cafe'){
  all('main img').forEach(inspectable);
- const source={latte:'a05c0400ad',iced:'f2f58580f6',black:'08947ded5a',pine:'1cb130c549',mocha:'012583c564',aff:'2dc2c3a708'};
- const photo=id=>'assets/coffee-'+source[items[id].img]+'.webp';
+ const {photo,covers}=StreetVisit;
  const book=Object.keys(items);
  add('#experience',`<section class="tripStudy cafeStudy" id="clash">
  <div class="storyCopy"><small class="notation">LINK COFFEE　 /　 找口味</small>
@@ -57,7 +56,7 @@ if(page==='cafe'){
  <div class="storyCopy"><small class="notation">LINK COFFEE　 /　 逛菜单</small>
  <h2>选好口味，<br>再看看同类。</h2><p>上面的菜单只露出相邻几杯。这里把七类都摊开，让你核对同一类里的配方，再带进点单原型。</p>
  <div class="tripTools"><button aria-pressed="true" id="bend">弧形导航</button><button aria-pressed="false" id="straight">等宽排列</button></div></div>
- <div class="categoryLab"><div id="curveMenu">${cats.map((c,i)=>`<button data-cat="${i}"><img alt="" src="${photo(c.ids[0])}">${c.name}</button>`).join('')}</div><div class="tripTools" id="choices"></div>
+ <div class="categoryLab"><div id="curveMenu">${cats.map((c,i)=>`<button data-cat="${i}"><img alt="" src="${photo(covers[i])}">${c.name}</button>`).join('')}</div><div class="tripTools" id="choices"></div>
  <button class="solid" id="takeCup"></button></div></section>`);
  const wheel=$('#flavour');
  const publish=(id,cat)=>{
@@ -68,7 +67,7 @@ if(page==='cafe'){
  const fits=id=>(!milk||items[id].milk.includes(milk))&&(!feel||items[id].feel.includes('清爽轻盈'));
  function showCup(){
    const id=book[idx],it=items[id];
-   $('#cupNow img').src=photo(id);$('#cupNow b').textContent=it.name;$('#cupNow span').textContent=it.milk.at(-1)+' · '+it.feel[0];
+   $('#cupNow img').src=photo(id);$('#cupNow b').textContent=it.name;$('#cupNow span').textContent=(it.milk.includes(milk)?milk:it.milk.at(-1))+' · '+it.feel[0];
    $('#chooseCup').textContent=(fits(id)?'选择':'忽略偏好，选')+it.name+'　¥'+it.price;
    wheel.style.setProperty('--spin',spin);
    all('[data-drink]').forEach(b=>{pressed(b,id===b.dataset.drink);b.classList.toggle('muted',!fits(b.dataset.drink))});
@@ -188,7 +187,7 @@ if(page==='cafe'){
    if(selected<0)filter();
    else {turn(selected);curve()}
  });
- all('[data-cat]').forEach((b,i)=>b.onclick=()=>{publish(cats[i].ids[0],i);curve()});
+ all('[data-cat]').forEach((b,i)=>b.onclick=()=>{publish(covers[i],i);curve()});
  for(const s of ['bend','straight'])on('#'+s,()=>{$('#curveMenu').classList.toggle('straight',s==='straight');pressed($('#bend'),s==='bend');pressed($('#straight'),s==='straight')});
  on('#chooseCup',()=>{publish(book[idx]);curve();at('#curve')});
  const steps=['home','order','taste','conflict','detail','bag','done'],captions=['首页与快捷入口','按品类点单','从口味找','处理偏好冲突','核对规格','修改购物袋','模拟结算'];

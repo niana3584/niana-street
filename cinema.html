@@ -138,6 +138,7 @@ body[data-phase=in] #sign{opacity:0}
 <footer><span>02　 /　肖茵　·　虚构片单 · 交互提案</span><button id="filmOut">带入案例 ↗</button><button id="help" aria-label="查看试坐提示与键盘操作">操作说明　＋</button></footer>
 <dialog id="manual"><form method="dialog"><button id="dismiss" aria-label="关闭">×</button></form><b>纸上放映厅</b><p>向上掀起，或轻点电影票。拖到一半，停下看看。</p><p>点一张红色座椅，看看那里的视野。按住「对比」能暂时换到另一排，松手就回来。</p><p>看到喜欢的画面时，点「印下这一帧」。那一帧和座位编号会一起印上去。</p><p>方向键选座，回车入座。试坐时按住空格对比，按 Esc 退回。也可以用 Tab 操作按钮。</p><small>肖茵 · 如影随心　/　概念交互<br>场次、影片和座位均为演示，视野为模拟效果。</small></dialog>
 <script src="film-art.js"></script><script>(()=>{'use strict';
+if(window===parent){location.replace('encore.html?i=1');return}
 const $=s=>document.querySelector(s),pi=Math.PI,rad=pi/180,W=12,H=6.5,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,sm=(a,b,x)=>{let y=cl((x-a)/(b-a));return y*y*(3-2*y)},pad=n=>String(n).padStart(2,'0');
 const CJK='"Songti SC","Noto Serif CJK SC",SimSun,"STSong",serif',ENG='Georgia,"Times New Roman",serif',SANS='"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif';
 const works=[

@@ -2,11 +2,8 @@
 (()=>{
 'use strict';
 const host=document.getElementById('story'),root=host.shadowRoot;
-const {items,cats}=StreetVisit;
+const {items,cats,photo:img,covers}=StreetVisit;
 const pictures={
- latte:'assets/coffee-a05c0400ad.webp',iced:'assets/coffee-f2f58580f6.webp',
- black:'assets/coffee-08947ded5a.webp',pine:'assets/coffee-1cb130c549.webp',
- mocha:'assets/coffee-012583c564.webp',aff:'assets/coffee-2dc2c3a708.webp',
  sketch:'assets/case-coffee-2a3357d3a8.webp',cat:'assets/case-coffee-3773d0c8f0.webp',
  app:'assets/link-step-order.jpg',taste:'assets/link-step-taste.jpg'
 };
@@ -16,7 +13,7 @@ const fmt=n=>String(n).padStart(2,'0'), cap=(n,l=0,r=1)=>Math.min(r,Math.max(l,n
  mod=n=>(n%7+7)%7,wrap=n=>mod(n+3.5)-3.5;
 const words=['清爽点','不加奶','经典点','慢萃','有果香','奶味足','特别点'];
 const english=['LIGHT & CLEAN','BLACK COFFEE','LINK PICKS','COLD BREW','FRUIT COFFEE','MILK COFFEE','SIGNATURE MIX'];
-const picks=['americano','americano','latte','coldbrew','pineapple','latte','mocha'];
+const picks=covers.slice();
 const startGroup={latte:5,oat:5,americano:1,flatwhite:5,coldbrew:3,yuzu:4,grape:4,dirty:6,caramel:5,pineapple:4,mocha:6,affogato:6};
 const sys=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:870px),(max-aspect-ratio:4/5)'),wideShort=matchMedia('(max-height:480px) and (orientation:landscape)');
 const stage=$('#stage'),rail=$('#rail'),phone=$('#phone'),hinge=$('#slot'),title=$('#title'),caption=$('#caption'),modal=$('#modal');
@@ -24,7 +21,6 @@ let insideStory=true;
 let quiet=sys.matches,pinMotion=false,current=5,pos=5,aim=5,bow=1,targetBow=1,raf=0,lastTime=0,box=null,grip=null,lastPhase=-1,progress=0;
 const pressed=(el,b)=>el.setAttribute('aria-pressed',String(b));
 const mode=[...all('.end')],opening=[...all('.start'),title];
-const img=id=>pictures[items[id].img];
 all('[data-asset]').forEach(n=>{if(n.closest('dialog'))n.loading='lazy';n.src=pictures[n.dataset.asset]});
 const svg=k=>'<svg aria-hidden="true"><use href="#'+k+'"/></svg>';
 const vapour='<svg class="steam" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 96 C-1 65 45 55 30 30"/><path d="M55 100 C35 71 80 61 48 12"/><path d="M77 95 C55 74 99 61 71 34"/></svg>';
@@ -96,9 +92,27 @@ function goDir(n){choose(aim+n)}
 $('#prev').onclick=()=>goDir(-1);$('#next').onclick=$('#phrase').onclick=()=>goDir(1);
 function goTo(z){window.scrollTo({top:z?box.span:0,behavior:quiet?'instant':'smooth'})}
 $('#up').onclick=()=>goTo(0);$('#enter').onclick=()=>goTo(1);
+// A drink may belong to several categories. Keep the selected cup and
+// reuse the other covers wherever possible without showing it twice.
+function setCup(i,id){
+ const next=[];
+ function assign(j){
+  if(j===cats.length)return true;
+  const choices=j===i?[id]:[picks[j],covers[j],...cats[j].ids];
+  for(const key of new Set(choices)){
+   if(next.includes(key)||(key===id&&j!==i))continue;
+   next.push(key);
+   if(assign(j+1))return true;
+   next.pop()
+  }
+  return false
+ }
+ if(!assign(0)){picks[i]=id;renew(i);return}
+ next.forEach((key,j)=>{if(key!==picks[j]){picks[j]=key;renew(j)}})
+}
 function selectDrink(id,i){
  if(!cats[i]?.ids.includes(id))return;
- picks[i]=id;renew(i);
+ setCup(i,id);
  let same=current===i;
  choose(aim+wrap(i-current));if(same){sync();commit()}
  if(modal.open)modal.close();
@@ -309,7 +323,7 @@ function commit(){
 function restore(){
  const {cup,cat}=StreetVisit.get();
  if(!cats[cat]?.ids.includes(cup)||current===cat&&picks[current]===cup)return;
- picks[cat]=cup;renew(cat);current=pos=aim=cat;sync(false);tick();
+ setCup(cat,cup);current=pos=aim=cat;sync(false);tick();
 }
 function order(){
  commit();

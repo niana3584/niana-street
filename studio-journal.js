@@ -9,7 +9,7 @@ const cases=[
 const notes=id('notes'),left=id('leftpage'),right=id('rightpage'),leaf=$('.leaf'),sheets=$('.sheets'),marks=id('bookmarks');
 let chapter=0,turn=0,busyPage=false,choice=1,arc=true,home=true,relax=false,customer=false,own=false,flipped=false,signed=false;
 const {cats,playing,programme}=StreetVisit;
-const cups=cats.map(({name},i)=>[name,[0,0,1,2,2,1,3][i]]);
+const cups=cats.map(({name},i)=>[name,StreetVisit.photo(StreetVisit.covers[i])]);
 const saved=StreetVisit.get().journal||{};
 const {chapter:page=0}=saved;
 let slot=saved.slot??playing.length-1;
@@ -32,7 +32,7 @@ function proof(key,txt){
 }
 function showCoffee(){
  id('layoutChoices').innerHTML=['弧形','平铺'].map(makeBtn).join('');
- const menu=id('miniMenu');menu.innerHTML=cups.map((c,i)=>'<button data-n="'+i+'"><img src="'+media['cup'+c[1]]+'" alt=""><span>'+c[0]+'</span></button>').join('');
+ const menu=id('miniMenu');menu.innerHTML=cups.map((c,i)=>'<button data-n="'+i+'"><img src="'+c[1]+'" alt=""><span>'+c[0]+'</span></button>').join('');
  const paint=()=>{
   group(btns('layoutChoices'),arc?0:1);menu.classList.toggle('arc',arc);group(btns('miniMenu'),choice);
   btns('miniMenu').forEach((el,i)=>{
