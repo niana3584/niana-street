@@ -3,25 +3,472 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="智眸安防报价工具设计案例：从客户需求、配单核对到预算调整与客户报价，探索销售工作中的复杂交互。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%2334566e%22/%3E%3Cpath d=%22M6 22V11h20v11M10 11v11m0-8h16%22 fill=%22none%22 stroke=%22%23f6f4ee%22 stroke-width=%222%22/%3E%3C/svg%3E">
 <title>智眸 · 安防报价工具 — Niana</title>
 <link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="round1.css"><link rel="stylesheet" href="security-case.css">
-</head>
-<body class="portfolio case-page" data-case="security">
+<link rel="preload" href="quote-story.css" as="style"><style>html:has(#story){scroll-behavior:auto}#story{display:block;min-height:100svh}.reading-index{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#30516c;font:500 15px/1.7 "Microsoft YaHei",sans-serif;padding:23px 0 12px;border-top:1px solid #49637b40}.reading-index{align-items:center;padding:8px 0;gap:0 22px}.reading-index a{color:inherit;display:inline-flex;align-items:center;min-height:44px}.reading-index .case-return{margin:0}.is-embedded .reading-index .case-return{display:none}#decisionNote{margin-right:auto}@media(max-width:720px){#decisionNote{order:1;flex-basis:100%;font-size:14px}.reading-index{gap:0 6px;font-size:14px}.reading-index .case-return{font-size:13px}}.reading-index:focus{outline:none}body:has(#story dialog[open]){overflow:hidden}</style></head>
+<link rel="stylesheet" href="trip.css"><link rel="stylesheet" href="connection.css"><script data-project="security" src="opening.js" onerror="document.documentElement.classList.add('static-opening')"></script><script src="visit.js"></script><body class="portfolio case-page" data-case="security">
+<noscript><style>html:not(.static-opening) .recovery{display:block}#story{display:none!important}.recovery a[href*="case.html"]{display:none!important}</style></noscript>
+ <aside class="recovery" aria-label="静态阅读"><div class="still" role="img" aria-label="智眸门店报价" style="--wide:url('assets/still-security.jpg');--narrow:url('assets/still-security-m.jpg')"></div><div><span>静态预览 · 互动暂不可用</span><a href="index.html">返回街区</a><a href="security-case.html">重新载入</a><a href="#reading">阅读案例 ↓</a></div></aside>
+
+<div id="story"><template shadowrootmode="open"><link rel="stylesheet" href="quote-story.css">
+<div id="track">
+<main id="view">
+<header>
+ <button class="brand" id="brand" aria-label="Niana，返回街区"><em>Niana<span>.</span></em><b>智眸</b><small>ZHIMU</small></button>
+ <nav aria-label="体验章节">
+  <button id="one" aria-current="step"><em>01</em>看现场</button>
+  <button id="two"><em>02</em>试价格</button>
+  <button id="three"><em>03</em>递报价</button>
+ </nav>
+ <div class="utility">
+ <button class="icon" id="reset" title="重新体验" aria-label="重新体验"><i data-i="reset"></i></button>
+ <button id="notes" aria-label="设计手记"><i data-i="book"></i><span>设计手记</span></button><button id="readCase">读案例</button>
+ </div>
+</header>
+<div id="work">
+ <div class="grid" aria-hidden="true"></div>
+ <section class="chapter" id="first" aria-labelledby="introtitle">
+  <div id="intro">
+   <div class="eyebrow"><s></s>街角档案 03 <span>/</span> 安防报价</div>
+   <h1 id="introtitle">一间店，<br><strong>一张报价单。</strong></h1>
+   <p>8 个监控点位，要求录像保留 30 天。<br>店主希望把 <b>¥12,000</b> 的报价再降 <b class="accent">15%</b>。</p>
+  </div>
+  <div id="toPrice"><button class="primary" id="start">收进报价单<i data-i="down"></i></button></div>
+  <div id="figure">
+   <div id="bounds">
+    <div id="sceneTarget"></div>
+    <span class="cross lt"></span><span class="cross rt"></span><span class="cross lb"></span><span class="cross rb"></span>
+    <div class="index"><span></span> NIANA MARKET <b> / </b> 01</div>
+    <button id="align" title="恢复初始视角" aria-label="恢复初始视角"><i data-i="rotate"></i></button>
+   </div>
+   <div class="hint"><span id="draghint"><i data-i="swipe"></i> 拖动旋转 <span>·</span></span> <span id="viewHint">点击编号看取景</span></div>
+  </div>
+ </section>
+ <div id="bridge" aria-hidden="true"><span></span>8 个点位，落在一张单上。<span></span></div>
+ <section class="chapter" id="ledger" aria-label="试算与交付" inert>
+  <div id="controls"><div id="left">
+   <section id="price">
+    <div class="eyebrow"><s></s>02 <span>/</span> 预算试算</div>
+    <h2 id="amountTitle">还差 <strong>300</strong> 元。</h2>
+    <p id="explain"></p>
+    <div id="meter">
+     <div class="meterhead"><span>试算报价</span><div class="totalvalue"><button id="less" aria-label="减少 50 元">−</button><output id="read" for="dial"></output><button id="more" aria-label="增加 50 元">+</button></div></div>
+     <div class="scale"><div class="fill"></div><div class="ticks"></div><div class="limit"></div><input id="dial" type="range" min="9000" max="12000" step="50" value="10200" aria-label="试算报价，单位元"></div>
+     <div class="presets"><button id="want">客户目标 <b>¥10,200</b></button><button id="safe">毛利底线 <b>¥10,500</b></button><button id="basePrice">原价 <b>¥12,000</b></button></div>
+    </div>
+    <div class="info"><span>毛利额 <b id="profit"></b></span><span>毛利率 <b id="margin"></b></span></div><div id="spread"></div>
+   </section>
+   <section id="give" hidden>
+     <div class="eyebrow"><s></s>03 <span>/</span> 内外分联</div>
+     <h2 id="sendTitle">这一联，<br><strong>留在手里。</strong></h2>
+     <p id="guide">向右抽走蓝色核算联，<br>看看交到店主手里的报价单。</p>
+     <div id="dragguide"><i data-i="swipe"></i><span id="gesture">从虚线处向右拖</span><div></div></div>
+   </section>
+  </div>
+  <div id="actions">
+    <div id="pricing"><button class="primary" id="confirm"><span></span><i data-i="right"></i></button><button class="minor" id="cancel">取消试算</button></div>
+    <div id="passing" hidden><button class="primary" id="pass"><span>抽走核算联</span><i data-i="right"></i></button><button class="minor" id="change">改报价</button><button class="minor" id="undo">撤销</button></div>
+  </div>
+  </div><article id="paper" aria-label="门店安防报价单">
+   <div class="dochead">
+    <div class="docname"><div class="num">ZHIMU &nbsp; / &nbsp; QT–008</div><h3>门店安防报价单</h3><div>街角便利店 <span>·</span> 8 路监控 <span>·</span> 目标存储 30 天</div></div>
+    <button id="plan" aria-label="查看门店点位图" title="放大点位图"></button>
+   </div>
+   <div id="layers">
+    <div id="public" class="copy"></div>
+    <div id="carbon" class="copy"></div>
+    <div id="curl" aria-hidden="true"></div>
+    <button id="grip" aria-label="向右抽走核算联，也可点按" title="向右拖动或点击"><span></span><i data-i="right"></i></button>
+   </div>
+   <div class="footline"><span class="barcode"></span><span id="docstatus">模拟数据</span><span>01 / 01</span></div>
+  </article>
+ </section>
+ <div id="object">
+  <div id="shadow"></div>
+  <img id="still" alt="" draggable="false">
+  <img id="flat" alt="" draggable="false">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="wiring" aria-hidden="true"></div><div id="markers" role="group" aria-label="门店监控点位"></div>
+ </div>
+</div>
+<footer><div><b>肖茵</b> <span>/</span> 主导设计</div><button id="scroll"><i data-i="down"></i><span>向下滚动，展开报价</span></button><div><span class="dot"></span> 情境模拟 <span class="end"> · 非真实报价</span></div></footer>
+</main></div>
+<div role="status" id="message" aria-live="polite"></div>
+<dialog id="monitor" aria-labelledby="place">
+ <div class="dialogbar"><b><span class="dot"></span> 模拟取景</b><button class="icon" aria-label="关闭取景" data-close><i data-i="x"></i></button></div>
+ <div class="screen"><img id="live" alt=""><div class="scan"></div><div class="corners"></div><div class="reticle"></div><span id="channel"></span><span class="hud">ZHIMU &nbsp; / &nbsp; SIM</span></div>
+ <div class="scenefooter"><div><h3 id="place"></h3><p id="frameinfo"></p></div><div><button class="icon" id="prev" aria-label="上一个机位"><i data-i="left"></i></button><button class="icon" id="next" aria-label="下一个机位"><i data-i="right"></i></button></div></div>
+ <div class="strip" aria-label="选择机位"></div>
+</dialog>
+<dialog id="map" aria-label="门店点位图">
+ <div class="dialogbar"><b>门店点位图 <small> / 点编号看取景</small></b><button class="icon" data-close aria-label="关闭点位图"><i data-i="x"></i></button></div>
+ <div id="overview"><img id="planimage" alt="门店俯视图"><div id="planpins"></div></div>
+</dialog>
+<dialog id="journal" aria-labelledby="journalTitle">
+ <div class="dialogbar"><b><i data-i="book"></i> 设计手记</b><button class="icon" data-close aria-label="关闭手记"><i data-i="x"></i></button></div>
+ <h2 id="journalTitle">报价时，谁看见什么？</h2>
+ <div class="author">肖茵主导设计　/　课程协作　/　AI 辅助实现</div>
+ <section><h4>01　让设备对得上现场</h4><p>店主说想看清收银台，销售需要把这句话变成具体的点位。点开 08 号看一眼，再把它和清单上的 8 台摄像机对上。</p></section>
+ <section><h4>02　把让价的代价摆出来</h4><p>保留原配置，先试价格。成本合计 ¥9,450，按 10% 的毛利率底线倒推，最低报价为 ¥10,500。再便宜 ¥300，毛利率会降至 7.35%。销售可以试算、取消和撤销，报价由人确认。</p></section>
+ <section><h4>03　给店主一张干净的单据</h4><p>蓝联留给销售，白联交给客户。预览和导出只取对客字段。抽联是对信息边界的演示，正式产品仍需服务端控制访问权限。</p></section>
+ <p class="fine">门店、取景和金额均为模拟。30 天是存储目标，实际容量要结合码率与录像策略核算。本段是作品集交互演示，不能作为施工或正式报价依据。</p>
+</dialog>
+<dialog id="preview" aria-label="客户报价预览">
+ <div class="dialogbar"><b>客户预览</b><button class="icon" data-close aria-label="关闭预览"><i data-i="x"></i></button></div>
+ <img id="clean" alt="街角便利店客户报价单">
+ <div id="downloadbar"><button class="minor" data-close>返回</button><a download="智眸-门店模拟报价.png" class="primary" id="save">保存报价图片<i data-i="save"></i></a></div>
+</dialog>
+</template></div>
+<div class="read-line" aria-hidden="true"></div>
 <header><a class="site-signature" data-home href="index.html">Niana.</a><nav class="case-nav" aria-label="案例导航"><a data-directory href="journal-edition.html#3">作品目录</a><a href="about.html">关于我</a></nav></header>
-<main>
-<a class="case-return" data-case-back href="journal-edition.html#3">← 返回作品目录</a>
-<section class="security-hero" aria-labelledby="project-title">
- <div class="hero-copy"><p class="eyebrow">03　智眸报价 · 销售报价与双端协作</p><h1 id="project-title">智眸<span>把需求，<br>变成一份报价。</span></h1><p class="hero-deck">面向安防经销商的销售报价工具。让选品、核对、改价与交付围绕同一份清单展开。</p><div class="hero-links"><a href="#interaction">走一遍报价流程 ↘</a><a href="#decisions">看设计取舍 ↘</a></div></div>
- <figure class="workbench-figure"><div class="workbench-label"><span>ZHIMU / 报价工作台</span><span class="status-dot">流程示意</span></div><div class="workbench"><aside><span class="assistant-mark" aria-hidden="true">◉</span><strong>先把需求说清楚。</strong><p>店铺需要 8 个监控点位，保留 30 天录像。</p><div class="brief-reply">供电方式、现场布线与施工范围，需要进一步确认。</div><span class="small-note">需求 → 选品 → 清单</span></aside><div class="workbench-sheet"><div class="sheet-heading"><span>店铺安防方案</span><small>示意项目</small></div><div class="sheet-columns"><span>方案组成</span><span>核对重点</span></div><div class="sheet-row"><span><i class="device-icon camera" aria-hidden="true"></i>监控点位</span><b>8 处</b></div><div class="sheet-row"><span><i class="device-icon recorder" aria-hidden="true"></i>录像与存储</span><b>30 天</b></div><div class="sheet-row"><span><i class="device-icon wiring" aria-hidden="true"></i>供电与辅材</span><b>待核对</b></div><div class="check-line"><span aria-hidden="true">↳</span> 配套条件确认后，再形成正式报价</div><div class="sheet-bottom"><span>内部工作清单</span><b>客户版本 ↗</b></div></div></div><figcaption>根据项目工作流程重绘的界面示意，非产品截图；无真实客户、价格或成本数据。</figcaption></figure>
+<main id="reading"><div class="reading-index" tabindex="-1"><a class="case-return" data-case-back href="journal-edition.html#3">← 返回作品目录</a><span id="decisionNote">从门店询价，到一张可以交付的报价单。</span><a href="#interaction">核对整单预算 ↓</a></div>
+
+<section class="quote" aria-labelledby="project-title">
+  <div class="quote-title">
+    <div class="quote-kicker">03　智眸 ZHIMU　/　<span>安防报价工具</span><span>园区道闸报价</span></div>
+    <div class="quote-heading">
+      <h1 id="project-title">同一份报价，<span>谁该看到什么？</span></h1>
+      <svg viewBox="0 0 148 102" class="seal" aria-hidden="true">
+<defs><path id="arch" d="M13 50a37 37 0 1 1 74 0"/></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="32" stroke-width="1.1"/><path d="M24 69h52M29 69V38h42v31M26 38v-6h48v6M29 52h42M43 38v14m14-14v14M36 69V58h10v11M53 59h12m-12 5h8"/>
+<path stroke-width="1.2" d="M87 46q12-7 28 0t31 0M87 53q12-7 28 0t31 0M87 60q12-7 28 0t31 0"/></g>
+<g fill="currentColor" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="10">
+<text letter-spacing="1.5"><textPath href="#arch" startOffset="50%">ZHIMU</textPath></text>
+<text x="50" y="93" letter-spacing="1">Nº 03</text><circle cx="10" cy="50" r="2"/><circle cx="90" cy="50" r="2"/></g></svg>
+    </div>
+    <p class="quote-credit"><span class="byline"><strong>肖茵主导设计</strong> · 课程协作 · AI 辅助实现<br><span>模拟数据，非海康威视官方项目</span></span><a href="#interaction">预算试算 <i aria-hidden="true">↓</i></a></p>
+  </div>
+  <div class="quote-layout">
+    <div class="quote-bar">
+      <strong>园区道闸报价</strong>
+      <div role="group" aria-label="选择原型截图端别">
+        <button type="button" data-device="desk" aria-pressed="true">桌面端</button>
+        <button type="button" data-device="phone" aria-pressed="false">手机端</button>
+      </div>
+    </div>
+    <div class="quote-steps" role="group" aria-label="报价演示步骤">
+      <button type="button" data-shot="sales" aria-pressed="true" aria-describedby="check-note"><i>01</i>核对清单</button>
+      <p id="check-note">销售先看漏配提醒和补齐后的总价，再决定是否添加，避免漏报或超出预算。</p>
+      <button type="button" data-shot="added" aria-pressed="false" aria-describedby="add-note"><i>02</i>补齐配件</button>
+      <p id="add-note">新增配件单列为第 5 项，方便销售向客户解释增加的 2,070 元。</p>
+      <button type="button" data-shot="client" aria-pressed="false" aria-describedby="client-note"><i>03</i>客户演示</button>
+      <p id="client-note">客户看到补齐后的 5 项，合计 12,949 元。底价、系数和毛利仅在内部核算时显示。</p>
+    </div>
+    <div class="quote-sum" aria-live="polite" aria-atomic="true">
+      <span id="quote-change">4 项 · 内部核算</span><strong id="quote-total">¥10,879</strong>
+    </div>
+    <figure class="quote-view">
+      <button class="quote-photo" type="button" aria-haspopup="dialog" aria-describedby="quote-caption">
+        <noscript><img src="assets/zhimu/desk-sales.png" alt="桌面端内部核算"><style>#quote-shot{display:none}</style></noscript><img id="quote-shot" width="1980" height="1230" alt="放大桌面端核对清单截图">
+      </button>
+      <figcaption><span id="quote-caption">01 / 03　内部核算 · 防漏配提醒</span>
+        <button type="button" id="quote-open" aria-haspopup="dialog">查看原图 <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11"/></svg></button>
+      </figcaption>
+    </figure>
+    <table class="quote-fields" aria-label="两种视图中显示的报价信息">
+      <thead><tr><th scope="col">可见信息</th><th scope="col">内部核算</th><th scope="col">客户演示</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">设备、数量、报价</th><td>保留</td><td>保留</td></tr>
+        <tr><th scope="row">底价、系数、毛利</th><td>显示</td><td>隐藏</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="quote-foot">
+    <span>图中为园区道闸报价。下文以另一项门店监控需求为例。</span>
+    <a href="#decisions">看设计取舍 ↘</a><a href="#interaction">走一遍报价流程 ↘</a>
+    <a href="https://zhimou-coursework-demo-niana3584.yinx2669.chatgpt.site/" target="_blank" rel="noopener noreferrer">打开智眸演示 ↗</a>
+  </div>
+  <dialog class="quote-dialog" aria-labelledby="quote-image-title">
+    <div><span id="quote-image-title"></span><button type="button" id="quote-size" autofocus>原始尺寸</button><button type="button" id="quote-close">关闭 ×</button></div>
+    <div class="quote-pan" tabindex="0" role="region" aria-label="原图，放大后可用方向键滚动"><img alt=""></div>
+  </dialog>
 </section>
-<dl class="project-facts"><div><dt>服务对象</dt><dd>安防经销商销售</dd></div><div><dt>设计主题</dt><dd>复杂业务与双端流程</dd></div><div><dt>项目路径</dt><dd>SightQuote → 智眸协作</dd></div><div><dt>实践方式</dt><dd>产品设计探索 · AI 辅助实现</dd></div></dl>
-<nav class="chapter-nav" aria-label="案例章节"><a href="#context">01 问题</a><a href="#decisions">02 取舍</a><a href="#interaction">03 流程体验</a><a href="#reflection">04 迭代</a></nav>
-<section id="context" class="case-section context-grid"><div><p class="eyebrow">01 / THE PROBLEM</p><h2>客户只说一句话，<br>销售要补齐一张清单。</h2></div><div class="body-copy"><p>“店里想装监控，大概要多少钱？”这句话尚不足以支持报价。销售还需要确认点位、录像时长、供电方式、辅材和施工范围；报价之后，还会继续遇到预算变化与配置调整。</p><p>在项目讨论中，一线反馈把优先级拉回了两件事：<strong>快速配单算价，以及处理客户异议。</strong> 这也改变了设计重心：先围绕当前报价完成工作，再提供辅助建议。</p><blockquote>核心问题：如何在连续修改中，让需求、配置与客户看到的报价保持一致？</blockquote></div></section>
-<section id="decisions" class="case-section"><div class="section-heading"><p class="eyebrow">02 / DESIGN DECISIONS</p><h2>三个取舍，决定工具怎么用。</h2></div><div class="decision-row"><span class="decision-number">01</span><h3>清单是主线，<br>AI 是修改入口。</h3><div><p>早期 SightQuote 从参数快配切入；智眸协作版围绕可编辑报价表组织工作。自然语言建议需要经过目录与字段校验，再进入清单。</p><p class="design-effect">设计落点：销售始终能核对具体设备和数量，继续手动编辑。</p></div></div><div class="decision-row"><span class="decision-number">02</span><h3>改预算之前，<br>先看改动的影响。</h3><div><p>客户给出目标价时，先预览让价和服务范围的变化。方案对比保留基准快照，让销售可以解释当前方案与上一版的差异。</p><p class="design-effect">设计落点：把“便宜一点”变成可查看、可决定的方案变化。</p></div></div><div class="decision-row"><span class="decision-number">03</span><h3>同一份报价，<br>按交付对象呈现。</h3><div><p>内部核算、客户演示和客户文件使用不同字段集合。客户版本从统一结果中提取公开字段，避免靠界面折叠来隐藏内部信息。</p><p class="design-effect">设计落点：交付客户之前，单独检查客户版本的内容和范围。</p></div></div></section>
-<section id="interaction" class="case-section"><div class="section-heading interaction-heading"><div><p class="eyebrow">03 / WALK THROUGH</p><h2>沿着一份报价，<br>看信息如何变化。</h2></div><p>选择三个阶段，查看每一步的关注点。<br>这是交互说明，完整报价仍在产品中完成。</p></div><div class="workflow-tabs" role="tablist" aria-label="报价流程阶段"><button role="tab" id="tab-brief" aria-controls="workflow-panel" aria-selected="true" tabindex="0" data-stage="brief"><span>01</span>明确需求</button><button role="tab" id="tab-review" aria-controls="workflow-panel" aria-selected="false" tabindex="-1" data-stage="review"><span>02</span>核对方案</button><button role="tab" id="tab-client" aria-controls="workflow-panel" aria-selected="false" tabindex="-1" data-stage="client"><span>03</span>交付客户</button></div><div id="workflow-panel" class="workflow-panel" role="tabpanel" aria-labelledby="tab-brief" tabindex="0"><div class="workflow-explanation"><span class="eyebrow" id="stage-kicker">NEEDS / 需求简报</span><h3 id="stage-title">先确认条件，<br>再开始配单。</h3><p id="stage-description">记录客户已经明确的需求，把缺失条件显式留待确认，避免一句模糊描述直接变成正式报价。</p><p class="stage-question" id="stage-question">这一阶段要回答：我们还不知道什么？</p></div><div class="workflow-preview" id="stage-preview"></div></div><noscript><p>请启用 JavaScript 查看阶段切换。流程为：明确需求 → 核对方案 → 交付客户。</p></noscript></section>
-<section class="case-section device-section"><div><p class="eyebrow">ONE TASK / TWO CONTEXTS</p><h2>现场要快，<br>桌面要看得完整。</h2><p>移动端强调单手编辑和清晰的总价入口；PC 工作台把编辑清单与辅助建议并排呈现。布局随场景调整，报价数据与计算规则保持一致。</p></div><div class="context-pair"><div><small>外勤 / MOBILE</small><h3>短路径，逐项处理</h3><p>查看当前清单 → 打开单项编辑 → 返回报价</p></div><div><small>工作台 / DESKTOP</small><h3>长清单，连续核对</h3><p>编辑设备与数量 → 比较方案 → 预览客户文件</p></div></div></section>
-<section id="reflection" class="case-section reflection-grid"><div><p class="eyebrow">04 / ITERATION NOTES</p><h2>从功能堆叠，<br>回到销售的工作顺序。</h2></div><div class="body-copy"><p>SightQuote 阶段探索了移动端快配、报价与异议处理。进入智眸协作后，重点转向统一报价状态、预算预览、草稿历史和客户交付；两者属于不同阶段，功能并非全部直接合并。</p><p>这次项目让我重新理解了商业工具的设计：清单是否可信、修改能否解释、客户版本是否准确，会直接影响销售敢不敢把工具带到真实沟通中。</p><div class="validation-note"><h3>目前能证明什么</h3><p>已有可运行实现及工程验收记录。实际门店试用、销售效率与成交转化尚未形成量化验证；角色权限与部分商品规格仍需进一步确认。</p></div><p class="collaboration-note">协作说明：案例整理产品与交互设计思路，项目实现包含 AI 辅助开发与团队协作，不代表由个人独立完成全部工程，也不代表海康威视官方项目。</p></div></section>
+<dl class="project-facts case-credits">
+  <div><dt>服务对象</dt><dd>安防经销商销售</dd></div>
+  <div><dt>我的角色</dt><dd>肖茵 · 产品设计主导</dd></div>
+  <div><dt>我的工作</dt><dd>我主导产品设计、业务流程梳理、信息架构、双端交互设计及迭代。</dd></div>
+  <div><dt>项目协作</dt><dd>团队共同实现</dd></div>
+</dl>
+<nav class="chapter-nav" aria-label="案例章节">
+  <a href="#context">01 询价<b>拆解</b></a><a href="#decisions">02 <b>设计</b>演进</a>
+  <a href="#interaction">03 <b>预算</b>试算</a><a href="#devices">双端<b>对照</b></a><a href="#reflection">04 <b>设计</b>复盘</a>
+</nav>
+
+<section id="context" class="case-section study" aria-labelledby="inquiry-title">
+  <div class="study-head">
+    <div>
+      <p class="study-label" lang="en">01 <i></i> FIELD NOTES</p>
+      <h2 id="inquiry-title">从一句询价开始</h2>
+    </div>
+    <p>我试着把店主的原话填进报价单。能直接写下来的只有两个数。到现场还要问什么，才不会漏掉该报的费用？</p>
+  </div>
+  <div class="shop-study" data-scene="0">
+    <div class="shop-words">
+      <p class="shop-meta">门店监控 <b>/</b> 询价情境示例</p>
+      <blockquote aria-label="店里想装8个监控，录像保留30天，大概要多少钱？">
+        店里想装<button type="button" data-detail="0" aria-pressed="true" aria-controls="shop-notes">8个监控</button>，<br>
+        录像保留<button type="button" data-detail="1" aria-pressed="false" aria-controls="shop-notes">30天</button>，<br>
+        大概要<button type="button" data-detail="2" aria-pressed="false" aria-controls="shop-notes">多少钱</button>？
+      </blockquote>
+      <span class="shop-help">点选划线词或图中标记，查看对应的报价项。</span>
+    </div>
+    <figure class="shop-map">
+      <div class="shop-plan">
+        <img src="assets/zhimu/store-study.svg" width="684" height="502" loading="lazy" alt="门店剖面示意，入口摄像机经布线连接后墙的录像设备，右下方是收银台。">
+        <button type="button" data-detail="0" aria-pressed="true" aria-controls="shop-notes"><i>01</i> 点位</button>
+        <button type="button" data-detail="1" aria-pressed="false" aria-controls="shop-notes"><i>02</i> 存储</button>
+        <button type="button" data-detail="2" aria-pressed="false" aria-controls="shop-notes"><i>03</i> 费用</button>
+      </div>
+      <figcaption><em>Fig. 01</em> 门店设备关系示意 · 非施工图</figcaption>
+    </figure>
+    <div class="shop-notes" id="shop-notes" aria-live="polite" aria-atomic="true">
+      <div>
+        <h3><i>01</i>八个位置，都要看清什么？</h3>
+        <p>门口要看清进出的人，收银台可能更关心手上的动作。我会先问安装位置、视距和夜间光线，再选镜头。</p>
+        <dl>
+          <div><dt>现场待确认</dt><dd>现有网线能否复用，交换机端口和供电够不够？</dd></div>
+          <div><dt>影响清单</dt><dd>摄像机、支架、交换机和供电设备</dd></div>
+        </dl>
+      </div>
+      <div hidden>
+        <h3><i>02</i>连续录，还是有动静才录？</h3>
+        <p>同样保留 30 天，每天录多久、画面清晰度和码率都会改变存储需求。我会把这些条件留给销售核实。</p>
+        <dl>
+          <div><dt>现场待确认</dt><dd>要接入几路视频，原有录像机还有空闲通道和盘位吗？</dd></div>
+          <div><dt>影响清单</dt><dd>录像机、硬盘数量与容量，必要时考虑扩容</dd></div>
+        </dl>
+      </div>
+      <div hidden>
+        <h3><i>03</i>报设备价，还是包安装？</h3>
+        <p>沿用现有线路，还是重新穿墙布线？即便设备相同，工料费也会不同。先问清预算的范围，才知道从哪一项开始调整。</p>
+        <dl>
+          <div><dt>现场待确认</dt><dd>走线有多长，谁来安装调试，客户的预算上限是多少？</dd></div>
+          <div><dt>影响清单</dt><dd>线缆、施工辅材、安装与调试人工费</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="shop-lesson">
+    <h3>改一个数，<br>要回头查几处？</h3>
+    <div>
+      <p>假设店主又想在后门加一个点位。在表格里多填一台摄像机很快，但销售还得回头查录像机通道、存储余量、供电和布线。漏掉一处，客户拿到的总价就可能少算一笔。</p>
+      <p>我想让销售下次接到电话时，能拿起上次的清单接着改。<strong>已知项先列，待确认的条件跟着相关设备走。</strong>这样就能从受影响的那几行查起。</p>
+    </div>
+  </div>
+</section>
+
+<section id="decisions" class="case-section study" aria-labelledby="evolution-title">
+  <div class="study-head">
+    <div>
+      <p class="study-label" lang="en">02 <i></i> DESIGN EVOLUTION</p>
+      <h2 id="evolution-title">从 <em>SightQuote</em> 到智眸</h2>
+    </div>
+    <p>起初，我关心销售要填几项才能报出一个数。等到第二次改价，我开始关心系统重新配单时，会不会把销售刚才挑好的设备换掉。</p>
+  </div>
+
+  <div class="archive" data-frame="0">
+    <div class="archive-story">
+      <p class="study-tag">SightQuote <span>V2.0 Beta</span></p>
+      <h3>快配之后，<br>留住手动改过的那一项</h3>
+      <div class="archive-nav" role="group" aria-label="回看 SightQuote 真实操作">
+        <button type="button" aria-pressed="true" aria-controls="archive-copy"><i>01</i>选参数</button>
+        <button type="button" aria-pressed="false" aria-controls="archive-copy"><i>02</i>换型号</button>
+        <button type="button" aria-pressed="false" aria-controls="archive-copy"><i>03</i>改档次</button>
+      </div>
+      <div id="archive-copy" aria-live="polite">
+        <p>我把点位、保存天数和施工范围做成常用选项，方便销售边聊边选。界面会按演示规则估价，实际选型仍要核对现场条件。</p>
+        <p hidden>标准档配出的机型未必合适。我给每行留了编辑入口，点进来就能改型号、数量和单价。这里我把默认机型换成了 200 万像素的摄像机。</p>
+        <p hidden>再点「高配」，系统列出了即将被替换的设备。我选了「保留我的修改」，手选机型就留在了清单里。多问一次，省得销售事后逐行找回改动。</p>
+      </div>
+    </div>
+    <figure class="archive-study">
+      <button type="button" class="archive-art" data-enlarge aria-haspopup="dialog" aria-label="放大查看 SightQuote 操作原图">
+        <span class="archive-device">
+          <img src="assets/zhimu/sq-param.png" width="780" height="1688" loading="lazy" alt="SightQuote 快配界面">
+          <span class="archive-target"></span>
+        </span>
+        <span class="archive-detail">
+          <span class="archive-index"><em>Detail 01</em><span>点位与保存天数</span></span>
+          <span class="archive-crop"><img src="assets/zhimu/sq-param.png" loading="lazy" alt=""></span>
+          <span class="archive-zoom">查看完整界面 ↗</span>
+        </span>
+      </button>
+      <figcaption>历史原型运行截图 · 设备与金额均为演示数据</figcaption>
+    </figure>
+  </div>
+
+  <div class="work-study">
+    <div class="work-lead">
+      <p class="study-tag">智眸 <span>协作阶段</span></p>
+      <h3>下一次修改，从清单开始</h3>
+      <p>参数快配适合第一次估价。可客户说「只换门口那台」时，回到参数页很难指定哪一台。我把可编辑清单放在工作台中央，让销售能直接改这一行，随时对照其他设备和整单价格。</p>
+    </div>
+    <div class="work-nav" role="group" aria-label="查看智眸的设计取舍">
+      <button type="button" aria-pressed="true" aria-controls="work-exhibit">配单与核对</button>
+      <button type="button" aria-pressed="false" aria-controls="work-exhibit">预算试算</button>
+      <button type="button" aria-pressed="false" aria-controls="work-exhibit">手机端取舍</button>
+    </div>
+    <div id="work-exhibit">
+      <div class="work-spread">
+        <figure>
+          <button class="work-img work-desk" type="button" data-enlarge aria-haspopup="dialog">
+            <span class="desk-parts">
+              <span class="desk-request">
+                <span class="detail-label"><em>A</em> 在清单旁输入需求</span>
+                <span class="desk-clip"><img src="assets/zhimu/desk-sales.png" loading="lazy" width="1980" height="1230" alt="智眸桌面端原图，清单左侧的需求输入与漏配提示"></span>
+              </span>
+              <span class="desk-check">
+                <span class="detail-label"><em>B</em> 补齐前核对差额</span>
+                <span class="desk-clip"><img src="assets/zhimu/desk-sales.png" loading="lazy" width="1980" height="1230" alt=""></span>
+              </span>
+            </span>
+          </button>
+          <figcaption><em>Fig. 02</em> 园区道闸 · 桌面侧栏局部 <span>点图放大 ↗</span></figcaption>
+        </figure>
+        <div class="work-copy">
+          <h4>用一句话配单，<br>按明细核对。</h4>
+          <p>一句「再加两台，录像多存一个月」就涉及几处修改。销售用自然语言一次说完更方便，但光看一段回复，很难发现系统改错了哪台设备。</p>
+          <p>我把输入区和清单并排放，销售可以对照明细继续编辑。对于漏配提醒，我选择先列出建议配件和价差，等销售点「一键补齐」才添加。</p>
+          <p class="work-limit"><b>还有一处没做完</b>AI 改单通过商品、字段校验和试算后就会写入。下一步，我想把换型时的确认机制带过来，让销售先看差异再决定。</p>
+        </div>
+      </div>
+      <div class="work-spread" hidden>
+        <figure>
+          <button class="work-img work-budget" type="button" data-enlarge aria-haspopup="dialog">
+            <img src="assets/zhimu/trial.png" width="948" height="452" loading="lazy" alt="智眸预算试算，模拟目标一万元，需让价 879 元，触及利润限制，应用优惠按钮不可用">
+          </button>
+          <figcaption><em>Fig. 03</em> 园区道闸 · 补齐前的试算局部 <span>点图放大 ↗</span></figcaption>
+        </figure>
+        <div class="work-copy">
+          <h4>降到目标价，<br>还能留多少毛利？</h4>
+          <p>直接改每行单价，容易忘记最初怎么报的。我让销售在原单上试算，也能留一份基准用来对比，谈不拢也能接着改。</p>
+          <p>用园区示例的 10,879 元试算到 10,000 元，差额是 879 元。界面同时显示调整后的毛利，触及限制时不能应用。销售可以回到原单讨论服务范围，不必从头选品。</p>
+          <p class="work-limit"><b>版本区别</b>SightQuote 曾探索过替代配置。这里展示的是整单让价试算，不会自动删减设备。</p>
+        </div>
+      </div>
+      <div class="work-spread" hidden>
+        <figure>
+          <button class="work-img work-phone" type="button" data-enlarge aria-haspopup="dialog">
+            <span class="phone-parts">
+              <span class="detail-label"><em>A</em> 单项编辑</span>
+              <span class="phone-clip"><img src="assets/zhimu/phone-sales.png" loading="lazy" width="585" height="1266" alt="智眸手机端原图，单项编辑数量和单价，底部固定报价合计"></span>
+              <span class="detail-label"><em>B</em> 底部合计</span>
+              <span class="phone-clip"><img src="assets/zhimu/phone-sales.png" loading="lazy" width="585" height="1266" alt=""></span>
+            </span>
+          </button>
+          <figcaption><em>Fig. 04</em> 园区道闸 · 手机界面局部 <span>点图放大 ↗</span></figcaption>
+        </figure>
+        <div class="work-copy">
+          <h4>在现场，<br>把修改集中在一行。</h4>
+          <p>桌面上，销售需要横向比较多行的成本和报价。手机上照搬表格，每次横向滚动都会把设备名推到屏幕外。</p>
+          <p>我把品名、数量和单价排在同一块区域，把漏配提醒提到清单前。合计留在屏幕底部，改完一项就能看到对总价的影响。</p>
+          <p class="work-limit"><b>仍有取舍</b>手机上改一行很方便，但要对照多行价格，仍得上下翻。我把需要反复比较的操作留在更宽的桌面布局里。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="study-source">版本说明　·　SightQuote 是独立原型。智眸首轮融合保留了清单编辑，未引入参数快配和微信文本报价。</p>
+  <dialog class="study-viewer" aria-label="查看产品原图">
+    <div><span></span><button type="button" data-size>原始尺寸</button><button type="button" data-close>关闭 ×</button></div>
+    <div class="study-pan" tabindex="0" role="region" aria-label="原图，放大后可用方向键查看"><img alt=""></div>
+  </dialog>
+</section>
+<section id="interaction" class="case-section study" aria-labelledby="budget-title">
+  <div class="study-head">
+    <div>
+      <p class="study-label" lang="en">03 <i></i> INTERACTIVE CASE</p>
+      <h2 id="budget-title">当客户说，预算再降 <em data-cut>15%</em>。</h2>
+    </div>
+    <p>回到第一章的门店。假设现场已核实，设备和施工都报了价。客户想再便宜一点，销售能让多少？</p>
+  </div>
+  <noscript><style>.budgetRead{display:block}</style></noscript>
+  <p class="budgetRead">8 个监控点位、30 天录像都不变。原报价 12,000 元，按客户目标试算至 10,200 元会低于示例毛利率下限。可接受的 10,500 元仍相差 300 元，销售确认后才能应用。<a href="security-case.html#interaction">重试预算演示 ↻</a></p>
+  <div class="budget" role="region" aria-label="门店报价交互情境演示">
+    <noscript>请启用 JavaScript 体验预算试算。</noscript>
+  </div>
+  <div class="budget-caption"><b>交互情境演示 · 脱敏模拟数据</b><span>按智眸的整单试算与客户演示改编。金额和毛利底线仅用于门店情境。</span></div>
+</section>
+<section id="devices" class="case-section study device-section" aria-labelledby="device-title">
+  <div class="study-head">
+    <div>
+      <p class="study-label" lang="en"><i></i> ONE QUOTE / TWO SCREENS</p>
+      <h2 id="device-title">换个场合，这一行怎么读？</h2>
+    </div>
+    <p>回到园区道闸原型。跟着清单第 2 项「经济款雷达」，看销售在现场、办公室和客户面前分别需要哪些信息。</p>
+  </div>
+  <div class="radar" data-side="sales">
+    <div class="radar-bar">
+      <div><em>02</em><strong>经济款雷达</strong><span>1 台 × ¥2,099</span></div>
+      <div class="radar-switch" role="group" aria-label="同步切换两端的截图">
+        <button type="button" aria-pressed="true" aria-controls="radar-pair">内部核算</button>
+        <button type="button" aria-pressed="false" aria-controls="radar-pair">客户演示</button>
+      </div>
+    </div>
+    <div id="radar-pair">
+      <figure class="radar-mobile">
+        <div class="radar-key"><i>A</i><span>手机端</span><small>查看原图 ↗</small></div>
+        <button class="radar-photo" type="button" data-enlarge aria-haspopup="dialog">
+          <span class="radar-row"><img width="585" height="1266" loading="lazy" src="assets/zhimu/phone-added.png" alt="手机内部核算，经济款雷达的单价、数量及小计"></span>
+          <span class="radar-total"><img width="585" height="1266" loading="lazy" src="assets/zhimu/phone-added.png" alt=""></span>
+        </button>
+        <figcaption>雷达单项与底部合计 · 局部</figcaption>
+        <div class="radar-copy">
+          <div><h3>在现场，改价时看得见品名</h3>
+          <p>我把品名、单价和数量放在一起，改价时还能看见自己改的是哪台设备。合计固定在底部，代价是一次能对照的商品更少。</p></div>
+          <div hidden><h3>递过手机，先认设备</h3>
+          <p>我把改价和加减按钮换成「1 台 × ¥2,099」。客户可以对着型号看介绍，往下翻时，整单合计还在原处。</p></div>
+        </div>
+      </figure>
+      <figure class="radar-desktop">
+        <div class="radar-key"><i>B</i><span>桌面端</span><small>查看原图 ↗</small></div>
+        <button class="radar-photo" type="button" data-enlarge aria-haspopup="dialog">
+          <span class="radar-row"><img width="1980" height="1230" loading="lazy" src="assets/zhimu/desk-added.png" alt="桌面内部核算，第 2 行经济款雷达及整单核算栏"></span>
+          <span class="radar-total"><img width="1980" height="1230" loading="lazy" src="assets/zhimu/desk-added.png" alt=""></span>
+        </button>
+        <figcaption>第 2 行与整单核算栏 · 局部</figcaption>
+        <div class="radar-copy">
+          <div><h3>回到办公室，把价格的来路摊开</h3>
+          <p>成本 ¥1,825，乘以 115% 的系数，取整后报 ¥2,099。我保留多行表格，方便销售沿列检查系数，再看整单毛利。对比和控预算就放在表头，操作时不用离开这份清单。</p></div>
+          <div hidden><h3>面对客户，留出解释产品的空间</h3>
+          <p>我撤掉成本和系数两列，把型号和商品介绍展开。客户可以从数量、单价核到小计，再看整单 ¥12,949。底部也不再展示内部毛利。</p></div>
+        </div>
+      </figure>
+    </div>
+    <p class="radar-caption" aria-live="polite"><em>Fig. 05</em><span>园区道闸 · 两端同一份报价。切换到「客户演示」，对照哪些字段被收起。</span></p>
+  </div>
+</section>
+<section id="reflection" class="case-section study" aria-labelledby="reflection-title">
+  <div class="review-story">
+    <div class="review-title">
+      <p class="study-label" lang="en">04 <i></i> REFLECTION</p>
+      <h2 id="reflection-title">报价改了，<br>我得说清<em>为什么。</em></h2>
+      <p>最初做 SightQuote，我在意的是多久能报出第一个数。做完智眸，我更在意销售能不能指着清单，把两个价格之间的差别讲明白。</p>
+    </div>
+    <div class="review-notes">
+      <div><span>01</span><h3>手动选过的型号，替换前先问</h3>
+        <p>换档次只要点一下，找回被覆盖的型号却要重新翻清单。早期原型里，我让系统先列出要替换的商品。到了智眸，我把清单放在工作台中央，让销售随时能找到要改的那一行。</p></div>
+      <div><span>02</span><h3>一次试算，不该变成一次承诺</h3>
+        <p>这段演示最初把试算和确认放在同一位置，手指连点两下就改了价。我把确认移到另一侧，让销售有机会看清还差的 300 元，再决定怎么谈。</p></div>
+      <div><span>03</span><h3>AI 配单，现场条件由人核实</h3>
+        <p>比如「门口再加一台」，AI 可以按描述配单，却不知道现场还有没有空闲端口。现在校验和试算通过后，改动会直接写入清单。理解错了，销售要逐项核对、手动改回。我下一步想先标出受影响的行，再由销售确认。</p></div>
+    </div>
+  </div>
+  <div class="review-proof">
+    <h3>这次能验证到哪一步？</h3>
+    <dl>
+      <div><dt>已实现</dt><dd>我负责梳理报价流程、设计双端操作。团队借助 AI 协作开发，完成了清单编辑、整单试算和客户演示。</dd></div>
+      <div><dt>已实测</dt><dd>门店演示中，低于毛利底线时无法应用，取消试算保留上次报价。客户预览只显示对外报价字段。</dd></div>
+      <div><dt>待现场验证</dt><dd>我想请销售带着一份改过两次的清单报价，观察他们能否发现改错的行、解释价差，并在递出手机前切到客户视图。</dd></div>
+    </dl>
+  </div>
+  <div class="review-end">
+    <p>同一份报价，<br>销售要知道价格怎么来，<br class="end-break">客户要看懂钱花在哪。</p>
+    <a href="#project-title">回到开篇 ↑</a>
+  </div>
+</section>
 <div class="next-project"><span>继续逛逛</span><a href="coffee-case.html">零刻 LINK COFFEE ↗</a><a data-directory href="journal-edition.html#3">返回作品目录 ↗</a></div>
 </main><footer><span>Niana · 设计实践 / 2026</span><a data-home href="index.html">回到街角 ↗</a></footer>
-<script src="security-case.js"></script><script src="portfolio-nav.js"></script>
-</body></html>
+<script src="quote-model.js"></script><script src="security-case.js"></script><script src="portfolio-nav.js"></script>
+<script src="host.js"></script><script src="extras.js"></script><script src="case-reader.js"></script><script src="quote-story.js"></script></body></html>

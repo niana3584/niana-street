@@ -26,19 +26,21 @@ function buildStreetModel(world) {
   const poster='<rect width="32" height="47" fill="#e7cd98"/><path fill="#ae503a" d="M2 2H30V45H2Z"/><path fill="#294d49" d="M2 41L30 6V45H2Z"/><circle cx="16" cy="20" r="11" fill="#f5dfad"/>'+repeat(5,i=>'<circle cx="16" cy="14" r="2.7" transform="rotate('+i*72+' 16 20)" fill="#524432"/>')+'<path stroke="#fff0cb" d="M8 37H24M12 40H20"/>';
   const artPrint='<rect width="32" height="47" fill="#eedab2"/><path fill="#40675d" d="M2 2H30L2 43Z"/><circle fill="#cb733e" cx="20" cy="31" r="10"/><path d="M2 2L30 45H18Z" fill="#273b3b"/><path stroke="#fef2c7" stroke-width="2" d="M5 40L27 5"/>';
   // A shallow plinth and narrower carriageway leave room for the shopfronts.
-  ground(world,'base-shadow',0,60,1039,399,22.1);
-  addBlock(world,'foundation',[0,13,60],[1040,18,400]);
-  addBlock(world,'asphalt',[0,2,60],[1038,4,398]);
-  addBlock(world,'sidewalk',[0,-2,13],[1038,4,304]);
-  addBlock(world,'curbstone',[0,-2,166],[1038,5,5]);
-  for(let x=-469;x<=493;x+=80)if(Math.abs(x-140)>43)ground(world,'road-paint',x,213,34,2,-.6);
-  for(let z=177;z<258;z+=13)ground(world,'road-paint',140,z,54,7,-.7);
+  const hotel=world.querySelector('.nightcast');
+  const halfStreet=663,treeX=618,lampX=591;
+  ground(world,'base-shadow',0,60,halfStreet*2-1,399,22.1);
+  addBlock(world,'foundation',[0,13,60],[halfStreet*2,18,400]);
+  addBlock(world,'asphalt',[0,2,60],[halfStreet*2-2,4,398]);
+  addBlock(world,'sidewalk',[0,-2,13],[halfStreet*2-2,4,304]);
+  addBlock(world,'curbstone',[0,-2,166],[halfStreet*2-2,5,5]);
+  for(let x=-620;x<=620;x+=80)if(Math.abs(x)>45)ground(world,'road-paint',x,213,34,2,-.6);
+  for(let z=177;z<258;z+=13)ground(world,'road-paint',0,z,54,7,-.7);
 
   // Deterministic leaf clusters, two offset silhouettes per tree.
   let seed=95;
   const random=()=> (seed=seed*16807%2147483647)/2147483647;
   function tree(side){
-    const x=side*475;
+    const x=side*treeX;
     ground(world,'tree-shadow',x+8,51,91,70,-4.7);
     addBlock(world,'stone',[x,-10,45],[45,12,45]);
     addBlock(world,'soil',[x,-16,45],[38,2,38]);
@@ -56,18 +58,18 @@ function buildStreetModel(world) {
   }
   for(const side of [-1,1]){
     tree(side);
-    const x=side*448,z=137;
+    const x=side*lampX,z=137;
     for(const [y,w,h] of [[-8,15,8],[-17,8,12],[-74,4,110],[-128,15,4],[-151,22,4],[-155,12,6],[-160,5,6]])
       addBlock(world,'street-iron',[x,y,z],[w,h,w]);
     addBlock(world,'lantern-pane',[x,-139,z],[15,19,15]);
     ground(world,'pavement-light',x,z,150,78,-5);
   }
-  addSign(world,'Niana Street',[472,-102,140],[77,20,4],'lane-sign');
+  addSign(world,'Niana Street',[615,-102,140],[77,20,4],'lane-sign');
   const bench=addElevation(world,0);bench.classList.add("bench");
-  for(const x of [351,412]) for(const z of [131,149])addBlock(bench,'street-iron',[x,-13,z],[3,18,3]);
-  for(const y of [-28,-36])addBlock(bench,'timber',[381,y,130],[80,7,3]);
-  for(const x of [351,412])addBlock(bench,'street-iron',[x,-30,128],[3,22,3]);
-  addBlock(bench,'timber',[381,-21,140],[80,4,22]);
+  for(const x of [206,267]) for(const z of [131,149])addBlock(bench,'street-iron',[x,-13,z],[3,18,3]);
+  for(const y of [-28,-36])addBlock(bench,'timber',[236,y,130],[80,7,3]);
+  for(const x of [206,267])addBlock(bench,'street-iron',[x,-30,128],[3,22,3]);
+  addBlock(bench,'timber',[236,-21,140],[80,4,22]);
 
   // Bake a fine, repeatable material grain once. Text, controls and the
   // transparent panes are deliberately excluded from this texture.
@@ -88,27 +90,27 @@ function buildStreetModel(world) {
   // Local floor planes stay attached to their subjects through orbit/zoom.
   const shade=(parent,x,z,w,h,y=-.8)=>ground(parent,'footprint',x,z,w,h,y);
   for(const side of [-1,1]){
-    const x=448*side;
+    const x=lampX*side;
     shade(world,x,137,43,28,-5.4);
     ground(world,'pole-cast',x+34,120,78,43,-5.5);
     plane(world,'light-halo',x,-139,146,88,88);
     plane(world,'lamp-cage',x,-141,145.5,25,44,
       '<path stroke="#25362f" stroke-width="1.6" d="M3 14L6 35M22 14L19 35M12 14V35"/><path fill="#293a32" d="M0 13L12 4L25 13Z"/><circle cx="12" cy="4" r="2.8" fill="#9d7647"/>');
-    const bed=plane(world,'groundcover',side*475,-23,64,44,18,
+    const bed=plane(world,'groundcover',side*treeX,-23,64,44,18,
       repeat(60,()=>'<ellipse cx="'+(3+random()*38).toFixed(1)+'" cy="'+(5+random()*8).toFixed(1)+'" rx="2.4" ry="4" fill="'+['#53683a','#839248','#a7aa55','#697d40'][Math.floor(random()*4)]+'"/>'));
     bed.style.borderBottom='2px solid #675331';
-    shade(world,side*475,45,90,67,-5);
-    ground(world,'tree-cast',side*475+19,15,81,98,-5.2);
+    shade(world,side*treeX,45,90,67,-5);
+    ground(world,'tree-cast',side*treeX+19,15,81,98,-5.2);
   }
-  shade(bench,385,140,116,41,-5.2);
+  shade(bench,240,140,116,41,-5.2);
   for(const [x,z,w,h] of [[-122,119,105,21],[6,137,117,40],[102,127,46,24]])shade(cafe,x,z,w,h);
   for(const x of [-118,-72,72,118])shade(film,x,127,29,18);
   // Warm reflections are confined to the road under each lamp.
-  for(const x of [-448,448])ground(world,'road-glimmer',x,207,121,98,-.45);
+  for(const x of [-lampX,lampX])ground(world,'road-glimmer',x,207,121,98,-.45);
   ground(cafe,'canopy-shadow',-9,94,243,43,-1.6);
   ground(film,'canopy-shadow',-8,98,253,53,-1.5);
   // Street lights and shop interiors are separate light sources.
-  for(const [b,w,z] of [[cafe,270,116],[film,310,116],[studio,280,113]]){
+  for(const [b,w,z] of [[cafe,270,116],[film,310,116],[studio,280,113],[hotel,258,115]]){
     ground(b,'window-spill',0,z,w,Math.min(119,(165-z-(b===cafe?4:0))*2),-1.25);
     ground(b,'wall-foot',0,76,276,32,-.5);
   }
@@ -122,20 +124,20 @@ function buildStreetModel(world) {
   plane(film,'ticket-window',-47,-59,96,52,46,
     '<path stroke="#bf9a65" stroke-width="1.4" d="M4 0V45M48 0V45M0 34H52"/><path fill="#f8d693" d="M12 24L16 15H25L29 24Z"/><path stroke="#997044" stroke-width="2" d="M20 24V33M15 33H25"/><path stroke="#ffebbc" stroke-width="1.5" d="M33 29H43M34 31H44"/><path d="M6 0H20L7 32Z" fill="#fff9e5" opacity=".13"/>');
   const leafGroups=repeat(20,()=>{
-    const x=Math.floor(random()*954+18),y=Math.floor(random()*69+1);
+    const x=Math.floor(random()*1240+18),y=Math.floor(random()*69+1);
     return '<ellipse transform="rotate('+Math.floor(random()*160)+' '+x+' '+y+')" cx="'+x+'" cy="'+y+'" rx="3.8" ry="1.6" fill="'+['#9f632c','#b79338','#d4ab49','#965136'][Math.floor(random()*4)]+'"/>';
   });
-  plane(world,'leaves',0,-5.45,125,1000,78,leafGroups,'rotateX(90deg)');
+  plane(world,'leaves',0,-5.45,125,1280,78,leafGroups,'rotateX(90deg)');
   // Recessed kerb drains and a slatted bench.
   for(const x of [-370,337])ground(world,'drain',x,176,39,10,-1);
-  for(const x of [350,412])plane(bench,'arm-rest',x,-24,141,28,35,
+  for(const x of [205,267])plane(bench,'arm-rest',x,-24,141,28,35,
     '<path d="M2 0V31M2 8H17Q26 8 26 17V34" fill="none" stroke="#364336" stroke-width="3"/>','rotateY(-90deg)');
 
   // Kerb joints and flush service covers sit below the street furniture.
   for(const x of [-206,276]){
     ground(world,'service-cover',x,191,23,23,-.55);
   }
-  for(const x of [-448,448]){
+  for(const x of [-lampX,lampX]){
     ground(world,'lamp-apron',x,149,122,31,-5.65);
   }
   // Coffee bar. Keep the interactive jar and terminal on the counter plane.
@@ -377,6 +379,7 @@ function buildStreetModel(world) {
   studio.append(trigger);
 
 
+  buildMidnightInn(hotel,{plane,ground,repeat});
   for(const building of [cafe,film,studio]){
     ground(building,'cast',23,-10,263,155);
     for(const angle of [-90,90]){
@@ -394,4 +397,246 @@ function buildStreetModel(world) {
     addBlock(rear,'window-sill',[56,-86,76],[51,3,15]);
     if(building!==cafe)addWindow(rear,0,-164,156,55,72);
   }
+}
+
+/* 04 · Midnight Inn. Heights are measured up from the pavement.
+ * Keep the existing building button as the hit target. Cutouts in the wall
+ * allow the rooms, furniture and glass to move separately with the camera. */
+function buildMidnightInn(inn,{plane,ground,repeat}){
+  const face=inn.querySelector('.face');
+  face.setAttribute('aria-label','靠近午夜旅店，NightCast 万圣夜行');
+  inn.querySelector('.rear').textContent='';
+  const block=(c,x,h,z,w,t,d,base=inn)=>{
+    const item=addBlock(base,'inn-'+c,[x,-h,z],[w,t,d]);
+    // Cull contact faces that sit inside solid walls, cornices or floors.
+    if(!['balcony','marque','awning','cart','sill','brass','casing'].includes(c))item.querySelector('.plane-base').remove();
+    if(['sill','column','plinth','counter','marque','dentils'].includes(c))item.querySelector('.plane-rear').remove();
+    return item;
+  };
+  const flat=(c,x,h,z,w,t,turn='',base=inn)=>plane(base,'inn-'+c,x,-h,z,w,t,'',turn);
+  const text=(node,s)=>{node.textContent=s;return node};
+  // Reuse small, vector surface finishes. Geometry, lighting and hit areas stay independent.
+  const gold='<linearGradient id="g" x1="0" x2=".86" y2=".54"><stop stop-color="#815022"/><stop offset=".25" stop-color="#e5ad5f"/><stop offset=".4" stop-color="#fff0b7"/><stop offset=".62" stop-color="#bc7942"/><stop offset=".85" stop-color="#edc181"/><stop offset="1" stop-color="#8c532c"/></linearGradient>';
+  const light='<radialGradient id="l"><stop stop-color="#fff4bd"/><stop offset=".34" stop-color="#ffc061" stop-opacity=".71"/><stop offset="1" stop-color="#dd6a28" stop-opacity="0"/></radialGradient>';
+  const art=(c,x,h,z,w,t,src,base=inn,turn='')=>{
+    // Detail planes are rasterized before CSS perspective. Give fine etching extra resolution.
+    const hi=w<=96&&c!=='topiary'?2:1;
+    const node=flat(c,x,h,z,w*hi,t*hi,turn+(hi===2?' scale(.5)':''),base);
+    const defs=(src.includes('#g)')?gold:'')+(src.includes('#l)')?light:'');
+    node.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+3*w+'" height="'+3*t+'" viewBox="0 0 '+w+' '+t+'">'+(defs?'<defs>'+defs+'</defs>':'')+src+'</svg>')+'")';
+    return node;
+  };
+  const sides=[-1,1];
+  const arch=(x,y,r,h,a=r)=>`M${x-r} ${y}v${a-h}a${r} ${a} 0 0 1 ${2*r} 0v${h-a}Z`;
+  const star=(x,y,r)=>`<path transform="translate(${x} ${y}) scale(${r})" d="M0-1 Q.1-.12 .82 0 Q.12 .1 0 1 Q-.11 .12-.82 0Q-.12-.13 0-1" fill="#ffe1a1"/>`;
+  const mirror=src=>src+'<g transform="translate(56 0) scale(-1 1)">'+src+'</g>';
+  ground(inn,'cast',19,-5,273,157);
+  ground(inn,'footprint',5,83,319,85,-.78);
+  const masonry=`<pattern id="stone" width="54" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H54M0 12H54M1 0V12M28 12V24" stroke="#87614b" stroke-opacity=".33" fill="none"/><path d="M0 1H54M0 13H54" stroke="#fff3ce" stroke-opacity=".58"/></pattern>
+  <linearGradient id="tone" x2=".1" y2="1"><stop stop-color="#906646"/><stop offset=".105" stop-color="#f8e2bd"/><stop offset=".38" stop-color="#e3c398"/><stop offset=".52" stop-color="#966443"/><stop offset=".64" stop-color="#e5bd91"/><stop offset="1" stop-color="#c9916b"/></linearGradient>`;
+  const holes=[-78,0,78].map(x=>arch(x+125,86,26,66,24)).join('')+sides.map(s=>arch(125+s*80,209,26,79,24)).join('')+'M91 216V132h68v84Z';
+  const outline='M0 0H250V222H0Z'+holes;
+  art('wall',0,111,70,250,222,masonry+`<path fill="url(#tone)" fill-rule="evenodd" d="${outline}"/><path fill="url(#stone)" fill-rule="evenodd" d="${outline}"/>`);
+  // Room boxes. Shared floors and ceilings reduce the number of composited surfaces.
+  for(const level of [13,136]){
+    const top=level===13?100:213;
+    if(level===13)for(const s of sides)flat('carpet',s*80,level,48,80,50,'rotateX(90deg)');
+    else flat('carpet',0,level,48,245,50,'rotateX(90deg)');
+    flat('ceiling',0,top,48,245,50,'rotateX(-90deg)');
+    for(const x of [-119,-40,40,119])flat('partition',x,(level+top)/2,47,47,top-level,'rotateY(90deg)');
+  }
+  const amberLamp=`<ellipse fill="url(#l)" cx="13" cy="11" rx="13" ry="11"/><path d="M12 12h2v11l5 2v1H7v-1l5-2Z" fill="url(#g)" stroke="#602918" stroke-width=".5"/><path d="M4 15 8 4h10l4 11Q12 17 4 15" fill="#ffda89" stroke="#bc7046"/><path d="M11 5 9 15h6L14 5Z" fill="#fff4c4"/>`;
+  const room=`<rect width="80" height="87" fill="#502932"/><path d="M0 10H80M0 62H80M0 66H80" stroke="#cf9354" stroke-width="1.2"/><path d="M6 12H74V60H6ZM8 14H72V58H8Z" stroke="#c0975f" fill="none" stroke-width=".6"/><ellipse cx="40" cy="44" rx="37" ry="48" fill="url(#l)" opacity=".59"/>`;
+  for(const x of [-78,0,78]){
+    art('warm room',x,174,24,80,86,room+(x===0?'':`<rect x="23" y="34" width="34" height="30" rx="15" fill="#be885c" stroke="#613122"/><rect x="25" y="36" width="30" height="26" rx="13" fill="#ecd3aa"/><path d="M26 56l10-11 6 7 4-5 9 9" fill="#637769"/><circle cx="44" cy="44" r="3" fill="#df8040"/>`));
+    if(x){
+      block('walnut',x,143,43,35,14,17);
+      art('warm',x+(x>0?-4:4),161,47,26,26,amberLamp);
+    }else{
+      art('warm jewel',0,171,41,46,56,'<path d="M23 0V27M9 24Q13 35 23 31Q33 35 37 24M23 31v9" stroke="url(#g)" fill="none" stroke-width="1.7"/><circle cx="23" cy="40" r="4" fill="#ffe7a3"/>'+repeat(3,i=>'<g transform="translate('+(9+i*14)+' '+(i===1?16:20)+')"><circle r="11" fill="url(#l)"/><path d="M0 4v7" stroke="#ecc78b" stroke-width="2"/><ellipse rx="2" ry="4" fill="#fff6c4"/></g>'));
+    }
+  }
+  const rack=repeat(4,j=>repeat(6,k=>`<g transform="translate(${11+k*10} ${35+j*10})"><rect x="-4.5" y="-4.5" width="9" height="9" fill="#412524" stroke="#b88752" stroke-width=".6"/>${(k+2*j)%5===0?'':'<circle cy="-2" r="1.3" fill="none" stroke="#f3ca7e"/><path d="M0 -1v4h2" fill="none" stroke="#f6d988"/>'}</g>`));
+  art('warm',-80,56,24,80,86,room+rack);
+  art('warm',80,56,24,80,86,room+repeat(3,j=>`<g transform="translate(13 ${29+j*14})">${repeat(13,n=>`<rect width="3.6" y="${n%3}" height="${12-n%3}" x="${4*n}" fill="${['#9b5541','#edc083','#64766a','#b39069'][(n+j)%4]}"/>`)}<path stroke="#6a3724" stroke-width="2" d="M-1 13H54"/></g>`));
+  block('counter',-80,24,53,66,22,12);
+  block('walnut',80,23,44,44,20,19);
+  art('warm',72,50,49,34,34,'<g transform="scale(1.3)">'+amberLamp+'</g>');
+  art('warm',-80,41,54,20,12,'<path d="M8 2h4M10 2v3" stroke="#d79840" stroke-width="2"/><path d="M2 10Q3 3 10 3Q17 3 18 10Z" fill="url(#g)"/><path d="M0 11H20" stroke="#512822" stroke-width="2"/>');
+  // Separate curtain, mullion, glass, fanlight and carved-stone reveal.
+  const velvet=`<linearGradient id="v"><stop stop-color="#51202a"/><stop offset=".25" stop-color="#a83f49"/><stop offset=".49" stop-color="#772336"/><stop offset=".8" stop-color="#bc4947"/><stop offset="1" stop-color="#4d1724"/></linearGradient>`;
+  const drape=velvet+mirror(`<path d="M0 1H30C26 21 18 35 9 41C13 50 15 56 15 70H0Z" fill="url(#v)"/><path d="M29 0Q23 28 9 41Q15 57 15 68" stroke="#f1c077" fill="none"/><path d="M0 43l11-3" stroke="#e5ae59" stroke-width="2.3"/><path d="M9 41v7l-1 3h3l-1-3Z" fill="#ebbe74"/>`);
+  function opening(x,high){
+    const sill=high?136:13,t=high?66:79,mid=sill+t/2;
+    if(high)art('drape',x,mid,58,56,68,drape);
+    const frame=arch(28,t,26,t,24);
+    art('glazing',x,mid,66,56,t,`<linearGradient id="glass" x1=".1" y1="0" x2=".55" y2="1"><stop stop-color="#1a151a" stop-opacity=".63"/><stop offset=".46" stop-color="#4f2f1d" stop-opacity=".1"/><stop offset=".47" stop-color="#fcfaff" stop-opacity=".14"/><stop offset=".68" stop-color="#fae8ce" stop-opacity=".14"/><stop offset=".69" stop-color="#611d0b" stop-opacity=".08"/></linearGradient>
+      <path d="${frame}" stroke="#49292a" stroke-width="4.8" fill="url(#glass)"/><path d="M3 25H53M3 ${t-4}H53${high?(x===0?'M15 24v41M41 24v41':'M28 24v41'):'M11 24v52M45 24v52'}" fill="none" stroke="#59302a" stroke-width="2"/>
+      <g fill="none" stroke="#dfa55e" stroke-width=".95"><path d="M4 24H52M7 12 28 24 49 12M17 4 28 24 39 4M28 1V24M16 24a12 12 0 0 1 24 0"/></g>`);
+    const r=arch(32,t+3,28.5,t+1,26);
+    const edge=`<path d="${r}" stroke="#85603e" stroke-width="6" fill="none"/><path d="${r}" stroke="#f8e5bc" stroke-width="4.7" fill="none"/><path d="${r}" stroke="#d5ae7d" stroke-width="1" fill="none"/><path d="M1 28h9M54 28h9" stroke="#ebc187" stroke-width="4"/>`;
+    art('relief',x,mid+1,72.3,64,t+6,edge);
+    for(const s of sides)flat('jamb',x+s*25.5,sill+(t-23)/2,69,8,t-23,'rotateY(90deg)');
+    block('sill',x,sill-1,74,63,4,13);
+    art('key-stone',x,sill+t+1,75,12,11,'<path d="M0 0H12L10 11H2Z" fill="#cd9e64"/><path d="M0 0H11L9 10H2Z" fill="#ffe9bf"/><path d="M3 2h5L7 7H4Z" fill="#e6bf89"/>');
+  }
+  for(const x of [-78,0,78])opening(x,true);
+  for(const s of sides)opening(s*80,false);
+  for(const s of sides){
+    block('plinth',s*80,5,73,80,10,9);
+    for(const [x,h,t] of [[118,53,92],[118,173,81],[39,175,74]]){
+      block('column',s*x,h,73,11,t,9);
+    }
+    block('sill',s*118,7,73,14,14,12);
+  }
+  block('cornice',0,219,0,265,10,157);
+  block('brass',0,225,0,262,3,154);
+  flat('dentils',0,211,74,248,6);
+  block('limestone',0,127,0,256,7,146);
+  block('balcony',0,132,84,246,7,38);
+  // Delicate ironwork on three outer faces, returning to the wall at each end.
+  const filigree=`<pattern id="f" width="20" height="21" patternUnits="userSpaceOnUse">
+  <path d="M1 2V20M19 2V20M10 3C10 9 2 6 2 12Q2 18 7 15Q10 12 6 11M10 3C10 9 18 6 18 12Q18 18 13 15Q10 12 14 11M10 7V20" stroke="#3d2927" stroke-width="1.15" fill="none"/><circle cx="10" cy="7" r="1.7" fill="#d49b51"/></pattern>`;
+  const balustrade=w=>filigree+`<rect width="${w}" height="21" fill="url(#f)"/><path d="M0 2H${w}M0 19H${w}" stroke="#392425" stroke-width="2.3"/><path d="M0 .75H${w}" stroke="#ecc37c"/>`;
+  art('iron',0,146,102,240,21,balustrade(240));
+  for(const s of sides)art('iron',s*120,146,88,27,21,balustrade(27),inn,'rotateY(90deg)');
+  for(const x of [-119,-39,39,119])flat('newel',x,147,103,4,24);
+  block('marque',0,116,83,250,25,32);
+  block('brass',0,103,83,253,3,35);
+  text(flat('sign',0,116,99.55,248,24),'NIGHTCAST');
+  for(const s of sides)art('warm',s*101,116,100.2,25,19,star(12.5,9.5,7)+star(2.5,9.5,2)+star(22.5,9.5,2));
+  // Mansard with interlocking scalloped slate and true returns around the corner.
+  const tiles=`<linearGradient id="tile" x2="0" y2="1"><stop stop-color="#332a37"/><stop offset="1" stop-color="#806071"/></linearGradient>
+  <pattern id="slate" width="12" height="14" patternUnits="userSpaceOnUse"><rect width="12" height="14" fill="#443342"/>
+   <path d="M0 -1H12V3Q6 10 0 3ZM-6 6H6V10Q0 17-6 10ZM6 6H18V10Q12 17 6 10Z" fill="url(#tile)" stroke="#352a35" stroke-width=".65"/>
+   <path d="M1 3Q6 8 11 3M-5 10Q0 15 5 10M7 10Q12 15 17 10" stroke="#97717b" fill="none" stroke-width=".7"/></pattern>`;
+  for(const turn of [0,90,180,-90]){
+    const side=turn%180!==0,b=addElevation(inn,turn),w=side?156:264;
+    art('slate',0,248,side?119.5:65.5,w,49,tiles+`<rect width="${w}" height="49" fill="url(#slate)"/><path d="M1 49L26 0H${w-26}L${w-1} 49" stroke="#a07763" stroke-width="3" fill="none"/>`,b,'rotateX(30.76deg)');
+    if(turn===0)continue;
+    const z=side?125:70;
+    const trim=`<path d="${arch(19,56,16,52)}" fill="#573837" stroke="#fce1ad" stroke-width="4"/>
+    <path d="M6 22a13 13 0 0 1 26 0V53H6Z" fill="#f1c58a"/><path d="M6 22h26M19 8V53M6 37H32" stroke="#674130" stroke-width="2"/>
+    <path d="M6 22a13 13 0 0 1 26 0V25L11 53H6Z" opacity=".26" fill="#96685c"/><path d="M6 22Q12 34 9 53H6ZM32 22Q26 34 29 53H32Z" fill="#823e35"/>`;
+    if(!side)text(flat('back-title',0,192,z+1,204,23,'',b),'MIDNIGHT INN');
+    for(const x of side?[-32,32]:[-84,-29,29,84]){
+      for(const y of (side||Math.abs(x)>60)?[53,side?170:149]:[149]){
+        art('sideglass',x,y,z+1,38,58,trim,b);
+        block('sill',x,y-28,z+3.5,40,3,9,b);
+        art('iron',x,y-20,z+8,39,15,'<g transform="scale(1 .7)">'+balustrade(39)+'</g>',b);
+      }
+    }
+    if(side){
+      flat('downpipe',59,104,127,4,210,'',b);
+      flat('side-stone',-62,107,126,15,214,'',b);
+    }else flat('backdoor',0,38,71,46,76,'',b);
+  }
+  block('roof-cap',0,269,0,217,5,110);
+  for(const s of sides){
+    block('brick',s*86,273,-32,22,37,19);
+    block('cornice',s*86,292,-32,26,5,23);
+    block('flue',s*86,298,-32,16,8,14);
+    // Projecting dormers with an arched pair of windows.
+    block('casing',s*78,241,68,35,29,25);
+    art('small-window',s*78,244,81,38,36,`<path d="M1 35V18a18 17 0 0 1 36 0v17" fill="#572c30" stroke="url(#g)" stroke-width="2"/>
+      <path d="M6 33V18a13 12 0 0 1 26 0v15Z" fill="#f6d197" stroke="#a07647" stroke-width="2"/>
+      <path d="M7 33V17a12 11 0 0 1 24 0V18Z" fill="#79523d" opacity=".45"/>
+      <path d="M19 6V33M6 18H32M11 10 19 18 27 10" stroke="#694332" fill="none" stroke-width="1.6"/>`);
+    block('sill',s*78,228,78,41,3,14);
+    block('copper',s*78,258,70,40,4,28);
+    block('casing',s*78,261,69,34,3,24);
+  }
+  // The clock is a cylindrical drum, with a separate hand and rim.
+  block('casing',0,242,69,53,31,36);
+  for(let i=0;i<18;i++){
+    const a=i*Math.PI/9;
+    flat('clock-band',27.1*Math.sin(a),257+27.1*Math.cos(a),74,9.8,34,'rotateZ('+(20*i)+'deg) rotateX(90deg)');
+  }
+  art('drum',0,257,57,56,56,'<circle cx="28" cy="28" r="27.8" fill="#754431" stroke="#e2ae69" stroke-width="1.4"/><circle cx="28" cy="28" r="22" fill="#63332b"/>');
+  const ticks=repeat(60,i=>'<path d="M0 -19v'+(i%5?1.2:2.4)+'" transform="rotate('+6*i+')" stroke="#65402f" stroke-width="'+(i%5 ? .42 : 1.33)+'"/>');
+  art('clock',0,257,91.4,57,57,`<circle cx="28.5" cy="28.5" r="28" fill="url(#g)" stroke="#5c3222"/><circle cx="28.5" cy="28.5" r="24.3" fill="#603426" stroke="#fff0af" stroke-width="1"/>
+    <circle cx="28.5" cy="28.5" r="21.9" fill="#fff0c1" stroke="#d69b51" stroke-width="2"/>
+    <g transform="translate(28.5 28.5)">${ticks}<circle r="14.6" fill="none" stroke="#cb9459" stroke-width=".55"/>
+    <g fill="#5c3426" text-anchor="middle" font-family="serif" font-size="5" font-weight="bold"><text y="-9">XII</text><text x="11" y="2">III</text><text y="13">VI</text><text x="-11" y="2">IX</text></g>
+    <path d="M-1 1 0-12 1 1Z" fill="#39242d" stroke="#39242d" stroke-width=".6"/></g>`);
+  art('hand',0,257,91.7,56,56,'<path d="M28 28l-7.6-13.1" stroke="#512331" stroke-linecap="round" stroke-width="1.9"/><circle cx="28" cy="28" r="2.2" fill="url(#g)" stroke="#5b301b" stroke-width=".8"/>');
+  block('brass',0,286,75,3,18,4);
+  art('moon',0,298,78,22,22,'<path d="M13 1.5A10 10 0 1 0 20 15.7A9.6 9.6 0 0 1 13 1.5" fill="#efb764" stroke="#b37640" stroke-width=".6"/>'+star(17,9,5));
+  // Entry bay extends behind the door, under the cast-brass porte cochère.
+  flat('carpet',0,6,48,71,52,'rotateX(90deg)');
+  flat('foyer',0,48,25,80,90);
+  for(const s of sides)flat('vestibule',s*33,47,48,47,84,'rotateY(90deg)');
+  for(const z of [33,48,64])art('corridor',0,46,z,64,80,`<path d="M4 80V30a28 26 0 0 1 56 0v50" stroke="#d39854" stroke-opacity=".74" stroke-width="2" fill="none"/>`);
+  const key=flat('token',0,42,65.8,49,68);
+  key.innerHTML=`<svg viewBox="0 0 49 68" width="49" height="68"><defs><linearGradient id="ncMetal" x2="1" y2=".3"><stop stop-color="#c17b35"/><stop offset=".41" stop-color="#fff4b9"/><stop offset=".7" stop-color="#ffc961"/><stop offset="1" stop-color="#b77535"/></linearGradient></defs>
+    <g stroke="url(#ncMetal)" stroke-width="2" fill="none"><path d="M24 0V10"/><path d="M12 13 24 6 36 13 33 31H15Z" fill="#872834"/><path d="M24 31v4m0 13v16m1-3h7m-7-4h4m-4-5h4" stroke-width="3.6"/><circle cx="24" cy="41" r="6" stroke-width="3"/></g>
+    <text x="24" y="25" fill="#fff1be" font-size="15" text-anchor="middle" font-family="Georgia,serif">13</text></svg>`;
+  for(const s of sides){
+    const leaf=flat('door-panel',s*15.5,40,75,31,68);
+    leaf.style.transform+=' rotateY(var(--swing,0deg))';
+    leaf.style.setProperty('--open-angle',s*77+'deg');leaf.style.transformOrigin=s<0?'0 50%':'100% 50%';
+    leaf.innerHTML='<i></i><b style="'+(s<0?'right':'left')+':1px"></b>';
+    block('brass',s*33.4,47,73,4.5,84,10);
+  }
+  flat('plate',0,82,75,63,16);
+  block('step',0,3,88,91,6,33);
+  block('step',0,1.5,111,99,3,13);
+  for(const [z,y,d] of [[88,6.4,33],[111,3.5,13],[135,1.55,35]])ground(inn,'inn-runner',0,z,49,d,-y);
+  flat('mat-edge',0,4.8,104.8,49,3.2);flat('mat-edge',0,2,118,49,2.8);
+  ground(inn,'inn-canopy-shadow',3,107,124,67,-.95);
+  block('awning',0,97,100,110,6,58);
+  block('copper',0,99,128,113,2,4);
+  block('marque',0,93,127,110,8,5);
+  flat('bulbs',0,93,130,106,6);
+  text(flat('medallion',0,93,131,17,13),'13');
+  const lamp=`<ellipse cx="12" cy="18" rx="12" ry="15" fill="url(#l)"/><path d="M12 0V6M6 10 12 3 18 10ZM7 23H17L12 28Z" fill="#3d2721" stroke="#7f4a2e"/>
+  <path d="M6 10H18L16 23H8Z" fill="#ffdf89" stroke="#3d2624" stroke-width="1.4"/><path d="M9 10 10 23M15 10 14 23" stroke="#9c642b"/><path d="M5 10H19M8 24H16" stroke="url(#g)" stroke-width="1.8"/>`;
+  for(const s of sides){
+    block('brass',s*49,49,121,4.6,90,5);
+    block('pillar-foot',s*49,10,121,9,20,10);
+    block('brass',s*49,86,121,9,9,10);
+    flat('pillar',s*49,49,124,6,65);
+    art('lantern',s*40,74,100,22,30,lamp);
+    art('bracket',s*38,80,122,22,21,'<path d="'+(s<0?'M0 21Q3 0 22 1M9 6A3 3 0 1 0 4 9':'M22 21Q19 0 0 1M13 6A3 3 0 1 1 18 9')+'" stroke="url(#g)" fill="none" stroke-width="1.8"/>');
+  }
+  const button=document.createElement('button');
+  button.type='button';button.id='midnight';button.className='inn-door';button.disabled=true;inn.append(button);
+  // Small planted ledges reach over the railing, with a deeper layer behind it.
+  let seed=137;
+  const random=()=>((seed=seed*16807%2147483647)/2147483647);
+  const range=(a,b)=>Math.round(a+(b-a)*random());
+  const leaves=['#2b4534','#4d6038','#69833e','#96a44f','#779345','#a3af5a'];
+  const leaf=(x,y,i,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.7}" transform="rotate(${range(-70,70)} ${x} ${y})" fill="${leaves[i]}"/>`;
+  const blossoms=()=>repeat(14,i=>{
+    const x=range(5,54),y=range(5,13),c=['#a33645','#e77868','#ffdfb6','#c54456'][i%4];
+    return `<circle cx="${x}" cy="${y}" r="2.3" fill="${c}"/><circle cx="${x+1}" cy="${y-1}" r="1.3" fill="#ffcb99"/>`
+  });
+  for(const s of sides){
+    block('planter',s*87,146,101,48,10,11);
+    art('flowers',s*87,149,108,60,32,
+      repeat(66,i=>leaf(range(4,55),range(5,15),range(0,5),range(2,5)))+
+      repeat(3,i=>repeat(5-i,j=>leaf(10+20*i+range(-3,3),14+j*3,range(2,5),3)))+blossoms());
+  }
+  ground(inn,'footprint',-83,111,73,40,-1.25);
+  block('urn',-85,10,111,26,20,24);
+  block('brass',-85,20,111,29,3,26);
+  const hedge=()=>repeat(115,i=>{
+    const a=i*2.4,r=16*Math.sqrt(i/115),x=Math.round(20+r*Math.cos(a)),y=Math.round(21+r*Math.sin(a));
+    return leaf(x,y,Math.max(0,Math.min(5,Math.round(5-y/10-x/13+random()*2))),range(2,4))
+  });
+  flat('trunk',-85,28,111,5,23);
+  for(const a of [90,0,-45,45])art('topiary',-85,50,111,40,46,hedge(),inn,'rotateY('+a+'deg)');
+  block('planter',-105,6,99,18,12,18);
+  art('flowers',-105,14,109,60,32,repeat(42,i=>leaf(range(18,40),range(5,14),range(1,5),4))+`<g transform="translate(15 3) scale(.5)">${blossoms()}</g>`);
+  // Luggage trolley, both hoops visible in profile. Axles touch the pavement.
+  ground(inn,'footprint',85,123,77,36,-1.45);
+  block('cart',85,10,120,47,5,21);
+  const hoop=`<path d="M5 66V27A20 20 0 0 1 45 27V66M25 7V3" fill="none" stroke="#824723" stroke-width="3.5"/><path d="M5 66V27A20 20 0 0 1 45 27V66" stroke="url(#g)" stroke-width="2.75" fill="none"/><circle cx="25" cy="4" r="3.5" fill="url(#g)"/>`;
+  for(const z of [111,129]){
+    art('hoop',85,45,z,50,68,hoop);
+    for(const s of sides)art('wheel',85+s*17,4.4,z,10,10,'<circle cx="5" cy="5" r="4.6" fill="#3b2720"/><circle cx="5" cy="5" r="2.5" fill="url(#g)"/>');
+  }
+  block('case',85,21,120,33,17,17);block('case leather',84,36,120,27,13,15);
+  art('handle',84,45,120,13,7,'<path d="M1 7V2H12V7" stroke="#4b2a1f" stroke-width="2.4" fill="none"/>');
+  inn.classList.add('sculpted');
 }

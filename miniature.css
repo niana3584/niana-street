@@ -448,3 +448,114 @@ body.evening #world .film:not(.marquee-on) .marquee>.plane-front{filter:brightne
  .evening #world .light-halo,.evening #world .lantern-pane>i,.evening #world .pavement-light{transition-delay:1s}
  .evening #world .lamp-apron,.evening #world .road-glimmer{transition-delay:1.19s}
 }
+
+/* Midnight Inn · finishes, joinery and pools of light. The original .face remains clickable. */
+#world .building.nightcast.sculpted .face{background:none;box-shadow:none;border:0}
+#world .nightcast :is(.side,.rear){background-image:var(--grain),linear-gradient(#67412c99,transparent 12%,transparent 40%,#69473066 44%,transparent 57%,#78483522),repeating-linear-gradient(transparent 0 11px,#8f603866 11px 12px,#ffe1ae55 12px 13px)}
+#world .nightcast .detail{background-repeat:no-repeat}
+.inn-limestone,.inn-step,.inn-sill{--material:linear-gradient(#fff1ca,#ddbf90 43%,#b9966f 82%,#8b664c)}
+.inn-brass,.inn-cart{--material:linear-gradient(96deg,#925226,#ffd994 35%,#c58a50 68%,#855126 93%,#c39158)}
+.inn-column{--material:linear-gradient(90deg,#a1815e,#fcecca 10%,#d6b795 20%,#fae8c2 25%,#e7c89f 69%,#c9996b 80%,#ffe9c4 86%,#ad8157)}
+.inn-column>.plane-front{border-block:5px double #c49a68;box-shadow:inset 0 3px 4px #60321070,2px 3px 4px #4528126b}
+.inn-cornice,.inn-balcony{--material:linear-gradient(#f4dbad,#fff1cd 24%,#c69e74 31%,#ac7758 37%,#fce4ac 44%,#e7c38e 73%,#bd865d 77%,#845537 100%)}
+.inn-balcony>.plane-top,.inn-cornice>.plane-top{background:#e1c294}
+.inn-dentils{background:repeating-linear-gradient(90deg,#f9dfa9 0 4px,#cb9f6a 4px 6px,#946a47 6px 9px);box-shadow:0 2px 4px #623b2088}
+.inn-downpipe,.inn-pillar{background:linear-gradient(90deg,#6f4127,#e4a351 17%,#fff1b5 34%,#cf8745 45%,#6e3b24 78%,#d6af67);box-shadow:1px 2px 3px #65352859}
+.inn-pillar-foot{--material:linear-gradient(#8c552e,#e7aa5b 9%,#663426 12%,#321d24 21%,#65352b 76%,#f1b761 79%,#7f4827 89%,#39201c)}
+.inn-side-stone{background:repeating-linear-gradient(#e3bc8f 0 9px,#ac7d53 9px 11px,#ffe5b9 11px 12px)}
+.inn-plinth,.inn-counter,.inn-planter,.inn-urn{--material:linear-gradient(#78432a,#bd7b42 10%,#693035 16%,#402022 26%,#833632 75%,#3b1e24 85%,#bc8445 93%,#512f21)}
+.inn-walnut{--material:linear-gradient(90deg,#371f21,#8f4f32,#481d1e)}
+.inn-counter .plane-front{border:2px solid #795738;box-shadow:inset 0 0 0 1px #f3c77d}
+.inn-partition,.inn-vestibule{background:repeating-linear-gradient(90deg,#713531 0 13px,#b17447 13px 14px,#442124 14px 17px);box-shadow:inset 0 0 12px #2b091be6}
+.inn-carpet{background:linear-gradient(90deg,#633c24 0 40%,#a43a39 40% 60%,#6e3925 60%);box-shadow:inset 0 0 8px #190911b8}
+.inn-ceiling{background:#54232a}
+.inn-jamb{background:linear-gradient(90deg,#77452c,#b47c52)}
+.inn-key-stone,.inn-relief,.inn-sideglass{filter:drop-shadow(2px 3px 1.7px #6539198c)}
+.inn-iron{filter:drop-shadow(.3px 1px .7px #4f361769)}
+.inn-newel{background:linear-gradient(90deg,#241b19,#8e6240 48%,#3b2521);border-block:2px solid #a07443}
+.inn-planter>.plane-top,.inn-urn>.plane-top{background:#342619}
+.inn-flowers,.inn-topiary{filter:drop-shadow(1px 2px 1.5px #35271a61)}
+.inn-trunk{background:linear-gradient(90deg,#aa7a41,#412715)}
+.inn-brick{--material:repeating-linear-gradient(#9d5a42 0 5px,#e2b58a 5px 6px,#9d624c 6px 10px,#763f31 10px 11px)}
+.inn-flue{--material:linear-gradient(90deg,#4d2d26,#aa6644 27%,#612c24)}
+.inn-flue>.plane-top{background:#2f2025;border:2px solid #a3775b}
+.inn-roof-cap{--material:#46313c}
+#world .inn-roof-cap>.plane-top{background:var(--grain),repeating-linear-gradient(90deg,#645161 0 17px,#392d38 17px 19px,#816977 19px 20px);box-shadow:inset 0 0 5px #332135}
+#world .inn-slate{clip-path:polygon(25px 0,calc(100% - 25px) 0,100% 100%,0 100%);backface-visibility:hidden;box-shadow:inset 0 3px 5px #2115296e}
+.inn-casing,.inn-marque{--material:linear-gradient(90deg,#451a23,#81313a 25%,#6e2432 72%,#43121f)}
+.inn-copper{--material:linear-gradient(#624239,#f6ca76 28%,#a46835 71%,#683625)}
+.inn-clock-band{background:linear-gradient(#835131,#583228 9%,#95603b 75%,#d69553 92%,#633419)}
+.inn-clock,.inn-moon,.inn-lantern,.inn-small-window{filter:drop-shadow(1px 2px 1px #3612186e)}
+.inn-hand{transform-origin:center;transition:rotate .78s cubic-bezier(.2,.88,.39,1.12)}
+.welcoming .inn-hand{rotate:0 0 1 30deg}
+.inn-sign,.inn-back-title,.inn-plate{
+ color:#ffedbd;display:grid;place-items:center;backface-visibility:hidden;
+ font:bold 17px/1 Georgia,serif;letter-spacing:3.9px;text-shadow:0 1px #a15b38,0 2px #471721,1px 2px 2px #310819;
+ background:linear-gradient(#521522,#8a3142 28%,#702434 65%,#44131e);
+ border:1px solid #ddb06e;box-shadow:inset 0 0 0 1.7px #621e29,inset 0 0 0 2.45px #f3cf89;
+}
+.inn-back-title{font-size:12px}
+.inn-plate{box-shadow:inset 0 4px 4px #360d11ab}
+.inn-medallion{display:grid;place-items:center;background:linear-gradient(115deg,#bc7941,#fff0b4 40%,#d39552);box-shadow:0 1px 2px #331111ac,inset 0 0 0 1px #855623;color:#591625;border-radius:48%;font:700 10px Georgia;backface-visibility:hidden}
+.inn-jewel{filter:drop-shadow(0 0 5px #ffbf605c)}
+#world .nightcast .inn-sideglass{backface-visibility:hidden}
+.inn-step>.plane-top{background:#efdfba}
+.inn-foyer{border:3px solid #8b4c39}
+.inn-awning{--material:repeating-linear-gradient(90deg,#732537 0 9px,#912d42 9px 17px,#c48355 17px 18px)}
+.inn-awning>.plane-top{box-shadow:inset 0 8px 8px #400e238c,inset 0 0 0 1.4px #daa761}
+#world .nightcast .inn-bulbs{background:radial-gradient(circle,#fff6d0 0 1.1px,#e3a356 1.4px,transparent 2.1px) 0 0 /9.65px 6px repeat-x}
+#world .nightcast .inn-canopy-shadow{background:radial-gradient(ellipse,#4b24169e,transparent 70%)}
+.inn-runner,.inn-mat-edge{background:linear-gradient(90deg,#641524 3%,#f0c27f 3% 5%,#953133 5% 8%,#d18a4a 8% 9%,#8f2630 9% 18%,#ae3941 50%,#8f2630 82% 91%,#d18a4a 91% 92%,#953133 92% 95%,#f0c27f 95% 97%,#641524 97%)}
+.inn-foyer{background:radial-gradient(ellipse,#edb965,#733428 32%,#391b24 60%,#210f16)}
+.inn-door-panel,.inn-backdoor{
+ background:linear-gradient(90deg,#451623,#702334 36%,#642132 74%,#421a24);
+ border:1px solid #451726;box-shadow:inset 0 0 0 2px #874532,inset 0 0 0 3px #ae7948;
+}
+.inn-door-panel{transition:transform .77s cubic-bezier(.19,.76,.24,1)}
+.inn-door-panel i,.inn-door-panel:after{content:"";position:absolute;left:5px;right:5px;bottom:5px;height:14px;background:linear-gradient(120deg,#4d2231,#973745);border:1px solid #ad7e4c;box-shadow:inset 0 2px 3px #1e0c12ae}
+.inn-door-panel i{
+ top:5px;height:37px;border-radius:10px 10px 0 0;
+ background:linear-gradient(90deg,transparent 47%,#75411fcf 47% 53%,transparent 53%),linear-gradient(transparent 45%,#734020dc 45% 49%,transparent 49%),linear-gradient(125deg,#5f3926,#e3944d 60%,#ffdf8d 61%,#d7894c);
+}
+.inn-door-panel b{position:absolute;top:32px;width:3px;height:12px;border-radius:2px;background:linear-gradient(90deg,#ac6a35,#ffe38b,#cd7e4a);box-shadow:1px 2px 2px #251214}
+.inn-token{opacity:0;backface-visibility:hidden;transition:opacity .18s}
+.inn-token svg{display:block;transform-origin:50% 0;filter:drop-shadow(1px 1px 2px #270c0e)}
+.inn-door{
+ position:absolute;width:max(70px,var(--inn-target,70px));height:max(92px,var(--inn-target,70px));
+ left:min(-35px,calc(-.5 * var(--inn-target,70px)));bottom:min(4px,calc(50px - .5 * var(--inn-target,70px)));transform:translateZ(79px);
+ background:transparent;color:inherit;cursor:pointer;border:0;padding:0;backface-visibility:hidden;touch-action:manipulation
+}
+.inn-door:disabled{visibility:hidden;pointer-events:none}
+.inn-door:focus-visible{outline:3px solid #ffda7a;outline-offset:3px}
+.inn-case{--material:#863941}
+.inn-case.leather{--material:#b37643}
+.inn-case>.plane-front{border:1.5px solid #4e3527;background:linear-gradient(90deg,transparent 17%,#e3b66b 17% 24%,transparent 24% 76%,#e3b66b 76% 83%,transparent 83%),linear-gradient(transparent 40%,#532f20 40% 48%,transparent 48%),var(--material)}
+.street-page.at-inn #nearAct,.street-page.at-inn #panel :is(#pname,#note){display:none}
+.street-page.at-inn #panel #caseLink{background:#6a2436;color:#fff0d3}
+.at-inn .bench{visibility:hidden}
+#world .nightcast.welcoming .inn-door-panel{--swing:var(--open-angle)}
+#world .nightcast.welcoming .inn-token{opacity:1;transition-delay:.22s}
+.welcoming .inn-token svg{animation:inn-swing 1.6s .2s both}
+@keyframes inn-swing{0%{transform:rotate(-32deg)}35%{transform:rotate(17deg)}61%{transform:rotate(-9deg)}85%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+.evening #world .nightcast :is(.inn-sign,.inn-warm,.inn-hand,.inn-medallion,.inn-back-title,.inn-plate,.inn-token,.inn-foyer,.inn-glazing,.inn-corridor){filter:none}
+.evening #world .nightcast :is(.inn-clock,.inn-moon,.inn-lantern,.inn-small-window,.inn-bulbs,.inn-sideglass),.nightcast.welcoming .inn-lantern{filter:drop-shadow(0 0 4px #ffb24aa6) brightness(1.11)}
+.evening #world .nightcast .inn-wall{filter:brightness(.59) saturate(.78)}
+.evening #world .nightcast .inn-warm{filter:brightness(1.23) saturate(1.12)}
+.evening #world .nightcast .inn-glazing{background-color:#ffaf442b;background-blend-mode:screen;border-radius:51% 51% 0 0/35% 35% 0 0;box-shadow:0 0 14px #ff9a326e}
+.evening #world .nightcast :is(.inn-drape,.inn-column,.inn-relief,.inn-flowers,.inn-topiary,.inn-hoop,.inn-bracket,.inn-door-panel){filter:brightness(.77)}
+.evening #world .nightcast .inn-marque>.plane-front:before{display:none}
+#world .nightcast .inn-sign,#world .nightcast .inn-bulbs{transition:color .42s,filter .4s,text-shadow .45s}
+#world .nightcast.welcoming .inn-sign,.evening #world .nightcast .inn-sign{color:#ffedb6;text-shadow:0 0 5px #ffb659,1px 2px 2px #452018}
+.nightcast.welcoming .inn-foyer{box-shadow:0 0 18px #ffca82}
+#world .nightcast.welcoming .window-spill{opacity:1}
+@media(max-width:650px) and (min-height:501px){
+  .street-page:not(.closeview) #viewport .anchor{left:50%;top:56%}
+}
+@media(max-width:365px) and (max-height:610px){
+  .at-inn #viewport #sceneType{font-size:11px}
+}
+@media (hover:hover){
+ #world .nightcast:is(.is-previewed,:hover) .inn-sign{text-shadow:0 0 5px #ffcc70;color:#fff5cc}
+ #world .nightcast:is(.is-previewed,:hover) .inn-bulbs{filter:brightness(1.5) drop-shadow(0 0 4px gold)}
+}
+@media (prefers-reduced-motion:reduce){#world .nightcast :is(.inn-door-panel,.inn-token svg,.inn-hand,.inn-sign,.inn-bulbs){animation:none;transition:none}}

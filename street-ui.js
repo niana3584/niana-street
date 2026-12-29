@@ -5,8 +5,8 @@ const zoomOut=document.getElementById('zoomOut');
 const sceneGuide=document.getElementById('sceneGuide');
 function updateCameraControls(){
  // Free the scene for inspection when the camera leaves its initial framing.
- const turn=(yaw-(active<0?homeYaw:-7))*Math.PI/180;
- const exploring=zoom>1.05||Math.cos(turn)<.975||Math.abs(pitch-(active<0?homePitch:-13))>5;
+ const turn=(yaw-(active<0?homeYaw:active===3?-20:-7))*Math.PI/180;
+ const exploring=zoom>1.05||Math.cos(turn)<.975||Math.abs(pitch-(active<0?homePitch:active===3?-17:-13))>5;
  document.body.classList.toggle('exploring',exploring);
  if(active>=0||pointersInMotion()||zoom!==1||Math.abs(pitch-homePitch)>1||Math.cos(turn)<.999)
   document.body.classList.add('gestures-known');
@@ -22,7 +22,11 @@ function updateStreetGuide(){
 }
 window.addEventListener('streetviewchange',updateStreetGuide);
 const gestureHint=document.getElementById('gestureHint');
-if(matchMedia('(pointer:coarse)').matches)gestureHint.textContent='轻点探索 · 拖动旋转 · 双指缩放';
+const touchStreet=matchMedia('(pointer:coarse)');
+function gestureText(){
+ gestureHint.textContent=touchStreet.matches?'轻点探索 · 拖动旋转 · 双指缩放':'点击建筑 · 拖动旋转 · 滚轮缩放';
+}
+gestureText();touchStreet.addEventListener('change',gestureText);
 document.getElementById('homeMark').onclick=()=>{
  if(simpleRequested)showSimpleView(false);
  overview(true);
@@ -56,11 +60,28 @@ updateCameraControls();updateStreetGuide();
 /* Keep direct case links available if the spatial enhancement cannot start. */
 const browseMode=document.getElementById('browseMode');
 let simpleRequested=false;
+// The four links remain usable even when the optional street photograph fails.
+const retryPhoto=document.createElement('button');
+retryPhoto.textContent='街景图未载入 · 重试 ↻';
+retryPhoto.hidden=true;
+retryPhoto.style.minHeight='44px';
+simpleStreet.after(retryPhoto);
+simpleStreet.addEventListener('error',()=>{
+ simpleStreet.style.display='none';
+ retryPhoto.hidden=false;
+});
+simpleStreet.addEventListener('load',()=>{
+ simpleStreet.style.removeProperty('display');
+ if(document.activeElement===retryPhoto)document.querySelector('.fallback-links a')?.focus({preventScroll:true});
+ retryPhoto.hidden=true;
+});
+retryPhoto.onclick=()=>{simpleStreet.src=document.body.classList.contains('evening')?'assets/street-four-night.webp':dayStreet};
 window.addEventListener('streetviewchange',()=>{
- if(active>=0&&simpleRequested)showSimpleView(false);
+ if(spatial&&active>=0&&simpleRequested)showSimpleView(false);
 });
 function showSimpleView(simple){
  simpleRequested=simple;
+ if(simple)simpleStreet.src=document.body.classList.contains('evening')?'assets/street-four-night.webp':dayStreet;
  if(simple&&active>=0)overview();
  document.body.classList.toggle('simple-view',simple);
  browseMode.querySelector('span').textContent=simple?'探索街区':'简洁浏览';
@@ -71,8 +92,8 @@ function showSimpleView(simple){
 browseMode.onclick=()=>showSimpleView(!simpleRequested);
 function finishStreetSetup(){
  const supportsScene=window.CSS&&CSS.supports('transform-style','preserve-3d');
- const hasScene=world.querySelectorAll('.building').length===3;
- if(supportsScene&&hasScene){
+ const hasScene=world.querySelectorAll('.building').length===shops.length;
+ if(spatial&&supportsScene&&hasScene){
   // Embedded previews can start at zero width. Keep the static links available
   // until layout resolves, then use the real viewport size for the camera.
   let watcher;
@@ -92,10 +113,11 @@ function finishStreetSetup(){
   activate();
  }else{
   document.body.classList.add('simple-view');
+  simpleStreet.src=document.body.classList.contains('evening')?'assets/street-four-night.webp':dayStreet;
   document.querySelectorAll('.view-tools,footer [data-go]').forEach(el=>{el.hidden=true});
  }
  syncUI();
- if(new URL(location.href).searchParams.get('mode')==='read')showSimpleView(true);
+ if(spatial&&new URL(location.href).searchParams.get('mode')==='read')showSimpleView(true);
  const shared=new URL(location.href).searchParams.get('page');
  if(shared&&!sheetTargets().length){
   let dest;try{dest=new URL(shared,location.href)}catch(error){return}
@@ -108,3 +130,31 @@ function finishStreetSetup(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',finishStreetSetup,{once:true});
 else finishStreetSetup();
+
+const poster=document.getElementById('latePoster');
+function allowPoster(){poster.tabIndex=active===1?0:-1}
+allowPoster();addEventListener('streetviewchange',allowPoster);
+
+// One document hint per visit, only after deliberate interest in an entrance.
+// No iframe is created, so a hint never executes a case or awards a stamp.
+if(window.StreetProjects && !navigator.connection?.saveData &&
+   (!navigator.connection?.effectiveType || navigator.connection.effectiveType==='4g') &&
+   (navigator.deviceMemory||4)>=4 && document.createElement('link').relList.supports?.('prefetch')){
+ let timer,prepared=false;
+ function prepare(e){
+  if(prepared||document.hidden||e.pointerType==='touch')return;
+  const link=e.target.closest('a[href]');
+  if(!link||link.origin!==location.origin||link.contains(e.relatedTarget)||!StreetProjects.projects.some(p=>link.pathname.endsWith('/'+p.route)))return;
+  const cancel=()=>clearTimeout(timer);
+  cancel();
+  timer=setTimeout(()=>{
+   if(prepared||document.hidden||!link.isConnected||(!link.matches(':hover,:focus-visible'))||sheetTargets().length)return;
+   const hint=document.createElement('link');
+   hint.rel='prefetch';hint.href=link.href.split('#')[0];hint.fetchPriority='low';
+   prepared=true;document.head.append(hint);
+  },280);
+  link.addEventListener(e.type==='focusin'?'blur':'pointerleave',cancel,{once:true});
+ }
+ document.addEventListener('pointerover',prepare);
+ document.addEventListener('focusin',prepare);
+}

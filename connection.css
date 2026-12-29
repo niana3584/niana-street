@@ -1,0 +1,36 @@
+html:not(.static-opening) .recovery{display:none}
+.static-opening #story:not([data-native-reader]),.static-opening #play{display:none!important}
+.recovery{display:block;width:min(100%,1220px);margin:0 auto;padding:22px 5%;font:15px/1.6 "Microsoft YaHei",sans-serif;color:#412e23;background:#f7f2e8}
+.recovery .still{height:min(61svh,51vw);background:var(--wide) center center/cover no-repeat;max-width:1024px;margin:auto;border:1px solid #82604438}
+.recovery div:last-child{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 28px;padding:1em 0}
+.recovery a,.retryImage{border:none;background:none;color:#803528;font:inherit;text-decoration:underline;text-underline-offset:.4em;padding:8px;cursor:pointer}
+.recovery a:last-child{background:#352b22;color:#fff7df;padding:10px 18px;text-decoration:none}
+body .crossProjects{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto;width:min(88%,1200px);padding:clamp(22px,4vw,64px) 0;border-top:1px solid #96745250;position:relative;font:14px/1.55 'Microsoft YaHei',sans-serif}
+body .crossProjects a{display:block;color:inherit;text-decoration:none;padding:8px 0;min-width:0}
+body .crossProjects a:last-child{text-align:right}
+body .crossProjects strong{display:block;font:550 clamp(17px,1.6vw,27px)/1.6 Georgia,SimSun,serif}
+body .crossProjects small{font-size:12px;color:var(--project);letter-spacing:.05em}
+body .crossProjects a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.27em}
+body .crossProjects a:nth-child(2){font-size:13px;text-decoration:underline;text-underline-offset:.4em}
+body.midnight .crossProjects{background:#281421;color:#ffecd1;padding-inline:6%;width:100%}
+body.midnight .crossProjects small{color:#dfbb88}
+@media(max-width:640px){
+ .recovery .still{height:60svh;max-width:360px;background-image:var(--narrow)}
+ .recovery div:last-child{font-size:14px;gap:6px 16px}
+ .recovery div:last-child span{width:100%;text-align:center}
+}
+@media(prefers-reduced-motion:no-preference){.crossProjects a{transition:transform .2s ease}.crossProjects a:first-child:hover{transform:translateX(-3px)}.crossProjects a:last-child:hover{transform:translateX(3px)}}
+
+#story[data-suspended],#story[data-suspended] *{animation-play-state:paused!important}
+.static-opening #play{display:none!important}
+@media(max-width:640px){.recovery .still{height:min(70svh,155vw);background-position:50% 44%}}
+
+body .next-project[hidden]{display:none!important}
+.static-budget .quote-photo:before{content:"";display:block;aspect-ratio:1980/1230;background:url("assets/zhimu/desk-sales.png") center/contain no-repeat}
+.static-budget .quote-photo #quote-shot,.static-budget .budget,.static-budget .budget-caption{display:none}
+.budgetRead{display:none}
+.static-budget .budgetRead{display:block;line-height:2}
+body.midnight .finishRow{gap:1em}
+
+.static-opening .recovery .still{background-color:#eee6d9}
+@media(max-width:640px){.midnight .recovery .still{background-position:center 41%}}

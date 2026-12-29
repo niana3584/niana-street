@@ -6,7 +6,7 @@
   // The third building keeps its scene ID so existing saved street views work.
   const sceneId = caseId === 'security' ? 'living' : caseId;
   if(window.parent===window && ['cafe','film','security'].includes(caseId)){
-    try{localStorage.setItem('niana.street.postmark.v1.'+sceneId,'1')}catch{}
+    try{sessionStorage.setItem('niana.street.postmark.v1.'+sceneId,'1')}catch{}
   }
   const params = new URLSearchParams(location.search);
   const scene = new URLSearchParams();

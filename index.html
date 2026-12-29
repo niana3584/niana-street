@@ -193,11 +193,12 @@ footer [data-go]:focus-visible{outline-offset:-3px}
 .fortune-slip strong,.fortune-slip small{display:block}.fortune-slip strong{font-size:15px}.fortune-slip small{color:#8b463c;font-size:12px}
 html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.rear){background:var(--front);background:color-mix(in srgb,var(--front) 50%,#283647)}body.evening .side{background:var(--side);background:color-mix(in srgb,var(--side) 37%,#253345)}body.evening .roof{background:var(--top);background:color-mix(in srgb,var(--top) 54%,#37485a)}#resetView{color:#5e584d}body.evening #resetView{color:#d4dce0}@media(max-width:650px){footer nav{gap:6px}footer [data-go]{gap:6px;padding:5px 4px}footer [data-go] img{width:34%;height:36px}}.noscript-banner{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;padding:24px;text-align:center;background:#f6f4ee;color:#443b33;font:16px/1.6 system-ui,sans-serif}</style><link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="street.css"><link rel="stylesheet" href="security-street.css"><link rel="stylesheet" href="round1.css"><link rel="stylesheet" href="miniature.css"><link rel="stylesheet" href="street-edition.css">
 <link rel="stylesheet" href="postmarks.css">
-<body class="portfolio street-page">
+<link rel="stylesheet" href="trip.css"><link rel="stylesheet" href="showtimes.css"><script src="visit.js"></script><body class="portfolio street-page">
 <noscript><style>.street-page .view-tools,.street-page footer,.street-page .heading,#timeOfDay,.street-page .orbit-hint{display:none!important}.street-page #viewport{bottom:0}</style></noscript>
 <header class="masthead">
   <button id="homeMark" aria-label="回到街区全景">Niana<span>.</span></button>
   <nav class="header-links" aria-label="主导航">
+    <button id="tryMap" data-stop="4" aria-haspopup="dialog">互动地图</button>
     <a href="journal-edition.html">作品目录</a>
     <a href="about.html">关于我</a>
     <button id="timeOfDay" aria-pressed="false" aria-label="切换夜景">
@@ -208,6 +209,7 @@ html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.r
   </nav>
 </header>
 <main id="viewport" tabindex="0" aria-label="可探索街区，方向键环绕，加减键缩放，Home 键复位">
+  <div id="skyTrack"><svg aria-hidden="true" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 23Q50 -13 100 23" fill="none" stroke="currentColor" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/></svg><button id="sunDial" role="slider" aria-label="横拖太阳切换时间" aria-valuemin="0" aria-valuemax="100"></button></div>
   <div class="heading">
     <p id="sceneType">肖茵 · 交互与产品设计</p>
     <div class="title-row">
@@ -226,7 +228,7 @@ html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.r
           <circle cx="11" cy="45" r="1.6"/><circle cx="63" cy="53" r="1.6"/>
         </g>
       </svg>
-      <span class="stamp-label">邮戳 <span class="stamp-count">0/3</span></span>
+      <span class="stamp-label">邮戳 <span class="stamp-count">0/4</span></span>
       </button>
     </div>
     <p id="sceneGuide" aria-live="polite"></p>
@@ -239,13 +241,15 @@ html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.r
   </div>
   <section class="street-fallback" aria-label="作品快捷入口">
     <h1>肖茵的街角作品集</h1>
-    <p>交互与产品设计</p><button type="button" id="plainBook" aria-haspopup="dialog" hidden>街区邮戳　<span class="stamp-count">0/3</span></button>
-    <img src="assets/street-fallback.webp" alt="零刻咖啡、如影随心影院和智眸工作室的微缩街景">
+    <p>交互与产品设计</p><button type="button" id="plainBook" aria-haspopup="dialog" hidden>街区邮戳　<span class="stamp-count">0/4</span></button>
+    <img loading="lazy" decoding="async" data-photo="assets/street-four-day.webp" alt="街角的零刻咖啡、如影随心影院、智眸工作室和午夜旅店"><noscript><img loading="lazy" decoding="async" src="assets/street-four-day.webp" alt="街角的零刻咖啡、如影随心影院、智眸工作室和午夜旅店"></noscript>
     <nav class="fallback-links" aria-label="直接阅读案例">
       <a href="coffee-case.html"><b>零刻咖啡</b><span>口味筛选与点单交互</span></a>
       <a href="film-case.html"><b>如影随心</b><span>选片流程与信息架构</span></a>
       <a href="security-case.html"><b>智眸报价</b><span>销售报价与双端协作</span></a>
+      <a href="nightcast-case.html"><b>NightCast 万圣夜行</b><span>多人装扮策划与协作</span></a>
     </nav>
+    <a class="restoreScene" href="index.html">重新加载街景 ↻</a>
   </section>
   <div class="anchor"><div id="lens"><div id="world"></div></div></div>
   <div class="orbit-hint" aria-hidden="true">
@@ -262,7 +266,8 @@ html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.r
   <button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回街区</button>
   <h2 id="pname"></h2><p id="note"></p>
   <button id="action"></button>
-  <a id="caseLink">阅读案例 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <button id="nearAct" aria-haspopup="dialog"></button>
+  <a id="caseLink">进入案例 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </section>
 <footer class="project-index">
   <nav aria-label="街区作品">
@@ -270,28 +275,35 @@ html,body{height:100%;min-height:100vh;overflow:hidden}body.evening :is(.face,.r
       <button data-go="0" aria-label="走近零刻咖啡，口味筛选与点单交互">
         <i aria-hidden="true">01</i><span>零刻咖啡<small>口味筛选与点单交互</small></span>
       </button>
-      <a class="read-now" href="coffee-case.html?from=street" aria-label="直接阅读零刻咖啡案例">读案例<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a class="read-now" href="coffee-case.html?from=street#reading" aria-label="直接阅读零刻咖啡案例">读案例<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
     <div class="project-stop">
       <button data-go="1" aria-label="走近如影随心，选片流程与信息架构">
         <i aria-hidden="true">02</i><span>如影随心<small>选片流程与信息架构</small></span>
       </button>
-      <a class="read-now" href="film-case.html?from=street" aria-label="直接阅读如影随心案例">读案例<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a class="read-now" href="film-case.html?from=street#reading" aria-label="直接阅读如影随心案例">读案例<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
     <div class="project-stop">
       <button data-go="2" aria-label="走近智眸报价，销售报价与双端协作">
         <i aria-hidden="true">03</i><span>智眸报价<small>销售报价与双端协作</small></span>
       </button>
-      <a class="read-now" href="security-case.html?from=street" aria-label="直接阅读智眸报价案例">读案例<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a class="read-now" href="security-case.html?from=street#reading" aria-label="直接阅读智眸报价案例">读案例<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
+    <div class="project-stop encore-stop">
+      <button data-go="3" aria-label="走近午夜旅店，探索 NightCast 万圣夜行">
+        <i aria-hidden="true">04</i><span>万圣夜行<small>NightCast · 多人装扮策划</small></span>
+      </button>
+      <a class="read-now" href="nightcast-case.html?from=street#reading" aria-label="直接阅读万圣夜行案例">读案例<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
   </nav>
 </footer>
-<script>const docs=window.docs={'film-case.html':1,'living-case.html':1,'security-case.html':1,'coffee-case.html':1,'link-coffee.html':1,'journal-edition.html':1,'about.html':1};
+<script>const docs=window.docs={'nightcast-case.html':1,'film-case.html':1,'living-case.html':1,'security-case.html':1,'coffee-case.html':1,'link-coffee.html':1,'journal-edition.html':1,'about.html':1};
 let frames=[];
 let _fallbackState={};
 function appState(){try{return history.state&&typeof history.state==='object'?history.state:_fallbackState}catch(e){return _fallbackState}}
 function safePushState(st,title,url){_fallbackState=st||{};try{history.pushState(st,title,url);return true}catch(e){return false}}
 function safeReplaceState(st,title,url){_fallbackState=st||{};try{history.replaceState(st,title,url)}catch(e){}}
+for(const project of window.StreetProjects?.projects||[])docs[project.route]=1;
 function sheetTargets(){const s=appState().sheetStack;return Array.isArray(s)?s:[]}
 let navigating=false;let sheetTrigger=null;
 function goBack(steps=1){
@@ -303,9 +315,18 @@ function goBack(steps=1){
 function closeSheet(){if(frames.length)goBack()}
 function syncSheets(){
  const wanted=sheetTargets();
- while(frames.length>wanted.length)frames.pop().remove();
- while(frames.length<wanted.length)frames.push(buildSheet(wanted[frames.length]));
- frames.forEach((pane,i)=>{pane.hidden=i!==frames.length-1;pane.inert=pane.hidden});
+ while(frames.length>wanted.length){
+  const pane=frames.pop();pane?.clearTransition?.();pane?.remove();
+ }
+ // Do not stack multiple GPU-heavy project stages during sequential reading.
+ while(frames.length<wanted.length)frames.push(null);
+ wanted.forEach((target,i)=>{
+   const caseAt=value=>value?.split(/[?#]/)[0].endsWith('-case.html');
+   if(caseAt(target)&&caseAt(wanted[i+1])){
+     frames[i]?.clearTransition?.();frames[i]?.remove();frames[i]=null;
+   }else if(!frames[i])frames[i]=buildSheet(target,i);
+ });
+ frames.forEach((pane,i)=>{if(!pane)return;pane.hidden=i!==frames.length-1;pane.inert=pane.hidden});
  const opened=frames.length>0;
  document.body.classList.toggle('reading',opened);
  document.querySelectorAll('body>header,body>main,body>footer,body>#panel,body>#browseMode').forEach(el=>{el.inert=opened});
@@ -320,25 +341,76 @@ function syncUI(){
 window.addEventListener('popstate',event=>{
  _fallbackState=event.state||{};
  navigating=false;
+ if(!sheetTargets().length&&!appState().coffeeMode){
+   if(Number.isInteger(appState().nearShop)&&active!==appState().nearShop)visit(appState().nearShop,true);
+   else if(!location.hash&&active!==-1)overview();
+   else if(spatial&&location.hash){
+     const requested=shops.findIndex(s=>'#'+s.id===location.hash);
+     if(requested>=0&&requested!==active)visit(requested,true);
+   }
+ }
  syncUI();
 });
 function returnToStreet(){
  const steps=sheetTargets().length+(appState().coffeeMode?1:0);
  if(steps>0)goBack(steps);else overview();
 }
-function buildSheet(target){
+// Expand the selected fixture into the reader. The sheet owns navigation throughout.
+function raiseCurtain(pane,frame){
+ if(!pane.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const origin=$('midnight')||$('caseLink');
+ const r=origin.getBoundingClientRect();
+ if(!r.width)return;
+ const start='inset('+r.top+'px '+(innerWidth-r.right)+'px '+(innerHeight-r.bottom)+'px '+r.left+'px)';
+ const reveal=pane.animate([{clipPath:start},{clipPath:'inset(0px 0px 0px 0px)'}],
+    {duration:555,easing:'cubic-bezier(.25,.75,.2,1)'});
+ const dim=document.createElement('div');
+ dim.className='houseDim';pane.before(dim);
+ const fade=dim.animate([{opacity:0},{opacity:.88}],{duration:555});
+ const done=()=>{dim.remove();fade.cancel();reveal.cancel()};
+ reveal.onfinish=done;
+ pane.addEventListener('pointerdown',done,{once:true});
+ frame.addEventListener('load',()=>{
+   frame.contentDocument?.addEventListener('pointerdown',done,{once:true});
+   frame.contentDocument?.addEventListener('keydown',done,{once:true});
+ },{once:true});
+ pane.clearTransition=done;
+}
+function buildSheet(target,depth){
  const u=new URL(target,'https://offline.local/'),name=u.pathname.split('/').pop();
- const pane=document.createElement('section');pane.className='sheet-pane';pane.setAttribute('role','dialog');pane.setAttribute('aria-modal','true');pane.setAttribute('aria-label','阅读作品');pane.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--portfolio-bg)';
+ const pane=document.createElement('section');pane.dataset.target=target;pane.className='sheet-pane';pane.setAttribute('role','dialog');pane.setAttribute('aria-modal','true');pane.setAttribute('aria-label','阅读作品');pane.style.cssText='position:fixed;inset:0;z-index:1000;background:var(--portfolio-bg)';
  const toolbar=document.createElement('div');toolbar.className='sheet-back';
- const back=document.createElement('button');back.type='button';back.textContent=frames.length?'返回上一页':'返回街区';back.onclick=closeSheet;
+ const back=document.createElement('button');back.type='button';back.textContent=depth?'返回上一页':'返回街区';back.onclick=closeSheet;
  const nav=document.createElement('nav');nav.setAttribute('aria-label','阅读导航');
  for(const [href,label] of [['journal-edition.html','作品目录'],['about.html','关于我']]){
   if(name===href)continue;const a=document.createElement('a');a.href=href;a.textContent=label;nav.append(a);
  }
  toolbar.append(back,nav);toolbar.onclick=event=>{const a=event.target.closest('a');if(a&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();openSheet(a.href)}};
  const frame=document.createElement('iframe');frame.style.cssText='border:0;width:100%;height:calc(100% - 44px)';frame.title='作品详情';pane.append(toolbar,frame);document.body.append(pane);
- frame.src=name+u.search+u.hash;
- frame.onload=()=>{let doc=frame.contentDocument;if(!doc)return;doc.body.classList.add('is-embedded');
+ if(name==='nightcast-case.html'){
+   pane.classList.add('midnightPane');
+   frame.title='NightCast 万圣夜行';
+   back.textContent=depth?'返回上一页':active===3?'返回旅店':'返回街区';
+   if(!depth&&active===3&&u.searchParams.get('from')==='street')raiseCurtain(pane,frame);
+ }
+ const resource=name+u.search+u.hash;
+ const rescue=()=>{
+  if(!pane.isConnected||pane.querySelector('.frameHelp'))return;
+  const help=document.createElement('div');help.className='frameHelp';
+  help.innerHTML='<p>页面暂未载入</p><button type="button">重新加载</button><a>单独打开 ↗</a><button type="button">返回</button>';
+  help.querySelector('a').href=resource;help.querySelector('a').target='_blank';help.querySelector('a').rel='noopener';
+  help.lastElementChild.onclick=closeSheet;
+  help.querySelector('button').onclick=()=>{help.remove();startFrame()};
+  pane.append(help)
+ };
+ let timer;
+ function startFrame(){clearTimeout(timer);timer=setTimeout(rescue,15000);frame.src=resource}
+ const releaseTransition=pane.clearTransition;
+ pane.clearTransition=()=>{clearTimeout(timer);releaseTransition?.()};
+ startFrame();
+ frame.onload=()=>{clearTimeout(timer);let doc=frame.contentDocument;
+  if(!doc?.querySelector('main,header,#story')){rescue();return}
+  pane.querySelector('.frameHelp')?.remove();doc.body.classList.add('is-embedded');
   if(doc.querySelector('main h1'))window.dispatchEvent(new CustomEvent('caseopened',{detail:name}));
   frame.focus({preventScroll:true});
   doc.addEventListener('click',e=>{
@@ -367,9 +439,10 @@ function openSheet(target){
  if(!docs[name])return;
  const stack=sheetTargets();
  if(!stack.length)sheetTrigger=document.activeElement;
- if(stack[stack.length-1]===target)return;
+ if(stack.at(-1)===target)return;
  const dest=new URL(target,location.href);
  const relative=dest.pathname.split('/').pop()+dest.search+dest.hash;
+ if(stack.at(-1)===relative)return;
  const address=new URL(location.href);address.searchParams.set('page',relative);
  const scene=new URL(directory.href,location.href).searchParams;
  if(scene.has('view'))address.searchParams.set('view',scene.get('view'));
@@ -446,13 +519,14 @@ function addElevation(building, angle) {
 }
 
 </script><script src="miniature.js"></script><script>const shops=[
- {name:'零刻 LINK COFFEE',sign:'LINK COFFEE',id:'cafe',x:-287,z:4,h:193,c:['#edd6b3','#b99774','#ddc59e'],note:'柜台上的猫咪签筒，藏着今天的签语。',action:'抽一张签',url:'coffee-case'},
- {name:'如影随心',sign:'CINEMA',id:'film',x:0,z:-14,h:247,c:['#668678','#405e53','#96ab91'],note:'售票窗里留了一张电影票。',action:'翻看票根',url:'film-case'},
- {name:'智眸 · 安防报价工具',sign:'ZHIMU',id:'living',x:287,z:0,h:242,c:['#ebe2d0','#b3ad9e','#dbd6c6'],note:'如何把一句询价变成可核对的报价单？',action:'翻开需求简报',url:'security-case'}
+ {name:'零刻 LINK COFFEE',sign:'LINK COFFEE',id:'cafe',x:-430,z:4,h:193,c:['#edd6b3','#b99774','#ddc59e'],note:'柜台上的猫咪签筒，藏着今天的签语。',action:'抽一张签',url:'coffee-case'},
+ {name:'如影随心',sign:'CINEMA',id:'film',x:-143,z:-14,h:247,c:['#668678','#405e53','#96ab91'],note:'售票窗里留了一张电影票。',action:'翻看票根',url:'film-case'},
+ {name:'智眸 · 安防报价工具',sign:'ZHIMU',id:'living',x:144,z:0,h:242,c:['#ebe2d0','#b3ad9e','#dbd6c6'],note:'如何把一句询价变成可核对的报价单？',action:'打印询价单',url:'security-case'},
+ {name:'午夜旅店 NightCast',sign:'NIGHTCAST',id:'nightcast',x:431,z:-7,h:222,c:['#dfb496','#b08770','#765365'],note:'推开旅店的门，找一找 13 号房的钥匙。',action:'推开双门',url:'nightcast-case'}
 ];
 const $=id=>document.getElementById(id);
 const world=$('world'), lens=$('lens'), viewport=$('viewport');
-const homePitch=-19,homeYaw=-17;
+const homePitch=-20,homeYaw=matchMedia("(max-width:650px)").matches?-10:-13;
 let pitch=homePitch,zoom=1;
 let active=-1,yaw=homeYaw,start=null,dragged=false;
 let wideView={yaw,pitch,zoom};
@@ -467,7 +541,7 @@ function rememberView(){
 shops.forEach((s,i)=>{
  const el=document.createElement('div');el.className='building '+s.id;
  el.style.cssText='--front:'+s.c[0]+';--side:'+s.c[1]+';--top:'+s.c[2]+';--h:'+s.h+'px;transform:translate3d('+s.x+'px,-4px,'+s.z+'px)';
- el.innerHTML='<div class="roof"></div><div class="side"></div><div class="side left"></div><button class="face" aria-label="靠近'+s.name+'"><b>'+s.sign+'</b><span class="glass">'+['<span class="cat">·ω·</span>','ADMIT ONE',''][i]+'</span></button>';
+ el.innerHTML='<div class="roof"></div><div class="side"></div><div class="side left"></div><button class="face" aria-label="靠近'+s.name+'"><b>'+s.sign+'</b><span class="glass">'+['<span class="cat">·ω·</span>','ADMIT ONE','','13'][i]+'</span></button>';
  const rear=document.createElement('button');
  rear.className='rear';rear.tabIndex=-1;rear.textContent=s.sign;
  rear.setAttribute('aria-label','靠近'+s.name);
@@ -476,11 +550,13 @@ shops.forEach((s,i)=>{
  for(const surface of el.querySelectorAll('.side,.roof'))surface.onclick=()=>{if(!dragged && active!==i)visit(i)};
  el.querySelector('.face').onclick=e=>{if(active!==i&&(!dragged||e.detail===0))visit(i)};world.append(el);
 });
-buildStreetModel(world);
+let spatial=false;
+try{if(typeof buildStreetModel==='function'){buildStreetModel(world);spatial=true}}catch{spatial=false}
+if(!spatial)document.body.classList.add('static-street');
 // Draw ground first on compositors that resolve overlapping 3D planes in DOM order.
 const buildings=Array.from(world.querySelectorAll('.building'));
 world.append(...buildings);
-const printBrief=world.querySelector('.print-brief');
+const printBrief=world.querySelector('.print-brief')||document.createElement('button');
 printBrief.onclick=()=>$('action').click();
 const cafe=document.querySelector('.cafe');
 cafe.insertAdjacentHTML('beforeend', `<div class="counter">
@@ -501,11 +577,20 @@ function syncPortal(){
  }
  if(!portal.open)portal.showModal();
  if(!demo.dataset.loaded){demo.dataset.loaded='1';demo.src='link-coffee.html';return}
- const app=demo.contentWindow;
- if(!app.linkCoffeeCatEntry)return;
+ const app=demo.contentDocument&&demo.contentWindow;
+ if(!app?.linkCoffeeCatEntry){
+   demo.hidden=true;
+   if(!portal.querySelector('.portalHelp')){
+     const help=document.createElement('div');help.className='portalHelp';
+     help.innerHTML='<p>原型暂未就绪，可先看本地点单步骤。</p><img src="assets/link-step-order.jpg" alt="点单分类"><button>查看七步流程 →</button>';
+     help.querySelector('button').onclick=()=>openSheet('coffee-case.html#experience');portal.append(help)
+   }
+   return
+ }
+ portal.querySelector('.portalHelp')?.remove();demo.hidden=false;
  if(mode==='fortune' && history.state?.drink){app.linkCoffeeCatEntry.close();app.openDetail(history.state.drink)}
  else if(mode==='fortune'){app.showPage('home');app.linkCoffeeCatEntry.open()}
- else{app.linkCoffeeCatEntry.close();app.showPage('order')}
+ else{app.linkCoffeeCatEntry.close();app.showPage('order');const category=StreetVisit.cats[StreetVisit.get().cat];if(category)app.selectCategory(category.name)}
 }
 let portalTrigger;
 function openPortal(mode,drink=null){
@@ -541,6 +626,9 @@ cinema.insertAdjacentHTML('beforeend', `<div class="box-office">
  <div id="ticket-routes" inert><strong>今晚在哪儿看？</strong>
  <a href="film-case.html?from=street&amp;mode=cinema#watch">去影院<small>院线热映</small></a>
  <a href="film-case.html?from=street&amp;mode=home#watch">在家看<small>经典老片</small></a><button class="refold" aria-label="翻回票根正面">收起</button></div></div>`);
+cinema.insertAdjacentHTML('beforeend','<a href="#nightcast" id="latePoster" aria-label="沿街走到午夜旅店，NightCast 万圣夜行" title="沿街去午夜旅店"><span>✦<b>13</b><em>NightCast</em></span></a>');
+// The cinema keeps a small street poster, but the fourth stop has its own address.
+$('latePoster').onclick=e=>{e.preventDefault();visit(3);$('midnight')?.focus({preventScroll:true})};
 const booth=cinema.querySelector('.box-office'),stub=booth.querySelector('.stub'),routes=$('ticket-routes');
 let ticketStart=null;
 let suppressPointerClick=false;
@@ -598,22 +686,30 @@ function position(){
  // On tall phones crop only the outer pavement. Reserve the title and controls
  // before sizing the model on squat screens. Zoom remains relative to this fit.
  const tablet=w>650&&w<=1000&&h>w;
- const fit=portrait?Math.min(w/980,(h-112)/750)
-                    :Math.min(w/(tablet?1090:1200),h/616,1.72);
+ const fit=portrait?Math.min(w/1440,(h-112)/750)
+                    :Math.min(w/(tablet?1450:1470),h/616,1.72);
  const tilt=(portrait||tablet)&&!s?pitch-5*(pitch+56)/(homePitch+56):pitch;
  const nearSpace=portrait?(window.innerHeight>=681?265:205):135;
- const scale=s?Math.min((portrait?w-32:w*.50)/340,Math.max(110,h-nearSpace)/340,2.25):Math.max(.2,fit);
+ const scale=s?Math.min((portrait?w-32:w*.50)/340,Math.max(110,h-nearSpace)/(active===3?356:340),2.25):Math.max(.2,fit);
  lens.style.transform='scale('+(scale*zoom)+')';
- world.style.transform='rotateX('+ tilt+'deg) rotateY('+yaw+'deg) translate3d('+(s?-s.x:0)+'px,'+(s?(active===1?163:s.h*.5):57)+'px,'+(s?-s.z-70:-56)+'px)';
+ if(s?.id==='nightcast')world.style.setProperty('--inn-target',Math.ceil(53/(scale*zoom))+'px');
+ world.style.transform='rotateX('+ tilt+'deg) rotateY('+yaw+'deg) translate3d('+(s?-s.x:0)+'px,'+(s?(active===1?163:active===3?147:s.h*.5):57)+'px,'+(s?-s.z-(active===3?34:70):-56)+'px)';
  window.dispatchEvent(new CustomEvent('streetcamerachange'));
 }
-function visit(i){document.body.classList.remove('adjust-camera');
- active=i;cafeState(i===0);cinemaState(i===1);const s=shops[i];yaw=360*Math.round((yaw+7)/360)-7;pitch=-13;zoom=1;document.body.classList.add('closeview');
+function visit(i,restore=false){
+ const fromWide=active===-1&&!restore&&!location.hash;
+ document.body.classList.remove('adjust-camera');
+ active=i;cafeState(i===0);cinemaState(i===1);const s=shops[i];const turn=i===3?20:7;yaw=360*Math.round((yaw+turn)/360)-turn;pitch=i===3?-17:-13;zoom=1;document.body.classList.add('closeview');
  $('panel').hidden=false;$('pname').textContent=s.name;$('note').textContent=s.note;$('action').textContent=s.action;
  document.querySelectorAll('[data-go]').forEach(button=>button.setAttribute('aria-current',String(Number(button.dataset.go)===i)));
- $('caseLink').href=s.url+'.html?from=street';safeReplaceState(location.hash==='#'+s.id?appState():null,'','#'+s.id);position();window.dispatchEvent(new CustomEvent('streetviewchange'));
+ $('caseLink').firstChild.nodeValue=i===1?'如影随心 ':'进入案例 ';
+ $('caseLink').href=s.url+'.html?from=street';if(fromWide)safePushState({nearShop:i},'','#'+s.id);
+ else if(!restore)safeReplaceState(Number.isInteger(appState().nearShop)?{nearShop:i}:null,'','#'+s.id);
+ position();window.dispatchEvent(new CustomEvent('streetviewchange'));
 }
-function overview(reset=false){document.body.classList.remove('adjust-camera');active=-1;cafeState(false);cinemaState(false);yaw=reset?360*Math.round((yaw-homeYaw)/360)+homeYaw:wideView.yaw;pitch=reset?homePitch:wideView.pitch;zoom=reset?1:wideView.zoom;document.body.classList.remove('closeview');$('panel').hidden=true;document.querySelectorAll('[data-go]').forEach(button=>button.removeAttribute('aria-current'));safeReplaceState(null,'',location.href.split('#')[0]);position();window.dispatchEvent(new CustomEvent('streetviewchange'))}
+function overview(reset=false){
+ const pop=active>=0&&Number.isInteger(appState().nearShop)&&!sheetTargets().length&&!appState().coffeeMode;
+ document.body.classList.remove('adjust-camera');active=-1;cafeState(false);cinemaState(false);yaw=reset?360*Math.round((yaw-homeYaw)/360)+homeYaw:wideView.yaw;pitch=reset?homePitch:wideView.pitch;zoom=reset?1:wideView.zoom;document.body.classList.remove('closeview');$('panel').hidden=true;document.querySelectorAll('[data-go]').forEach(button=>button.removeAttribute('aria-current'));if(pop)goBack();else safeReplaceState(null,'',location.href.split('#')[0]);position();window.dispatchEvent(new CustomEvent('streetviewchange'))}
 $('back').onclick=()=>{const previous=active;overview();document.querySelector('[data-go="'+previous+'"]')?.focus({preventScroll:true})};
 $('resetView').onclick=()=>overview(true);
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>visit(Number(b.dataset.go)));
@@ -623,28 +719,32 @@ function gap(){
  const [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y);
 }
 viewport.onpointerdown=e=>{
- if(document.body.classList.contains("simple-view")||pointers.size>=2||e.button!==0||e.target.closest('.view-tools,.street-fallback,#stampBook'))return;
+ if(document.body.classList.contains("simple-view")||pointers.size>=2||e.button!==0||e.target.closest('.view-tools,.street-fallback,#stampBook,.showtimes,#latePoster'))return;
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pointers.size===1){start={x:e.clientX,y:e.clientY,yaw,pitch};dragged=false}
  else{initialGap=Math.max(1,gap());initialZoom=zoom;dragged=true;document.body.classList.add('drag')}
 };
+let pendingView;
+function queueView(){
+ if(!pendingView)pendingView=requestAnimationFrame(()=>{pendingView=0;position()})
+}
 viewport.onpointermove=e=>{
  if(!pointers.has(e.pointerId))return;
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pointers.size===2){
   viewport.setPointerCapture(e.pointerId);
-  zoom=Math.max(.75,Math.min(1.65,initialZoom*gap()/initialGap));position();return;
+  zoom=Math.max(.75,Math.min(1.65,initialZoom*gap()/initialGap));queueView();return;
  }
  const dx=e.clientX-start.x,dy=e.clientY-start.y;
  const threshold=e.pointerType==='touch'?10:5;
  if(Math.hypot(dx,dy)<threshold&&!dragged)return;
  dragged=true;viewport.setPointerCapture(e.pointerId);document.body.classList.add('drag');
  yaw=start.yaw+dx*(e.pointerType==='touch' ? .4 : .32);
- pitch=Math.max(-56,Math.min(-4,start.pitch-dy*.16));position();
+ pitch=Math.max(-56,Math.min(-4,start.pitch-dy*.16));queueView();
 };
 viewport.addEventListener('wheel',e=>{
  if(e.target.closest('.street-fallback,.view-tools'))return;
- document.body.classList.add('adjust-camera');e.preventDefault();zoom=Math.max(.75,Math.min(1.65,zoom*Math.exp(-e.deltaY*.001)));position();
+ document.body.classList.add('adjust-camera');e.preventDefault();zoom=Math.max(.75,Math.min(1.65,zoom*Math.exp(-e.deltaY*.001)));queueView();
 },{passive:false});
 function release(e){
  if(!pointers.delete(e.pointerId))return;
@@ -663,9 +763,11 @@ viewport.addEventListener('click',e=>{
  if(backdropTap&&!dragged&&e.target===viewport&&active>=0)overview();
  backdropTap=false;
 });
-window.addEventListener('resize',position);
+let resizeJob;
+window.addEventListener('resize',()=>{if(!resizeJob)resizeJob=requestAnimationFrame(()=>{resizeJob=0;position()})});
 window.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return;
+ if($('tripView'))return;
  if(frames.length){e.preventDefault();closeSheet();return}
  if(document.querySelector('dialog[open]'))return;
  if(document.body.classList.contains('closeview'))$('back').click();
@@ -695,14 +797,14 @@ function updateCaseDestination(event){
 document.addEventListener('click',updateCaseDestination,true);
 document.addEventListener('focusin',updateCaseDestination);
 
-const initial=shops.findIndex(s=>'#'+s.id===location.hash);if(initial>=0)visit(initial);else position();
+const initial=spatial?shops.findIndex(s=>'#'+s.id===location.hash):-1;if(initial>=0)visit(initial,true);else position();
 const near=(params.get('near')||'').split(',').map(Number);
 if(initial>=0&&near.length===3&&near.every(Number.isFinite)&&near[1]>=-56&&near[1]<=-4&&near[2]>=.75&&near[2]<=1.65){
  [yaw,pitch,zoom]=near;position();
 }
 syncUI();
 </script><script>// Small, reversible interactions belong to the physical objects in each shop.
-const catModel = cafe.querySelector('.cat-model');
+const catModel = cafe.querySelector('.cat-model')||document.createElement('span');
 const jarButton = cafe.querySelector('.jar');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let drawTimer;
@@ -737,6 +839,7 @@ jarButton.onclick = () => {
     const choices = fortunes.map((_, index) => index).filter(index => index !== fortuneIndex);
     fortuneIndex = choices[Math.floor(Math.random() * choices.length)];
     const pick = fortunes[fortuneIndex];
+    StreetVisit.pick(pick.id);
     slip.querySelector('.fortune-copy').textContent = pick.note;
     slip.querySelector('strong').textContent = pick.name;
     slip.querySelector('button').setAttribute('aria-label', '查看' + pick.name);
@@ -774,7 +877,7 @@ const brief = document.createElement('dialog');
 brief.className = 'security-brief';
 brief.setAttribute('aria-labelledby', 'brief-title');
 brief.innerHTML = `<button type="button" class="brief-close" aria-label="关闭需求简报">×</button>
- <small>来自工作室的需求简报 / 03</small><h2 id="brief-title">“店里想装监控，<br>先帮我报个价。”</h2>
+ <small>工作室询价单 · 需求简报 / 03</small><h2 id="brief-title">“店里想装监控，<br>先帮我报个价。”</h2>
  <p>销售拿到的是一句话，报价却需要明确点位、录像天数、供电与施工范围。</p>
  <div class="brief-table"><span>点位 <b>8 处</b></span><span>录像 <b>30 天</b></span><span>施工 <b>待确认</b></span></div>
  <ol><li><b>补齐需求</b><span>把口头描述变成可核对的条件</span></li><li><b>核对清单</b><span>确认设备、配套与待核实项目</span></li><li><b>形成报价</b><span>调整预算，再生成客户版本</span></li></ol>
@@ -784,31 +887,62 @@ brief.querySelector('.brief-close').onclick = () => brief.close();
 brief.addEventListener('click', event => {if(event.target === brief){const r=brief.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)brief.close();}});
 brief.querySelector('a').onclick = event => {event.preventDefault();const target=event.currentTarget.href;brief.close();openSheet(target);};
 $('action').onclick = () => {
+  if (active === 3) { setInnOpen(!inn.classList.contains('welcoming')); return; }
   if (active === 0) { jarButton.click(); return; }
   if (active === 1) {
     if(booth.classList.contains('turned'))booth.querySelector('.refold').click();
     else stub.click();
     return;
   }
-  if (active === 2 && !brief.open) {brief.showModal();collectMark('living');}
+  if (active === 2 && !brief.open) {
+    const slot=world.querySelector('.quote-strip');
+    if(!reducedMotion.matches&&slot?.animate){
+      slot.animate([{clipPath:'inset(0 0 94% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:340,easing:'steps(9)'});
+    }
+    brief.showModal();collectMark('living');
+    if(!reducedMotion.matches&&brief.animate)brief.animate([{clipPath:'inset(0 0 94% 0)',opacity:.1},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:390,easing:'cubic-bezier(.22,.72,.2,1)'})
+  }
 };
 
 const timeOfDay = $('timeOfDay');
 const simpleStreet = document.querySelector('.street-fallback img');
-const dayStreet = simpleStreet.src;
+const dayStreet = simpleStreet.dataset.photo;
 timeOfDay.onclick = () => {
   const evening = document.body.classList.toggle('evening');
   timeOfDay.querySelector('span').textContent = evening ? '白天' : '入夜';
   timeOfDay.title = evening ? '切换至白天' : '切换至夜晚';
   timeOfDay.setAttribute('aria-label',timeOfDay.title);
   timeOfDay.setAttribute('aria-pressed', String(evening));
-  simpleStreet.src = evening ? 'assets/street-night.webp' : dayStreet;
+  if(simpleStreet.hasAttribute('src'))simpleStreet.src = evening ? 'assets/street-four-night.webp' : dayStreet;
   cinemaLights = evening;
   updateCinemaLights();
   rememberView();
 };
 if(params.get('night')==='1')timeOfDay.click();
+const inn=world.querySelector('.nightcast'),innDoor=$('midnight');
+function setInnOpen(open) {
+  if(!innDoor)return;
+  inn.classList.toggle('welcoming',open);
+  innDoor.setAttribute('aria-label',open?'用 13 号房钥匙进入 NightCast':'推开午夜旅店的双门');
+  if(active!==3)return;
+  $('action').textContent=open?'合上双门':shops[3].action;
+  $('action').setAttribute('aria-expanded',String(open));
+  $('sceneGuide').textContent=open?'点一下钥匙，和朋友一起挑装扮。':shops[3].note;
+}
+if(innDoor)innDoor.onclick=()=>{
+  if(active!==3)return;
+  if(inn.classList.contains('welcoming'))$('caseLink').click();
+  else setInnOpen(true);
+};
 function updateSceneControls() {
+  const atInn=active===3;
+  document.body.classList.toggle('at-inn',atInn);
+  if(innDoor){
+    innDoor.disabled=!atInn;
+    inn.querySelector('.face').tabIndex=atInn?-1:0;
+    setInnOpen(false);
+    if(!atInn)$('action').removeAttribute('aria-expanded');
+  }
   buildings.forEach((el,i)=>{
     el.classList.toggle('current-shop',active===i);
     el.inert=active>=0 && active!==i;
@@ -831,7 +965,7 @@ updateSceneControls();
 function updateSceneTitle(){
   const title=$('sceneTitle');
   title.textContent=active<0?'街角作品集':shops[active].name;
-  $('sceneType').textContent=active<0?'肖茵 · 交互与产品设计':'0'+(active+1)+'  /  '+document.querySelector('[data-go="'+active+'"] small').textContent;
+  $('sceneType').textContent=active<0?'肖茵 · 交互与产品设计':'0'+(active+1)+'  /  '+document.querySelector('[data-go="'+active+'"] small').textContent.replace(/^NightCast · /,'');
   if(!reducedMotion.matches&&title.animate)title.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:260});
 }
 updateSceneTitle();
@@ -847,9 +981,9 @@ window.addEventListener('streetviewchange',updateSceneTitle);
     <nav id="postStops" aria-label="街区邮戳与案例"></nav>
     <div class="mail-bottom">
       <div><em>Niana.</em><span id="postCount"></span></div>
-      <nav><a href="about.html">关于我</a><a href="mailto:3584632738@qq.com">联系我 ↗</a></nav>
+      <nav><a href="about.html#mail">写明信片 ↗</a><a href="mailto:3584632738@qq.com">联系我 ↗</a></nav>
     </div>
   </div>
 </dialog>
 <div id="markStatus" role="status" aria-live="polite"></div>
-<script src="postmarks.js"></script><script src="street-ui.js"></script></body></html>
+<script src="postmarks.js"></script><script src="street-ui.js"></script><script src="host.js"></script><script src="sun.js"></script></body></html>

@@ -1,0 +1,30 @@
+.intro{gap:6%;grid-template-columns:1.08fr 1fr;padding:clamp(32px,5vw,72px) 0 40px}
+.intro .belief{font:500 clamp(22px,2vw,29px)/1.52 'Songti SC',SimSun,serif;text-wrap:balance}
+.intro .intent{color:#7b422e;margin-bottom:30px}
+.intro h1{margin-bottom:12px}
+.email{margin-top:6px;gap:10px}
+.email a:first-child{padding:0;color:#403d36;background:none;text-decoration:underline}
+#copyStatus{position:absolute}
+.notebook{position:relative;padding:25px 7% 16px 10%;background:#fffdf5;border:1px solid #dcd4c2;border-left:5px solid #704332;box-shadow:2px 3px #eee9da,3px 4px #c7beaa,5px 7px #fffcf2,6px 8px #d9d2c1,7px 14px 24px #52351a13;transform:rotate(1.2deg)}
+.notebook:before{content:"";position:absolute;left:-13px;top:3%;height:94%;width:29px;background:radial-gradient(ellipse 12px 3px at 50% 50%,transparent 65%,#574535 72% 90%,transparent 100%) 0 0/100% 22px}
+.notebook small,.work small{display:block;letter-spacing:.05em;font:13px/1.6 system-ui;color:#795747}
+#markCount{float:right}
+.notebook h2{font-size:clamp(24px,2.25vw,34px);margin:14px 0 2px}
+.notebook img{width:100%;height:clamp(150px,14vw,208px);object-fit:contain;display:block;mix-blend-mode:multiply}
+#entries a{display:flex;gap:9px;align-items:center;min-height:50px;text-decoration:none;border-top:1px solid #ded8cb;font-size:15px;--tint:#974524}
+#entries a:nth-child(2){--tint:#305b50}
+#entries a:last-child{--tint:#335674}
+#entries span{text-align:right;flex:1;font-size:14px;line-height:1.45;color:var(--tint)}
+#entries a:hover span{text-decoration:underline}
+#entries i{font:italic bold 15px Georgia;color:var(--tint);width:32px;line-height:26px;text-align:center}
+#entries .stamped i{border:3px double currentColor;border-radius:50%;transform:rotate(-15deg)}
+.noteFoot{border-top:1px solid #ded8cb;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.noteFoot a{line-height:44px}
+.work b small{margin-top:5px}
+.practice{display:grid;align-items:baseline;grid-template-columns:1fr 2fr;gap:16px;margin:20px 0 0}
+.practice h3{font-size:17px}
+.practice p{margin:0;max-width:none}
+@media(max-width:880px){.intro{grid-template-columns:1fr;gap:32px;max-width:580px;margin:auto}.notebook{transform:none}.practice{display:block}.notebook img{height:185px}}
+@media(max-width:450px){.notebook{padding:18px 12px 6px 21px}.notebook small{font-size:12px}.intro .intent{font-size:14px;margin-bottom:20px}.intro p{font-size:15px}.intro .belief{font-size:22px}.email{gap:6px}.copy{font-size:14px;padding-inline:8px}#entries a{gap:5px;font-size:14px}#entries span{font-size:13px}.notebook img{height:148px}.resume a{display:inline-block;line-height:44px}}
+
+.intro .notebook h2{font-family:"Songti SC",SimSun,serif;font-weight:600;line-height:1.28}

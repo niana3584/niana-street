@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 502" fill="none" stroke="#34546a" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+  <title>门店监控询价示意</title>
+  <desc>门店剖视图，入口摄像机、后墙录像设备、收银台和施工走线。非施工图。</desc>
+  <defs>
+    <pattern id="tiles" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .425 -1 .5 295 191)">
+      <rect width="36" height="36" fill="#f8f6ed" stroke="#c8d3d1" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M0 0V5" stroke-width="1.1" stroke="#9fafb4"/>
+    </pattern>
+    <g id="bottle" fill="#f8f5ea" stroke-width="1">
+      <path d="M0 0v-10l2-3v-4h4v4l2 3V0Z"/>
+      <path d="M1-18h6M1-8h6v4H1z" fill="currentColor" stroke="currentColor"/>
+    </g>
+    <g id="stock">
+      <g color="#849eaa">
+        <use href="#bottle"/><use href="#bottle" x="10"/><use href="#bottle" x="20"/>
+      </g>
+      <path d="M34 0v-15h18V0M43-14V0M57 0v-12h14V0" fill="#e3c7a0"/>
+      <path d="M36-11h4m5 0h4m11 2h7" stroke-width="2"/>
+      <use href="#bottle" x="76" color="#dc7951"/>
+    </g>
+    <g id="wall-shelf">
+      <path fill="#aec3ca" d="M0 0v-93h96V0Z"/>
+      <path d="M0-93h96l14-12H14z" fill="#f8f7ef"/>
+      <path d="M96-93l14-12v93L96 0Z" fill="#829eac"/>
+      <use href="#stock" x="6" y="-68"/><use href="#stock" x="6" y="-41"/>
+      <path d="M8-14v-14h25v14m5 0v-17h27v17m6 0v-14h16v14" fill="#fffdf5"/>
+      <path d="M8-23h25m5-2h27m6 3h16" stroke="#839daa" stroke-width="4"/>
+      <path d="M0-68h96v4H0zM0-41h96v4H0zM0-14h96v5H0zM-2-93H98v5H-2z" fill="#f4efe2"/>
+    </g>
+    <g id="pot">
+      <path d="M-13-24h26L9-4Q0 1-9-4Z" fill="#e6b698"/>
+      <ellipse cy="-24" rx="13" ry="4" fill="#f9f5e8"/>
+      <path d="M0-24q-19-1-21-20Q-7-43 0-24q-9-25-1-36 11 12 3 35 8-24 20-21Q17-28 0-24" fill="#819c91"/>
+      <path d="M2-24Q1-42-10-51q-5 11 12 27Z" fill="#a9b9ab"/>
+    </g>
+    <g id="crate" fill="#e8d6b4">
+      <path d="M0 0v-23l26-13 30 13v23L30 13Z"/>
+      <path d="m0-23 30 13L56-23M30-10v23m-4-25 26-13M4-17l10 4M4-13l7 3"/>
+    </g>
+    <g id="plant">
+      <ellipse cx="0" cy="0" rx="25" ry="8" fill="#c5cdca" stroke="none"/>
+      <use href="#pot"/>
+    </g>
+  </defs>
+  <!-- Axonometric construction lines and raised floor -->
+  <g stroke="#afbdc1" stroke-width=".85" stroke-dasharray="3 5">
+    <path d="M8 155 325 3M666 187 247 9M32 335l346 147M352 490l314-157M295 12v205M60 120v239m558-215v229"/>
+    <path d="M44 343 364 183M322 452l312-156M643 351 279 197M388 470 19 313"/>
+  </g>
+  <path d="m49 325 250-125 344 146-251 126Z" fill="#42637a" opacity=".11" stroke="none"/>
+  <path d="m46 310 249-125 341 145v13L387 468 46 323Z" fill="#c1cfd1"/>
+  <path d="m387 454 249-124v13L387 468Z" fill="#91a8b1"/>
+  <path d="m46 310 249-125 341 145L387 455Z" fill="url(#tiles)"/>
+  <!-- Back wall, glazed shop front and entrance -->
+  <g transform="matrix(1 .425 0 1 295 191)">
+    <path d="M0 0v-146h323V0Z" fill="#e9ede8"/>
+    <path d="M0-146h323l8-7H8Z" fill="#fffdf6"/>
+    <path d="M323-146l8-7V-7l-8 7Z" fill="#b6c7ca"/>
+    <path d="M0-132h323M0-7h323M206-132v125m105-125v125" stroke="#96a9ad"/>
+    <path d="M3-116H83m18 0h78" stroke="#fff" stroke-width="6"/>
+    <text x="266" y="-109" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="2" fill="#34546a" stroke="none">Nº 08</text>
+    <path d="M223-99h80m-80 5h80"/>
+  </g>
+  <g transform="matrix(1 -.5 0 1 60 308.5)">
+    <path d="M0 0v-146h235V0Z" fill="#d5e1e1"/>
+    <path d="M-8-153h235l8 7H0Z" fill="#f8f8ef"/>
+    <path d="M-8-153 0-146V0L-8-7Z" fill="#9db6bf"/>
+    <path d="M10-119h153V-6H10Z" fill="#eff5f2"/>
+    <path d="M15-114h48v97H15zm55 0h36v97H70zm43 0h44v97h-44z" fill="#c2d8dc"/>
+    <path d="m17-48 44-54M17-36l44-54m11 16 31-38m12 58 40-49m-40 60 40-49" stroke="white" stroke-width="3" opacity=".75"/>
+    <path d="M10-98h153v5H10ZM10-25h153v5H10zM64-119v113m46-113v113"/>
+    <path d="M62-72v22m11-22v22" stroke-width="3"/>
+    <path d="M176-117h43v61h-43Z" fill="#f8f5ea"/>
+    <path d="M183-106h29M183-99h20m-20 32h29" stroke-width="2"/>
+    <circle cx="198" cy="-83" r="9" fill="#cc8061"/>
+    <path d="M1-146h166v23H1z" fill="#426277"/>
+    <text x="40" y="-131" text-anchor="middle" fill="#fcf9ef" stroke="none" font-family="Georgia,serif" font-size="10" letter-spacing="1.4">MARKET</text>
+  </g>
+  <!-- Merchandise and stock -->
+  <g transform="matrix(1 .425 0 1 282 207)">
+    <use href="#wall-shelf"/><use href="#wall-shelf" x="97"/>
+  </g>
+  <use href="#crate" x="236" y="230"/>
+  <use href="#crate" x="236" y="205"/>
+  <use href="#pot" x="201" y="241"/>
+  <path d="M91 312 159 278 182 288 114 322Z" fill="url(#hatch)"/>
+  <g transform="matrix(1 .425 0 1 244 331)">
+    <path d="M0 0v-55h126V0z" fill="#bad0d5"/>
+    <path d="M126 0v-55l47-43v55Z" fill="#879faa"/>
+    <path d="M0-55h126l47-43H47Z" fill="#f1e8d8"/>
+    <path d="M10-57h107l34-31H44z" fill="url(#hatch)"/>
+    <use href="#stock" x="5" y="-30"/><use href="#stock" x="28" y="-7"/>
+    <path d="M0-30h126v4H0zM0-7h126v4H0Z" fill="#f8f6ee"/>
+    <use href="#stock" x="17" y="-59"/>
+    <path d="M138-54l23-21v15l-23 21z" fill="#f6f5eb"/>
+  </g>
+  <!-- Recorder, low voltage wiring and service cabinet -->
+  <path d="M145 136 294 61 557 173v57" stroke="#ae5f3b" stroke-width="2.6" stroke-dasharray="5 5"/>
+  <g transform="matrix(1 .425 0 1 518 271)">
+    <path d="M-7-64h80v72H-7Z" fill="#d0d9d6"/>
+    <path d="M-13-64h80v72h-80z" fill="#ebeee8"/>
+    <path d="M-13-64l10-9h80l-10 9Z" fill="white"/>
+    <path d="M67-64l10-9V-1L67 8Z" fill="#a2b8c0"/>
+    <path d="M-6-58h66v17H-6zm0 23h66v15H-6zm0 21h66V2H-6z" fill="#486477"/>
+    <path d="M0-50h24M0-28h24M0-6h24" stroke="#f7f2dd" stroke-width="2.5"/>
+    <path d="M38-50h15m-15 22h15M38-6h15" stroke="#ebaa6e" stroke-width="3.5" stroke-dasharray="1 5"/>
+  </g>
+  <path d="M540 299v27l-56 28" stroke="#ae5f3b" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <use href="#plant" x="578" y="337"/>
+  <!-- Counter and register -->
+  <g transform="matrix(1 -.5 0 1 425 415)">
+    <path d="M0 0v-55h91V0Z" fill="#e6d8bd"/>
+    <path d="M0 0v-55l-39-36v55Z" fill="#b9ab94"/>
+    <path d="M7-47h76v39H7Z" fill="url(#hatch)"/>
+    <path d="M-3-55h97v-6L52-100h-97v6Z" fill="#faf7ed"/>
+    <path d="M-3-55v-6h97m-97 0-42-39"/>
+    <path d="M35-82h22l7 7H42Z" fill="#506d79"/>
+    <path d="M44-79v-16h7v16Z" fill="#f8f8ed"/>
+    <rect x="28" y="-116" rx="2" width="39" height="26" fill="#3d5768"/>
+    <path d="M33-111h29v16H33Z" fill="#e3ece8"/>
+    <path d="M36-107h12m-12 4h21m-21 4h16"/>
+    <path d="M-12-84h19l13 12H1Z" fill="#fff"/>
+  </g>
+  <use href="#plant" x="175" y="345"/>
+  <g stroke="#aa5639">
+    <path d="M155 126 186 257 331 213Z" fill="#da9870" opacity=".19" stroke="none"/>
+    <path d="M155 126 186 257m-31-131 176 87M186 257q75 0 145-44" stroke-dasharray="4 6" opacity=".7"/>
+  </g>
+  <g transform="translate(143 119)">
+    <path d="M-9 6v18l13 5 12-6" stroke-width="4"/>
+    <path d="M-8 0 3-6l29 11v13l-11 6-29-12Z" fill="#fdfbef"/>
+    <path d="M-8 0 21 11l11-6M21 11v13"/>
+    <path d="M23 12 31 8v9l-8 4Z" fill="#334e63"/>
+    <circle cx="27" cy="14" r="1.4" stroke="#e0a676"/>
+  </g>
+  <g stroke-dasharray="2 4" stroke="#41647b">
+    <path d="M156 117V70H91M588 225l42-21v-76M463 396l37 17h82"/>
+  </g>
+  <g stroke="none" fill="#36596c"><circle cx="156" cy="117" r="3"/><circle cx="588" cy="225" r="3"/><circle cx="463" cy="396" r="3"/></g>
+</svg>

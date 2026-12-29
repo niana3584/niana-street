@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170f16"><title>NightCast 万圣夜行 · 午夜旅店与幕后手记 | 肖茵 Niana</title>
+<link rel="stylesheet" href="nightcast.css"><link rel="stylesheet" href="connection.css"><script data-project="nightcast" src="opening.js" onerror="document.documentElement.classList.add('static-opening')"></script></head>
+<body class="midnight">
+<noscript><style>html:not(.static-opening) .recovery{display:block}#play{display:none!important}.recovery a[href*="case.html"]{display:none!important}</style></noscript>
+ <aside class="recovery" aria-label="静态阅读"><div class="still" role="img" aria-label="午夜旅店双人舞台" style="--wide:url('assets/still-nightcast.jpg');--narrow:url('assets/still-nightcast-m.jpg')"></div><div><span>静态预览 · 互动暂不可用</span><a href="index.html">返回街区</a><a href="nightcast-case.html">重新载入</a><a href="#reading">阅读案例 ↓</a></div></aside>
+
+<main>
+<section id="play" data-state="0" aria-label="午夜旅店双人互动演示">
+ <header><a href="index.html#nightcast" class="sig" aria-label="回到午夜旅店">Niana<i>.</i></a><span class="vr"></span><span class="issue">04　午夜旅店</span>
+ <nav><button id="fx" aria-label="开启音效" title="开启音效" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zm14 1 5 5m-5 0 5-5"/></svg></button><button id="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>重演</button><a href="#story">走进幕后 <em>↓</em></a></nav></header>
+ <div id="frame">
+ <div class="copy">
+  <div id="lead" class="page">
+   <div class="kicker"><span>多人节日装扮策划</span></div>
+   <h1><b>NightCast</b><span>万圣夜行</span></h1>
+   <p>今晚，我和小满要演门童和住客。<br>两人预算只有 <strong>60 元</strong>，她还剩 <strong>10 分钟</strong>。</p>
+  </div>
+  <div id="trade" class="page" hidden>
+   <div class="kicker"><span>试排　/　换装预演</span></div>
+   <h2 id="tryTitle">小满赶得上吗？</h2>
+   <p id="tryText">小满的装扮要准备 25 分钟，她只有 10 分钟。<br>试着把她的行李留在前台。</p>
+   <div class="figures" aria-live="polite">
+    <div><span>两人新增开销</span><b id="money">¥82</b><small id="balance">超出 ¥22</small></div>
+    <div><span>小满准备时间</span><b id="time">25 分钟</b><small id="delta">超时 15 分钟</small></div>
+   </div>
+   <div class="propRow" role="group" aria-label="小满的随身道具">
+    <button id="case" aria-pressed="true"><img loading="lazy" src="assets/nc-suitcase.webp" alt="">手提箱</button>
+    <button id="card" aria-pressed="false"><span class="card13">13</span>手写房卡</button>
+   </div>
+  </div>
+  <div id="reply" class="page" hidden>
+   <div class="kicker"><span>试排　/　入住登记</span></div>
+   <h2>两个人都愿意吗？</h2>
+   <p class="short">先确认自己的分工，再登记小满的回复。<br>本次为模拟回执，不向外发送消息。</p>
+   <div class="accept">
+    <button id="me" aria-pressed="false"><span>我 · 红衣门童<small>标准　30 分钟　¥35</small></span><b>本人确认</b></button>
+    <button id="her" aria-haspopup="dialog"><span>小满 · 神秘住客<small>轻装　10 分钟　¥12</small></span><b>代录回复</b></button>
+   </div>
+   <p id="replyStatus" aria-live="polite">还需要 2 人确认。</p>
+  </div>
+  <div class="page" id="end" hidden>
+   <div class="kicker"><span>终幕　午夜合影</span></div>
+   <h2>行李留下，<br>两个人都入戏。</h2>
+   <p>手写的 13 号房卡，刚好配上门童的钥匙。<br>两人预计花费 <strong>47 元</strong>，还剩 <strong>13 元</strong>。</p>
+  </div>
+ </div>
+ <div class="stageCol">
+  <div id="booth">
+   <svg class="crown" viewBox="0 0 600 600" aria-hidden="true">
+    <defs><linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#856037"/><stop offset=".27" stop-color="#c6985b"/><stop offset=".67" stop-color="#f3d29b"/><stop offset="1" stop-color="#9b7040"/></linearGradient>
+     <g id="fin" stroke="url(#gold)" fill="none">
+      <path d="M18 559V166Q18 41 300 41" stroke-width="2"/><path d="M12 556V162Q12 34 300 34"/>
+      <path d="M7 181h17v10H7z M7 503h17v10H7z M6 514h19v42H6z M2 557h25v5H2z M7 172l8-28 8 28z M16 198v299"/>
+      <path d="M18 111V44h88M10 129V36h122M34 78V58h34M17 26v-9h12M6 78V12h84"/>
+      <path d="M34 28q-16 1-17 16-1-15-16-16 15-1 16-15 1 14 17 15" fill="url(#gold)"/>
+      <path d="M77 19h163l15 9M211 13h27m-72 0h30M35 25h193"/>
+      <path d="M70 19l-6-4-6 4 6 4zM147 13l5 4 5-4-5-4z"/>
+      <path d="M113 558h-99M0 566h300M11 574h216M50 581h145"/>
+     </g>
+    </defs><use href="#fin"/><use href="#fin" transform="translate(600) scale(-1 1)"/>
+    <path fill="#25141c" stroke="url(#gold)" stroke-width="1.7" d="M177 39l24-15h49l18-14h64l18 14h49l24 15-24 15h-49l-18 14h-64l-18-14h-49Z"/>
+    <path stroke="url(#gold)" fill="none" d="M196 39h38l13 7m106 0 13-7h38M278 17h44M278 61h44"/>
+    <text x="300" y="46" fill="#f8d79f" letter-spacing="5" font-size="19" font-family="Songti SC,SimSun,serif" text-anchor="middle">午夜旅店</text>
+    <g fill="#d7ae73"><path d="M299 555l7 11-7 11-7-11zM313 566l4-4 4 4-4 4zM277 566l4-4 4 4-4 4z"/></g>
+   </svg>
+   <div id="set">
+    <img fetchpriority="high" id="inn" decoding="async" src="assets/nc-inn.webp" alt="">
+    <div class="beam"></div>
+    <div id="dust"></div>
+    <div class="person a"><img src="assets/nc-porter.webp" alt="戴红帽、身穿酒红色外套，拿着黄铜钥匙的门童"></div>
+    <div class="person b"><img id="old" src="assets/nc-guest.webp" alt="提着棕色手提箱的住客"><img id="new" data-costume="assets/nc-guest-card.webp" alt="拿着手写房卡的住客"></div>
+    <div id="drop" aria-hidden="true"><img src="assets/nc-suitcase.webp" alt=""></div>
+    <div id="night"></div>
+    <div class="wing west"></div><div class="wing east"></div>
+    <div class="flash"></div>
+   </div>
+   <button id="cord" aria-label="拉下或点击 13 号牌，让住客换装" title="向下拉动或点按" hidden><span>13</span><b>↓</b></button>
+   <button id="bell" title="按铃开场" aria-label="按下前台服务铃开场"><img src="assets/nc-bell.webp" alt=""></button>
+   <div id="hint" aria-live="polite">拉下 13 号牌，替小满换装</div>
+   <div class="names"><span>我　·　门童</span><span>小满　·　住客</span></div>
+   <button id="print" hidden aria-label="放大查看合影"><img id="photo" alt="午夜旅店 13 号房纪念合影"></button>
+  </div>
+ </div>
+ <div class="actions">
+  <div id="initial"><button class="gold" id="start">按铃开场<span></span> →</button><span class="aside">约 1 分钟</span></div>
+  <div id="trialActions" hidden><button class="gold" id="swap">试试轻装<span></span> →</button><button class="minor" id="undo">返回开场</button></div>
+  <div id="agreeActions" hidden><button class="gold" id="shoot" disabled>定案合影<span></span> →</button><button class="minor" id="revise">返回试排</button></div>
+  <div id="finishActions" hidden><a id="save" class="gold" download="NightCast-午夜旅店-13.png">保存合影<span></span> ↓</a><button class="minor" id="again">重新试排</button></div>
+ </div>
+ </div>
+ <footer><span>肖茵　/　主导设计</span><a href="#story">打开幕后行李箱 <b>↓</b></a><span>情境演示 · 示例价格</span></footer>
+</section>
+<section id="story" data-native-reader aria-label="NightCast 设计手记">
+ <div id="reading"></div>
+ <nav class="deskNav reading-index" tabindex="-1" aria-label="案例目录">
+  <div class="caseWidth">
+   <a href="#play" class="headBack"><span>↑</span> <b>NightCast</b><small>回剧场</small></a>
+   <div class="jump"><a href="#luggage"><i>01</i> 行李间</a><a href="#desk"><i>02</i> 登记处</a><a href="#archive"><i>03</i> 原型档案</a></div>
+   <a href="#takeaway" class="toNote">设计复盘 ↓</a>
+   <div class="readTrack"></div>
+  </div>
+ </nav>
+ <section id="luggage" class="scene" aria-labelledby="luggageTitle">
+  <div class="caseWidth shape">
+   <div class="labelArt"><span></span> 第一幕　/　道具取舍</div>
+   <h2 id="luggageTitle">只剩 <em>60 元，</em><br>先省哪一笔？</h2>
+   <p class="intro">我和小满共用一笔预算，但可以同时准备。她只剩 10 分钟，怎么让两个人都赶上？</p>
+   <div id="bagArt">
+    <div class="trunkAngle">
+     <div class="castShadow"></div>
+     <div class="trunk">
+      <div class="caseFloor"><div class="lining"></div></div>
+      <div class="sideFront">
+       <i class="strap l"></i><i class="strap r"></i><span class="handle"></span><i class="lock l"></i><i class="lock r"></i><i class="metal c1"></i><i class="metal c2"></i>
+      </div>
+      <div class="endSide edgeL"></div><div class="endSide edgeR"></div>
+      <div class="lid">
+       <div class="lidOut">
+        <div class="stitch"></div><div class="crest">✦<b>NightCast</b><small>M I D N I G H T　 I N N</small></div>
+        <i class="strap l"></i><i class="strap r"></i>
+        <i class="metal c1"></i><i class="metal c2"></i><i class="metal c3"></i><i class="metal c4"></i>
+       </div>
+       <div class="lidIn">
+        <div class="labelPlate"><small>MIDNIGHT　INN</small><em>Room 13</em><span>✧</span></div>
+        <div class="ribbon l"></div><div class="ribbon r"></div><i class="metal c1"></i><i class="metal c2"></i>
+       </div>
+      </div>
+     </div>
+     <div id="floaters" role="group" aria-label="查看道具用途或更换方案">
+      <button data-piece="hat" aria-label="门童帽，改成自制纸帽"><span class="thing"><img loading="lazy" data-prop="assets/nc-cap.webp" alt=""><span class="replace foldHat"><u>✦</u></span></span><b>门童帽 <i>¥20</i></b></button>
+      <button data-piece="key" aria-label="查看钥匙的用途"><span class="thing"><img loading="lazy" data-prop="assets/nc-key.webp" alt=""></span><b>钥匙 <i>¥15</i></b></button>
+      <button data-piece="glasses" aria-label="查看墨镜的用途"><span class="thing"><img loading="lazy" data-prop="assets/nc-glasses.webp" alt=""></span><b>墨镜 <i>¥12</i></b></button>
+      <button data-piece="case" aria-label="手提箱，改成手写房卡"><span class="thing"><img loading="lazy" src="assets/nc-suitcase.webp" alt=""><span class="replace newCard"><u>ROOM</u>13</span></span><b>手提箱 <i>¥35</i></b></button>
+     </div>
+     <div class="hangtag"><span>NO.</span><b>13</b></div>
+    </div>
+    <div class="artFoot"><button id="bagOpen" aria-expanded="true" aria-controls="floaters">合上行李箱　↙</button><span id="propHint" aria-live="polite">点一点道具，试着换装。</span></div>
+   </div>
+   <div class="calc">
+    <div class="variants" role="group" aria-label="对比三个装扮方案">
+     <button data-variant="0" aria-pressed="true">原方案</button>
+     <button data-variant="1" aria-pressed="false">自制门童帽</button>
+     <button data-variant="2" aria-pressed="false">手写房卡</button>
+    </div>
+    <div class="changes" aria-live="polite" aria-atomic="true">
+     <div class="rowFig"><span>两人合计</span><strong id="sumPrice">¥82</strong><i id="overPrice">超出 ¥22</i></div>
+     <div class="rowFig"><span>小满准备时间</span><strong id="sumTime">25 <small>分钟</small></strong><i id="overTime">超时 15 分钟</i></div>
+    </div>
+    <p id="take" aria-live="polite"></p>
+   </div>
+   <div class="bottomNote"><span>01 / 03</span><span>每次只换一件，试完不影响开场选择。</span><a href="#desk">去登记处 ↓</a></div>
+  </div>
+ </section>
+ <section id="desk" class="scene" aria-labelledby="deskTitle">
+  <div class="caseWidth">
+   <div class="desksplit">
+    <div class="labelArt"><span></span> 第二幕　/　成员确认</div>
+    <h2 id="deskTitle">动了谁的分工，<br>就再问<em>谁。</em></h2>
+    <p class="intro">假设两人已同意 47 元的轻装方案。先换个站位，再让小满自备墨镜。谁要重新确认？</p>
+    <div id="photoLab">
+     <div class="stationery">
+      <div class="shadowPaper"></div>
+      <div id="polaroid">
+       <div id="miniStage">
+        <img src="assets/nc-inn.webp" class="room" alt="">
+        <div class="frameLight"></div>
+        <button id="actor0" class="actor" aria-label="门童，拖动或点击交换站位"><img src="assets/nc-porter.webp" alt="门童"></button>
+        <button id="actor1" class="actor" aria-label="小满，拖动或点击交换站位"><img loading="lazy" data-prop="assets/nc-guest-card.webp" alt="轻装住客"></button>
+        <button id="swapSeat" aria-label="交换站位" title="交换站位">⇄</button>
+       </div>
+       <div class="filmText"><i>NightCast</i><span>午夜旅店 <b>·</b> 房间 13</span></div>
+      </div>
+     </div>
+     <div id="stubArea">
+       <button id="mystub" class="stub" aria-label="查看我的分工">
+        <span class="stubtop"><i>01</i> 我　/　门童</span>
+        <span class="stubcost">¥35</span><span class="stubtime">30 分钟</span>
+        <span class="chop">已确认</span>
+       </button>
+       <button id="herstub" class="stub">
+        <span class="stubtop"><i>02</i> 小满　/　住客</span>
+        <span class="stubcost">¥12</span><span class="stubtime">10 分钟</span>
+        <span class="chop">已确认</span>
+       </button>
+     </div>
+    </div>
+    <div class="actionsDesk">
+     <div class="deskRule">
+      <button id="seats"><span>交换站位</span><i>⇄</i></button>
+      <button id="supply"><span>小满自备墨镜</span><i>＋</i></button>
+     </div>
+     <div class="receiptResult" aria-live="polite">
+      <div><span id="sigCount">2 / 2</span><b id="statusTitle">两人都已确认</b><span id="deskTotal">合计 ¥47</span></div>
+      <p id="decision">试着拖动合影中的人物，或按「交换站位」。</p>
+     </div>
+     <div id="stampLine"><button id="stampAct">登记小满的回复 →</button><button id="resetAct">还原</button></div>
+    </div>
+   </div>
+   <div class="bottomNote"><span>02 / 03</span><span>发起人代录回复。两人同意后可冲印合影。</span><a href="#archive">查看原型 ↓</a></div>
+  </div>
+ </section>
+ <section id="archive" class="scene" aria-labelledby="archiveTitle">
+  <div class="caseWidth archiveGrid">
+   <div class="labelArt"><span></span> 第三幕　/　原型档案</div>
+   <h2 id="archiveTitle">哪一步，<br>才算<em>改了方案？</em></h2>
+   <div class="viewBox">
+    <div class="specimen">
+     <button id="zoom" class="device" aria-label="放大产品原图"><img id="evidence" alt=""></button>
+     <button id="loupe" aria-label="拖动放大镜查看原图细节，方向键微调，回车看完整图片"><span id="glass"></span><span class="arm"></span></button>
+    </div>
+    <div class="lookBar"><button id="inspect">重置镜片</button><span>拖动镜片查看细节</span><button id="fullscreen">看原图 ↗</button></div>
+   </div>
+   <div class="archiveNotes">
+    <div class="steps" role="group" aria-label="选择原型图">
+     <button data-step="0" aria-pressed="true">发现冲突</button><button data-step="1">预演</button><button data-step="2">采用</button><button data-step="3">回执</button>
+    </div>
+    <div id="analysis" aria-live="polite"><h3 id="why"></h3><p id="words"></p></div>
+    <div class="navImg"><button id="prev" aria-label="上张原型图">←</button><span id="counter"></span><button id="next">下一张 →</button></div>
+   </div>
+   <div class="bottomNote"><span>03 / 03</span><span>NightCast 6F-5　·　原型运行截图</span><a href="#takeaway">看复盘 ↓</a></div>
+  </div>
+ </section>
+ <section id="takeaway">
+  <div class="caseWidth">
+   <div class="labelArt"><span></span> 设计复盘　/　肖茵</div>
+   <div class="essay">
+    <div class="closingTitle"><h2>把决定留给<br>一起入戏的人。</h2>
+     <div class="checkout" aria-hidden="true"><span>午夜旅店<i>13</i>ROOM KEY</span><img loading="lazy" data-prop="assets/nc-key.webp" alt=""></div></div>
+    <div>
+     <p>我主导了 NightCast 的装扮策划和协作流程设计。两个人能同时准备，却要共用一笔预算。我把钱按组算，把时间分开看，再让大家先预演、后采用。</p>
+     <p>每次换站位都要重签，朋友可能懒得再回。可换了道具还沿用之前的同意，就等于替朋友做了决定。最后我用分工来划界。换站位只改照片，墨镜从购买变成自备，才需要小满再点头。</p>
+     <p>下一步，我想请两位朋友分别说出自己要带什么、花多少钱。临时换一次道具后，再看他们能不能判断谁要重新确认。</p>
+     <small>我负责交互规则与确认状态的设计，AI 辅助产品实现。原型档案展示实际界面。剧场、行李间和登记处是作品集演示，价格和用时为示例，回执不会发送给他人。</small>
+    </div>
+   </div>
+   <div class="finishRow"><a href="index.html" class="sig" aria-label="返回街区">Niana<i>.</i></a><a href="journal-edition.html#4">作品目录</a><a href="#play">回到剧场 ↑</a></div>
+  </div>
+ </section>
+</section>
+<dialog id="record" aria-labelledby="recordWho"><button data-close class="close" aria-label="关闭">×</button><div class="label">入住登记簿　/　模拟回执</div><h3 id="recordWho"></h3><p id="recordHow"></p><div id="recordActions"><button id="stampOK">“没问题，就这样。”</button><button id="stampNo">“我想再简化一点。”</button></div></dialog>
+<dialog id="imprint" aria-label="纪念合影"><button data-close class="close" aria-label="关闭合影">×</button><img id="keepsake" alt="午夜旅店纪念合影"><div><span>13 号房　/　纪念照</span><a id="saveKeepsake" download="NightCast-13.png">保存合影 ↓</a></div></dialog>
+</main>
+<dialog id="answer" aria-label="登记小满的回复">
+ <button data-close class="close" aria-label="关闭">×</button>
+ <div class="label">模拟回执　/　神秘住客</div><h3>小满怎么说？</h3>
+ <p>手写房卡，戴黑框墨镜。费用 12 元，准备 10 分钟。请按她的意愿登记。</p>
+ <button id="yes">“我能赶上，算我一个。”</button><button id="no">“还想再改改。”</button>
+</dialog>
+<dialog id="large" aria-label="查看原图"><button data-close class="close" aria-label="关闭大图">×</button><img id="zoomed" alt=""><button id="naturalSize" aria-pressed="false">原始尺寸 ＋</button></dialog>
+<script src="visit.js"></script>
+<script src="case-reader.js"></script>
+<script src="nightcast.js"></script>
+</body></html>

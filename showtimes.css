@@ -1,0 +1,140 @@
+/* The lobby poster is a shortcut to the inn across the street. */
+#latePoster{
+ color:#ffe0a4;background:radial-gradient(ellipse at 53% -80%,#b74932,transparent 80%),repeating-linear-gradient(95deg,#661629,#460e1f 10%,#581426 14%);
+ box-shadow:inset 0 0 0 1px #a76f39,inset 0 0 0 5px #391224,inset 0 0 0 6px #d69b5b98,1px 3px 5px #3b26172b
+}
+#latePoster{display:grid;position:absolute;left:85px;top:-87.5px;width:32px;height:47px;transform:translateZ(74px);backface-visibility:hidden;pointer-events:auto;
+ align-items:center;text-align:center;font:7px/1 Georgia;text-decoration:none;border:1px solid #dbad6b;box-shadow:inset 0 0 0 2px #5a1426,inset 0 0 0 2.6px #d7a55d}
+#latePoster b{display:block;font:italic 19px/1.05 Georgia;color:#fff0c7}
+#latePoster em{font:italic 5.5px/1.4 Georgia;color:#ffd789}
+.evening #latePoster{box-shadow:inset 0 0 5px #ee882a,0 0 13px #ffc361ab}
+.street-page .midnightPane .sheet-back{color:#efdab1;background:#221219;border-color:#81573b}
+.street-page .midnightPane iframe{background:#190e15}
+.houseDim{position:fixed;inset:0;background:#160c15;z-index:999;pointer-events:none}
+@media(hover:hover){#latePoster:hover{filter:brightness(1.45)}}
+/* Directory frontispiece */
+body.directory-page .stage .fourth{padding:0;background:#29111b;color:#ffe3b0}
+.ncPrint{display:flex;position:absolute;inset:3%;border:1px solid #b88751;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:6%;gap:4%;isolation:isolate;container-type:inline-size}
+.ncPrint:before{content:"";position:absolute;inset:5px;box-shadow:inset 0 0 0 1px #cd974e66;pointer-events:none}
+.ncPrint>span,.ncPrint i{font:clamp(11px,2.2cqw,17px)/1.4 Georgia,SimSun,serif;letter-spacing:.1em}
+.ncPrint strong{font:italic 700 9.4cqw/1 Georgia;letter-spacing:-.05em}
+.ncPrint em{font:500 4cqw/1.35 SimSun;letter-spacing:.24em}
+.ncPrint b{position:absolute;right:4%;height:89%;width:43%;z-index:-1;border-radius:48% 48% 0 0/36% 36% 0 0;box-shadow:0 0 0 1px #bd945b,0 0 0 4px #381721,0 0 0 5px #a67242;
+ background:url(assets/nc-porter.webp) 10% 80% / 42% auto no-repeat,url(assets/nc-guest.webp) 91% 80% / 42% auto no-repeat,url(assets/nc-inn.webp) center/cover}
+@media(max-width:700px){body.directory-page .spread nav button{padding-block:10px}.ncPrint{gap:6%}}
+@media(min-width:701px) and (max-width:1024px){.ncPrint b{height:70%}}
+
+
+.street-page .midnightPane .sheet-back{justify-content:flex-start;gap:clamp(16px,2.5vw,40px)}
+.street-page .midnightPane .sheet-back nav{gap:clamp(14px,2vw,34px)}
+.midnightTools{display:flex;align-items:center;margin-left:auto;gap:15px}
+.street-page .midnightTools button{color:#efcd99;min-width:44px}
+.midnightTools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:600px){
+ .street-page .midnightPane .sheet-back{gap:15px}
+ .midnightPane .sheet-back a[href="about.html"]{display:none}
+ .midnightTools{gap:5px}
+ .street-page .midnightPane .sheet-back :is(button,a){font-size:13px}
+}
+@media(max-width:350px){
+ .midnightTools{gap:0}
+ .street-page .midnightPane .sheet-back{gap:11px}
+}
+
+/* Four programmes, four front doors. */
+body.street-page:not(.street-ready) :is(.anchor,.heading,.orbit-hint,.view-tools,#skyTrack,.project-index,#panel),
+body.street-page.simple-view :is(.heading,.anchor,.project-index,#skyTrack,.orbit-hint,.view-tools,#panel){display:none!important}
+body.street-page:is(.static-street,.simple-view) #viewport,body.street-page:not(.street-ready) #viewport{bottom:0!important;height:auto!important;overflow:auto;touch-action:pan-y}
+body.street-page:not(.street-ready) #viewport .street-fallback,body.street-page.simple-view #viewport .street-fallback{display:flex;position:relative;inset:auto;min-height:100%;height:auto;align-items:center;flex-direction:column;justify-content:center;gap:10px;padding:20px 5vw 70px}
+.street-page .street-fallback img{max-height:37svh;object-fit:contain}
+.street-page #viewport .fallback-links{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px;width:min(100%,840px)}
+.street-page #viewport .fallback-links a{display:flex;align-items:center;gap:12px;justify-content:flex-start;padding:.9em 0;border-block:1px solid var(--rule);min-height:48px}
+.street-page .restoreScene{font-size:14px;padding:12px;display:none}
+.static-street .restoreScene{display:inline-block}
+body.street-page.simple-view #browseMode{bottom:max(8px,var(--safe));background:var(--portfolio-bg);padding-inline:10px}
+.street-page .project-index nav{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr}
+.street-page .project-index .project-stop{padding-inline:clamp(13px,1.43vw,34px)}
+.street-page .project-index .project-stop:first-child{padding-left:0}
+.street-page .project-index .project-stop:last-child{padding-right:0}
+.street-page .project-index [data-go]{gap:clamp(9px,1vw,20px)}
+.street-page .project-index [data-go] small{font-size:clamp(12px,.94vw,15px)}
+.street-page .project-index .encore-stop{--mark:#853145}
+.evening.street-page .project-index .encore-stop{--mark:#ffd18d}
+.encore-stop [data-go] i{color:var(--mark)!important}
+.street-page .project-stop:focus-within [data-go],.street-page .project-stop:hover [data-go]{color:var(--mark)}
+.street-page:not(.closeview) #latePoster{pointer-events:none}
+.street-page:not(.closeview) .film:is(:hover,:focus-within,.is-previewed) #latePoster{filter:brightness(1.27);box-shadow:0 0 10px #efae58}
+#latePoster{transition:filter .32s,box-shadow .32s}
+#latePoster:after{content:"";position:absolute;inset:3px;border:1px solid #ffcf814a;border-radius:45% 45% 0 0;pointer-events:none}
+.evening #latePoster:before{content:"";position:absolute;pointer-events:none;inset:-7px -8px -12px;background:radial-gradient(ellipse at top,#ffc47950,transparent 68%)}
+.street-page.reading #world *,.street-page.simple-view #world *,.street-page:has(#tripView[open]) #world *{animation-play-state:paused!important}
+#postStops{grid-template-columns:repeat(4,minmax(0,1fr))}
+#postStops a:last-child b:before{content:"✧ ";color:#954054}
+#postcard.complete #postTitle{color:#823349}
+#postcard .mail-bottom nav{display:flex;gap:12px}
+.frameHelp,.tripFailure{background:#f7f4ed;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;color:#392f28;text-align:center}
+.frameHelp{position:absolute;inset:56px 0 0;align-content:center}
+.frameHelp p,.tripFailure p{width:100%;font:26px Georgia,SimSun,serif}
+.frameHelp a,.frameHelp button,.tripFailure button,.tripFailure a{font-size:15px;color:#943720;border:none;background:none;cursor:pointer;padding:12px 0}
+@media(min-width:651px) and (max-width:1140px){
+ .street-page .project-index .project-stop{padding-inline:10px}
+ .street-page .project-index [data-go]>span{font-size:17px}
+ .street-page .project-index [data-go] i{font-size:23px}
+ .street-page .project-index .read-now{font-size:13px;align-self:center;margin:0;padding-left:6px}
+ .street-page .project-index .read-now svg{display:none}
+}
+@media(min-width:651px) and (max-width:940px) and (min-height:501px){
+ body.street-page{--index:144px}
+ .street-page .project-index nav{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0 2em}
+ .street-page .project-index .project-stop{border:0;border-bottom:1px solid var(--rule);padding:0}
+ .project-stop+.project-stop:before{display:none}
+ .street-page .project-index [data-go]{min-height:45px}
+ .street-page .project-index [data-go] small{margin-top:1px}
+}
+@media(max-width:650px) and (min-height:501px){
+ body.street-page:not(.closeview){--index:clamp(176px,25svh,248px)}
+ .street-page:not(.closeview) .project-index nav{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}
+ .street-page:not(.closeview) .project-index .project-stop{padding:0;grid-template-columns:minmax(0,1fr) auto}
+ .street-page:not(.closeview) .project-index [data-go]{grid-template-columns:26px auto 1fr;gap:10px}
+ .street-page:not(.closeview) .project-index [data-go]>span{display:contents}
+ .street-page:not(.closeview) .project-index [data-go] small{margin:0;line-height:1.3;white-space:normal}
+ .street-page:not(.closeview) .project-index [data-go] i{font-size:21px}
+ .street-page:not(.closeview) .project-index .read-now{min-height:42px;font-size:13px;align-self:center;margin:0}
+ .street-page.closeview .project-index nav{grid-template-columns:repeat(4,1fr)}
+ .street-page.closeview .project-index .project-stop{padding:0}
+ .street-page.closeview .project-index [data-go]{gap:3px}
+ .street-page.closeview .project-index [data-go] i{font-size:15px}
+ .street-page.closeview .project-index [data-go]>span{font-size:13px}
+}
+@media(max-width:650px){
+ #postStops{grid-template-columns:1fr 1fr;row-gap:12px;padding:12px 0}
+ #postStops svg{width:clamp(62px,10svh,95px)}
+ #postStops b{margin-top:1px}
+ #postcard{max-height:93dvh;overflow:auto}
+ .street-page #viewport .fallback-links{grid-template-columns:1fr}
+ .street-page .street-fallback img{max-height:28svh;max-width:100%}
+}
+@media(max-width:360px){
+ .street-page .project-index [data-go] small,.street-page .project-index .read-now svg,.street-page.closeview .project-index [data-go] i{display:none!important}
+ .street-page .project-index [data-go]>span{font-size:15px}
+}
+@media(max-height:500px){
+ .street-page .project-index .project-stop{padding:0 5px}
+ .street-page .project-index [data-go] small,.street-page .project-index [data-go] i{display:none}
+ .street-page .project-index [data-go]>span{font-size:14px}
+}
+
+
+.street-fallback img:not([src]){display:none!important}
+#world .film #latePoster{isolation:isolate}
+@media(min-width:651px){#tripView.tripMap>.tripStop{overflow:visible}}
+@media(max-width:370px){.street-page #viewport .fallback-links a{font-size:13px;gap:8px;padding:.55em 0}}
+@media(max-height:680px){body.street-page.simple-view #viewport .street-fallback{justify-content:flex-start}}
+
+@media(max-width:360px) and (max-height:640px){
+ #tripView.tripMap{padding:20px}
+ #tripView.tripMap .tripStop{padding:10px 0;font-size:16px}
+ #tripView.tripMap h2{margin-block:8px;font-size:24px}
+ #tripView.tripMap p{margin-block:8px}
+}
+#tripView.tripMap .mapClose{line-height:1;overflow:visible}

@@ -1401,7 +1401,7 @@ function renderDrinkDetail(p=products[state.selectedProduct]){
    ${lpDrinkAdvancedOptions(p,o)}
   </div></details>
  </div>
- <footer class="lp-footer"><div class="lp-footer-copy"><b class="lp-total">¥${unitPrice*state.detailQty}</b><small class="lp-summary">${escapeHTML(selectedSummary)}</small></div><div class="lp-qty" role="group" data-detail-quantity aria-label="${p.kind==='dessert'?'购买份数':'购买杯数'}"><button type="button" data-action="detail-minus" aria-label="减少数量" ${state.detailQty<=1?'disabled':''}>−</button><strong aria-live="polite">${state.detailQty}</strong><button type="button" data-action="detail-plus" aria-label="增加数量" ${state.detailQty>=20?'disabled':''}>+</button></div><button type="button" class="lp-add" data-action="add-detail">${icon('bag')}<span>加入购物袋</span></button></footer>`;
+ <footer class="lp-footer"><div class="lp-footer-copy"><b class="lp-total">¥${unitPrice*state.detailQty}</b><small class="lp-summary">${escapeHTML(selectedSummary)}</small></div><div class="lp-qty" role="group" data-detail-quantity aria-label="${p.kind==='dessert'?'购买份数':'购买杯数'}"><button type="button" data-action="detail-minus" aria-label="减少数量" ${state.detailQty<=1?'disabled':''}>−</button><strong aria-live="polite">${state.detailQty}</strong><button type="button" data-action="detail-plus" aria-label="增加数量" ${state.detailQty>=20?'disabled':''}>+</button></div><button type="button" class="lp-add" data-action="add-detail">${icon('bag')}<span>${editingLine?'保存修改':'加入购物袋'}</span></button></footer>`;
 }
 function lpRadarSVG(p){
  const data=lpSensoryAxes(p);
@@ -1632,7 +1632,7 @@ function renderBagDrawer(){
  document.querySelector('.bag-drawer-head .bag-clear').hidden=summary.count===0;
  list.innerHTML=summary.count?state.cart.map(line=>{
   const p=products[line.id],unit=p.kind==='dessert'?'份':'杯',subtotal=Number((line.unitPrice*line.qty).toFixed(2));
-  return `<article class="bag-drawer-item" data-bag-line="${escapeHTML(line.key)}"><img src="${detailVisualImage(p)}" alt="${productImageAlt(p)}" draggable="false"><div class="bag-item-copy"><div class="bag-item-title"><h3>${escapeHTML(line.name||p.name)}</h3><button type="button" class="bag-remove" data-action="remove-cart" data-key="${escapeHTML(line.key)}" aria-label="移除${escapeHTML(p.name)}">移除</button></div>${productImageNote(p)}<p class="bag-item-spec">${escapeHTML(productOptionsSummary(p,line.options))}</p><div class="bag-item-prices"><span>¥${line.unitPrice} / ${unit}</span><strong>小计 ¥${subtotal}</strong></div><div class="mini-qty"><button type="button" data-action="cart-minus" data-key="${escapeHTML(line.key)}" aria-label="减少${p.name}数量">−</button><span>${line.qty}</span><button type="button" data-action="cart-plus" data-key="${escapeHTML(line.key)}" aria-label="增加${p.name}数量">+</button></div></div></article>`;
+  return `<article class="bag-drawer-item" data-bag-line="${escapeHTML(line.key)}"><img src="${detailVisualImage(p)}" alt="${productImageAlt(p)}" draggable="false"><div class="bag-item-copy"><div class="bag-item-title"><h3>${escapeHTML(line.name||p.name)}</h3><button type="button" class="bag-remove" data-action="remove-cart" data-key="${escapeHTML(line.key)}" aria-label="移除${escapeHTML(p.name)}">移除</button></div>${productImageNote(p)}<button type="button" class="bag-remove" data-action="edit-line" data-key="${escapeHTML(line.key)}">修改规格</button><p class="bag-item-spec">${escapeHTML(productOptionsSummary(p,line.options))}</p><div class="bag-item-prices"><span>¥${line.unitPrice} / ${unit}</span><strong>小计 ¥${subtotal}</strong></div><div class="mini-qty"><button type="button" data-action="cart-minus" data-key="${escapeHTML(line.key)}" aria-label="减少${p.name}数量">−</button><span>${line.qty}</span><button type="button" data-action="cart-plus" data-key="${escapeHTML(line.key)}" aria-label="增加${p.name}数量">+</button></div></div></article>`;
  }).join(''):`<div class="bag-drawer-empty"><span class="bag-empty-icon">${icon('bag')}</span><h3>购物袋还是空的</h3><p>选一杯喜欢的咖啡，让今天从好味道开始。</p><button type="button" class="primary-btn" data-action="go-order">去点单</button></div>`;
  let note=document.getElementById('bagPriceNote');
  if(!note){note=document.createElement('p');note.id='bagPriceNote';note.className='bag-price-note';document.getElementById('bagDrawerFooter').prepend(note);}
@@ -1931,12 +1931,12 @@ function persistencePayload(){return {version:PERSISTENCE_VERSION,savedAt:new Da
 function persistState(){
  try{
   if(persistenceStatus.writeBlocked)throw new Error('unsupported-version');
-  localStorage.setItem(PERSISTENCE_KEY,JSON.stringify(persistencePayload()));persistenceStatus.available=true;persistenceStatus.error=null;return true;
+  sessionStorage.setItem(PERSISTENCE_KEY,JSON.stringify(persistencePayload()));persistenceStatus.available=true;persistenceStatus.error=null;return true;
  }catch(error){persistenceStatus.available=false;persistenceStatus.error=error?.name||error?.message||'storage-error';showToast('无法保存到此浏览器；当前操作仅在本次页面有效。');return false;}
 }
 function restoreState(){
  let stored;
- try{stored=localStorage.getItem(PERSISTENCE_KEY);}catch(error){persistenceStatus.available=false;persistenceStatus.error=error?.name||'storage-error';pendingPersistenceNotice='当前浏览器无法读取本地记录；本次操作仍可继续。';return false;}
+ try{stored=sessionStorage.getItem(PERSISTENCE_KEY);}catch(error){persistenceStatus.available=false;persistenceStatus.error=error?.name||'storage-error';pendingPersistenceNotice='当前浏览器无法读取本地记录；本次操作仍可继续。';return false;}
  if(!stored)return true;
  let payload;try{payload=JSON.parse(stored);}catch(_error){pendingPersistenceNotice='本地记录格式损坏，已安全启动；未恢复损坏内容。';return false;}
  if(!isRecord(payload)||payload.version!==PERSISTENCE_VERSION||!isRecord(payload.state)){persistenceStatus.writeBlocked=true;persistenceStatus.available=false;persistenceStatus.error='unsupported-version';pendingPersistenceNotice='本地记录版本不兼容，本页操作仅临时保留。';return false;}
@@ -2058,6 +2058,7 @@ function restorePageScroll(page,opts={}){
  restore();requestAnimationFrame(restore);
 }
 function showPage(page,opts={}){
+ if(page!=='detail'&&page!=='detailInsight')editingLine=null;
  const previousPage=state.page;
  if(bagDrawerOpen)closeBagDrawer({returnFocus:false});
  capturePageScroll(state.page);
@@ -2127,7 +2128,8 @@ function calcPrice(p,o){
  return Math.max(0,price);
 }
 function updateBagCount(){const n=getCartSummary().count;document.querySelectorAll('.bag-count').forEach(el=>{el.textContent=n;});const dock=document.getElementById('bagDock');dock.dataset.count=n;dock.setAttribute('aria-label',`购物袋，${n}件商品`);updateBagUI();}
-function openDetail(id){if(!validProduct(id)){showToast('饮品不存在，请重新选择');return;}state.selectedProduct=id;state.options=defaultOptions(products[id]);state.detailQty=1;showPage('detail',{resetDetailView:true});}
+let editingLine=null;
+function openDetail(id){editingLine=null;window.StreetVisit?.pick(id,state.categoryIndex);if(!validProduct(id)){showToast('饮品不存在，请重新选择');return;}state.selectedProduct=id;state.options=defaultOptions(products[id]);state.detailQty=1;showPage('detail',{resetDetailView:true});}
 function openCart(){showPage('cart');}
 function renderHomeNewProducts(){
  const host=document.getElementById('homeNewProducts');if(!host)return;
@@ -2503,7 +2505,21 @@ function handleAction(action,el){
   case'detail-back-from-insight':goBack();break;
   case'detail-favorite':{const id=state.selectedProduct;toggleFavorite(id);syncFavoriteFeedback();persistState();break;}
   case'reset-detail':{state.options=defaultOptions(products[state.selectedProduct]);state.detailQty=1;renderDetailInPlace();showToast('已恢复推荐配置');break;}
-  case'add-detail':{const p=products[state.selectedProduct];addToCart(p.id,state.options,state.detailQty,el);break;}
+  case'edit-line':{
+   const line=state.cart.find(row=>row.key===el.dataset.key);if(!line)return;
+   closeBagDrawer({returnFocus:false});openDetail(line.id);
+   editingLine=line.key;state.options=cloneOptions(line.options);state.detailQty=line.qty;
+   renderDetailInPlace();break;
+  }
+  case'add-detail':{
+   const p=products[state.selectedProduct];
+   if(!editingLine){addToCart(p.id,state.options,state.detailQty,el);break}
+   const index=state.cart.findIndex(row=>row.key===editingLine);
+   if(index<0){showToast('这杯饮品已移出购物袋');editingLine=null;renderDetailInPlace();break}
+   const [previous]=state.cart.splice(index,1);
+   if(!addToCart(p.id,state.options,state.detailQty,el)){state.cart.splice(index,0,previous);break}
+   editingLine=null;renderDetailInPlace();openBagDrawer();break;
+  }
   case'detail-minus':state.detailQty=Math.max(1,state.detailQty-1);renderDetailInPlace();break;
   case'detail-plus':state.detailQty=Math.min(20,state.detailQty+1);renderDetailInPlace();break;
   case'clear-cart':state.cart=[];refreshCartViews();if(!bagDrawerOpen)showToast('购物袋已清空');persistState();break;
@@ -3150,7 +3166,7 @@ document.addEventListener('keydown',e=>{
 }
 @media(prefers-reduced-motion:reduce){#page-home .link-cat-replay,#page-home .link-cat-replay.lc-arrived{animation:none!important;transition:none!important}}
 </style>
-</body>
+<script src="visit.js"></script></body>
 
 <script>
 if(window.top===window.self){
